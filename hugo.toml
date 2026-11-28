@@ -37,20 +37,20 @@ disableKinds = ["taxonomy", "term"]
   [[menus.main]]
     name = "Technology"
     url = "/technologies/"
-    weight = 14
+    weight = 30
   [[menus.main]]
     name = "Devices"
     url = "/devices/"
-    weight = 15
+    weight = 40
   [[menus.main]]
     name = "Systems"
     url = "/services/"
-    weight = 17
+    weight = 50
   [[menus.main]]
     name = "Library"
     url = "/library/"
-    weight = 30
+    weight = 60
   [[menus.main]]
     name = "About"
     url = "/about/"
-    weight = 40
+    weight = 70

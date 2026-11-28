@@ -28,6 +28,13 @@
       </ul>
     {{ end }}
 
+    <h2>Technology <span class="muted" style="font-size:.7em">{{ len (where site.RegularPages "Section" "technologies") }}</span></h2>
+    <ul class="index-sublist">
+      {{ range (where site.RegularPages "Section" "technologies").ByWeight }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="muted">— {{ .Params.category }}</span></li>
+      {{ end }}
+    </ul>
+
     <h2>Devices <span class="muted" style="font-size:.7em">{{ len (where site.RegularPages "Section" "devices") }}</span></h2>
     <ul class="index-sublist">
       {{ range (where site.RegularPages "Section" "devices").ByWeight }}
