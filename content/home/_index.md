@@ -27,6 +27,83 @@ hotspots:
   - slug: "paper-trail-in-the-bin"
     x: 29.2
     y: 90.0
+
+# Second tier: zoom a room and show the devices in it.
+# box is [x, y, w, h] in the 1200x700 drawing; items are percentages of the whole canvas.
+rooms:
+  - name: "Living room"
+    box: [80, 280, 200, 330]
+    note: "the screen everyone shares"
+    items:
+      - label: "Smart TV"
+        url: "devices/smart-tv/"
+        x: 12.6
+        y: 46.4
+      - label: "Voice assistant"
+        url: "devices/voice-assistants/"
+        x: 20.1
+        y: 60.7
+      - label: "Router"
+        url: "devices/wifi-router/"
+        x: 19.7
+        y: 79.0
+  - name: "Kitchen"
+    box: [295, 285, 215, 370]
+    note: "appliances that outlive their software"
+    items:
+      - label: "Smart fridge"
+        url: "devices/smart-appliances/"
+        x: 29.5
+        y: 47.1
+      - label: "Bills in the bin"
+        url: "home/issues/paper-trail-in-the-bin/"
+        x: 27.5
+        y: 85.7
+  - name: "Hall"
+    box: [535, 380, 230, 280]
+    note: "the way in"
+    items:
+      - label: "Door camera"
+        url: "devices/cameras/"
+        x: 51.8
+        y: 58.4
+      - label: "Smart lock"
+        url: "devices/smart-locks/"
+        x: 55.6
+        y: 73.6
+  - name: "Kids' room"
+    box: [775, 285, 190, 320]
+    note: "the devices with the least oversight"
+    items:
+      - label: "Games console"
+        url: "devices/game-consoles/"
+        x: 70.1
+        y: 46.6
+      - label: "Voice assistant"
+        url: "devices/voice-assistants/"
+        x: 71.4
+        y: 60.9
+      - label: "Tablet"
+        url: "devices/phones/"
+        x: 75.3
+        y: 58.9
+  - name: "Study"
+    box: [965, 290, 175, 300]
+    note: "work, storage, paper"
+    items:
+      - label: "Network drive"
+        url: "devices/network-drive/"
+        x: 91.9
+        y: 48.3
+      - label: "Work laptop"
+        url: "devices/laptop/"
+        x: 85.6
+        y: 62.6
+      - label: "Printer"
+        url: "devices/printers/"
+        x: 85.3
+        y: 80.6
+
 stats:
   - n: "07"
     k: "issues in this section"
@@ -52,11 +129,13 @@ top_issues:
 
 Most homes are not badly run. They accumulated. A router arrived with the connection, a camera
 came as a gift, a tablet was handed down, work sent a laptop. Each decision was reasonable in
-isolation and nobody was ever asked to think about the whole picture — because there was no
+isolation and nobody was ever asked to think about the whole picture, because there was no
 picture until now.
 
 This page is the picture. Seven items, drawn where they sit, each with a page of its own: what the
 thing is, why it matters in a house, how it actually gets used against people, and what to do.
 
-Start with the router if you start anywhere. It is the front door for everything else on this
-page, and it is almost always the thing nobody has opened.
+Zoom into a room for the second tier: the devices inside it, including the ones that never got a
+number because they are not a problem on their own. Start with the router if you start anywhere.
+It is the front door for everything else on this page, and it is almost always the thing nobody
+has opened.

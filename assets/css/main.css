@@ -333,6 +333,74 @@ img, svg { max-width: 100%; }
   .hotspot .hotspot-idx { font-size: .52rem; }
 }
 
+/* ---------- second tier: room zoom ---------- */
+
+[hidden] { display: none !important; }
+
+.scene-inner {
+  transition: transform .45s cubic-bezier(.22,.61,.36,1);
+  will-change: transform;
+}
+.scene.is-zoomed { overflow: hidden; }
+.scene.is-zoomed .scene-inner { cursor: default; }
+
+.hotspot { transition: transform .28s ease, opacity .2s ease; }
+
+/* device dots, revealed when a room is zoomed */
+.hotspot.detail::before {
+  width: 17px; height: 17px;
+  background: var(--paper);
+  border: 1.5px solid var(--ink-faint);
+}
+.hotspot.detail::after { display: none; }
+.hotspot.detail:hover::before,
+.hotspot.detail:focus-visible::before {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.detail-tag {
+  position: absolute;
+  left: 16px; top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  padding: 2px 5px;
+  border-radius: 2px;
+  pointer-events: none;
+}
+.hotspot.detail:hover .detail-tag { color: var(--ink); background: var(--paper-deep); }
+
+.zoom-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .4rem;
+  margin-top: .9rem; padding-top: .9rem;
+  border-top: 1px solid var(--rule-soft);
+}
+.zoom-label {
+  font-family: var(--mono); font-size: .64rem; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--ink-faint); margin-right: .35rem;
+}
+.zoom-btn {
+  font-family: var(--mono); font-size: .66rem; letter-spacing: .07em;
+  text-transform: uppercase; background: transparent;
+  border: 1px solid var(--rule); color: var(--ink-soft);
+  padding: .35rem .6rem; border-radius: 2px; cursor: pointer;
+  transition: border-color .15s ease, color .15s ease, background .15s ease;
+}
+.zoom-btn:hover { border-color: var(--accent); color: var(--accent); }
+.zoom-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.zoom-reset { margin-left: auto; }
+
+@media (max-width: 46rem) {
+  .zoom-btn { font-size: .6rem; padding: .3rem .45rem; }
+  .detail-tag { font-size: 8px; }
+  .hotspot.detail::before { width: 15px; height: 15px; }
+}
+
 /* legend under the scene */
 .legend {
   list-style: none; padding: 0; margin: 1.4rem 0 0;

@@ -10,8 +10,10 @@
 </div>
 
 {{ if .Params.scene }}
+{{ $rooms := slice }}
+{{ range .Params.rooms }}{{ $rooms = $rooms | append (dict "name" .name "box" .box "note" .note) }}{{ end }}
 <div class="wrap scene-block">
-  <div class="scene">
+  <div class="scene"{{ if $rooms }} data-zoom data-vb-w="1200" data-vb-h="700" data-rooms="{{ $rooms | jsonify }}"{{ end }}>
     <div class="scene-inner">
       {{ partial .Params.scene . }}
       {{ range $i, $h := .Params.hotspots }}
@@ -23,12 +25,31 @@
           </a>
         {{ end }}
       {{ end }}
+      {{ range $ri, $room := .Params.rooms }}
+        {{ range $room.items }}
+          <a class="hotspot detail" data-room="{{ $ri }}"
+             href="{{ printf "%s%s" site.Home.RelPermalink .url }}"
+             aria-label="{{ .label }}" hidden>
+            <span class="detail-tag">{{ .label }}</span>
+          </a>
+        {{ end }}
+      {{ end }}
     </div>
   </div>
   <p class="scene-caption">
-    <span>{{ .Params.scene_caption }} <span class="pan-hint">· swipe to pan</span></span>
+    <span data-zoom-caption>{{ .Params.scene_caption }} <span class="pan-hint">· swipe to pan</span></span>
     <span>{{ len .Params.hotspots }} marked</span>
   </p>
+
+  {{ with .Params.rooms }}
+  <div class="zoom-bar" data-zoom-bar>
+    <span class="zoom-label">Look closer</span>
+    {{ range $i, $room := . }}
+      <button type="button" class="zoom-btn" data-room="{{ $i }}" aria-pressed="false">{{ $room.name }}</button>
+    {{ end }}
+    <button type="button" class="zoom-btn zoom-reset" data-zoom-reset>Whole house</button>
+  </div>
+  {{ end }}
 
   <ol class="legend">
     {{ range $i, $h := .Params.hotspots }}
@@ -44,6 +65,7 @@
     {{ end }}
   </ol>
 </div>
+{{ if .Params.rooms }}<script src="{{ "js/scene-zoom.js" | relURL }}" defer></script>{{ end }}
 {{ end }}
 
 <div class="wrap">
