@@ -17,7 +17,7 @@ office ─►  Office environment ──►  floor plan of a typical office
 systems  ──►  8 system pages (AD/Entra, SSO/OAuth, email, SharePoint, chat,
               helpdesk, backup, endpoint management) — split by office scale
 
-devices  ──►  20 device pages, each split by environment
+devices  ──►  27 device pages, each split by environment
               e.g. the same voice assistant is a bedroom decision and a
               boardroom transcription problem
 ```
@@ -43,7 +43,7 @@ Build output goes to `public/` (gitignored) and is published to the `gh-pages` b
 - [x] Hugo site: landing fork, two environment hubs, issue pages, threat models, checklists, library
 - [x] Original SVG scenes with two tiers: numbered issue hotspots, plus room zoom that
       reveals the devices inside each room (5 rooms at home, 4 in the office)
-- [x] 20 device pages: how it works, what's inside, home concerns, office concerns, checks, actions
+- [x] 27 device pages: how it works, what's inside, home concerns, office concerns, checks, actions
 - [x] Two-way links: environment → devices, devices → issues, issues → devices
 - [x] 8 office system pages + a systems map showing everything hanging off identity
 - [x] Diagrams go full width and pan on phones rather than shrinking to unreadable

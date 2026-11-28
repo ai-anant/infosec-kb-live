@@ -1,7 +1,7 @@
 ---
 title: "Devices"
 kind: "devices"
-lede: "Twenty things that turn up in real buildings, one page each: how the thing actually works, what's inside it, and why the same device is a different problem on a kitchen counter than on an office desk."
+lede: "Twenty-seven things that turn up in real buildings, one page each: how the thing actually works, what's inside it, and why the same device is a different problem on a kitchen counter than on an office desk."
 ---
 
 Each page follows the same shape. **How it works** is the mechanism — the radio, the cloud, the
