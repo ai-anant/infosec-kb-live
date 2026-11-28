@@ -260,8 +260,18 @@ img, svg { max-width: 100%; }
   border: 1px solid var(--rule);
   background: #fdfcf8;
   padding: .5rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
+.scene-inner { position: relative; }
 .scene svg { display: block; width: 100%; height: auto; }
+
+/* below the breakpoint the drawings stay legible and pan, rather than shrinking to nothing */
+.pan-hint { display: none; }
+@media (max-width: 46rem) {
+  .scene-inner { min-width: 720px; }
+  .pan-hint { display: inline; opacity: .8; }
+}
 
 .scene-caption {
   font-family: var(--mono); font-size: .68rem; letter-spacing: .08em;
