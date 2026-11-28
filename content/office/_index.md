@@ -26,6 +26,9 @@ hotspots:
     y: 23.7
 # Second tier: zoom a room and show the devices in it.
 zoom_reset: "Whole floor"
+scene_more:
+  label: "Level three: open the cupboard →"
+  url: "office/the-edge/"
 rooms:
   - name: "The desks"
     box: [90, 120, 440, 290]

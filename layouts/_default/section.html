@@ -42,6 +42,10 @@
     <span>{{ len .Params.hotspots }} marked</span>
   </p>
 
+  {{ with .Params.scene_more }}
+  <p class="scene-more"><a href="{{ printf "%s%s" site.Home.RelPermalink .url }}">{{ .label }}</a></p>
+  {{ end }}
+
   {{ with .Params.rooms }}
   <div class="zoom-bar" data-zoom-bar>
     <span class="zoom-label">Look closer</span>
