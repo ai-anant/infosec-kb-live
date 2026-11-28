@@ -7,6 +7,14 @@ weight: 160
 summary: "A sensor strapped to the body that streams heart rate, sleep, location and movement to a cloud account — and, increasingly, to an employer or an insurer."
 issues: []
 tags: ["ble", "health-data", "location", "companion-app"]
+tech: ["technologies/bluetooth"]
+red_blue:
+  - attack: "Take the health account that was protected by a reused password."
+    defence: "2FA on the account, and a password that exists nowhere else."
+  - attack: "Read years of biometric and location data through a third-party app grant."
+    defence: "Periodic revocation of app access to the health platform."
+  - attack: "Charge a device with a debug interface from a work laptop."
+    defence: "Charge-only cable, no data connection to the workstation."
 ---
 
 ## How it works

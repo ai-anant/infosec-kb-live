@@ -42,6 +42,13 @@ units:
   - label: "UPS"
     note: "One feed, one battery, and a runtime measured in minutes. It exists to allow an orderly shutdown, not to keep the business running."
     y: 78.9
+red_blue:
+  - attack: "Walk into the room and plug into a console cable that was left connected."
+    defence: "Unplug it, document when it is meant to be connected, and lock the door properly."
+  - attack: "Reach a management interface from an ordinary desk on the same VLAN."
+    defence: "Management VLAN, reachable only from a designated admin host."
+  - attack: "Wait for the single power feed to fail during an incident."
+    defence: "Know the runtime, test the shutdown, and understand the UPS buys minutes rather than hours."
 ---
 
 ## Why this room is the whole argument

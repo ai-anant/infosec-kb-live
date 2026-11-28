@@ -7,6 +7,13 @@ weight: 120
 summary: "A VoIP handset is a Linux device on the corporate network with a web interface, a default password, and a microphone that is never quite off."
 issues: ["office/issues/mfp-default-admin"]
 tags: ["sip", "voip", "poe", "vlan", "eavesdropping"]
+red_blue:
+  - attack: "Open the handset's web interface with the factory password and take the extension."
+    defence: "Credentials changed centrally through provisioning."
+  - attack: "Capture SIP traffic on a flat network and replay the registration."
+    defence: "Voice on its own VLAN, SIP over TLS, media encrypted where it matters."
+  - attack: "Be provisioned as a colleague's phone because the provisioning server trusts anyone."
+    defence: "Authenticated provisioning, firmware signed by the vendor."
 ---
 
 ## How it works

@@ -7,6 +7,13 @@ weight: 140
 summary: "A device that infers when the building is empty and can, in the wrong hands, be used to cause real physical damage — or to know your routine better than your family does."
 issues: []
 tags: ["hvac", "bms", "modbus", "occupancy", "safety"]
+red_blue:
+  - attack: "Take the cloud account and change the schedule during a cold snap."
+    defence: "2FA, freeze protection at a minimum temperature, and alerts on setpoint changes."
+  - attack: "Read the occupancy pattern from the schedule and the sensors."
+    defence: "Retention decisions made on purpose, with the data deleted on a schedule."
+  - attack: "Push a setpoint that a compressor cannot safely reach."
+    defence: "Safe operating limits enforced at the controller, not just the app."
 ---
 
 ## How it works

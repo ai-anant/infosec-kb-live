@@ -7,6 +7,13 @@ weight: 70
 summary: "The system that decides whether an incident is a bad week or the end of the company — which is why attackers go for it first, before they encrypt anything else."
 issues: []
 tags: ["3-2-1", "immutable", "rpo", "restore-test"]
+red_blue:
+  - attack: "Delete the backup catalogue first, so the recovery path disappears before the encryption starts."
+    defence: "Immutable or offline copies, with credentials that do not live in the directory."
+  - attack: "Encrypt the backup appliance because it was on the same network with a domain account."
+    defence: "Backup infrastructure segmented, no domain trust, separate admin credentials."
+  - attack: "Discover at restore time that the job has been failing quietly for months."
+    defence: "Quarterly restore test, timed, with the result written down."
 ---
 
 ## How it works

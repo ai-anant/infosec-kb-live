@@ -229,6 +229,27 @@
 </div>
 {{ end }}
 
+{{ if eq .Params.kind "technologies" }}
+<div class="wrap">
+  <div class="section-head">
+    <h2>The mechanisms underneath</h2>
+    <span class="mono-label" style="margin:0">{{ len .RegularPagesRecursive }} technologies</span>
+  </div>
+  <div class="cards">
+    {{ range .RegularPagesRecursive.ByWeight }}
+      <a class="card" href="{{ .RelPermalink }}">
+        <h3>{{ .Title }}</h3>
+        {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
+        <div class="card-foot">
+          {{ with .Params.layer }}<span class="chip chip-env">{{ . }}</span>{{ end }}
+          {{ with .Params.category }}<span class="chip chip-room">{{ . }}</span>{{ end }}
+        </div>
+      </a>
+    {{ end }}
+  </div>
+</div>
+{{ end }}
+
 {{ if eq .Params.kind "library" }}
 <div class="wrap">
   <ul class="lib-list">

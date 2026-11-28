@@ -7,6 +7,14 @@ weight: 25
 summary: "The one door into the network that faces the internet. Everything about it is a trade between making it usable for staff and keeping it shut for everyone else."
 issues: ["office/issues/vpn-without-mfa"]
 tags: ["ipsec", "ssl-vpn", "ztna", "split-tunnel", "posture"]
+tech: ["technologies/tls"]
+red_blue:
+  - attack: "Log in to the VPN portal with a password alone."
+    defence: "MFA enforced on every path, with no exception list."
+  - attack: "Send push prompts until someone approves."
+    defence: "Number matching, or hardware keys for administrators."
+  - attack: "Use the old VPN that is still licensed, still accepting connections, and excluded from the MFA policy."
+    defence: "Retired means decommissioned, not merely superseded."
 ---
 
 ## How it works

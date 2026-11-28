@@ -16,6 +16,13 @@ references:
   - title: "CISA: home network security"
     url: "https://www.cisa.gov/news-events/news/home-network-security"
     kind: "guidance"
+red_blue:
+  - attack: "Fingerprint the screen across every input and report viewing behaviour to an analytics partner."
+    defence: "Automatic content recognition switched off \u2014 and re-checked after each firmware update."
+  - attack: "Push content to an open casting receiver from anything on the same network."
+    defence: "Casting disabled or PIN-protected; TV on the guest network rather than the main one."
+  - attack: "Install an off-store app that has access to the TV's account and payment method."
+    defence: "Store-only installation, no payment method on the TV account."
 ---
 
 ## What this is

@@ -1,0 +1,23 @@
+{{- /* Offence and defence, paired row by row. */ -}}
+{{ with .Params.red_blue }}
+<section class="redblue">
+  <div class="rb-head">
+    <h2 class="rb-title">Attack and defence, in pairs</h2>
+    <p class="rb-note">Left is what somebody does. Right is what stops it or makes it expensive. Read them as pairs, not as two lists.</p>
+  </div>
+  <ol class="rb-list">
+    {{ range . }}
+    <li>
+      <div class="rb-cell rb-attack">
+        <span class="rb-tag rb-tag-red">offence</span>
+        <p>{{ .attack }}</p>
+      </div>
+      <div class="rb-cell rb-defence">
+        <span class="rb-tag rb-tag-blue">defence</span>
+        <p>{{ .defence }}</p>
+      </div>
+    </li>
+    {{ end }}
+  </ol>
+</section>
+{{ end }}

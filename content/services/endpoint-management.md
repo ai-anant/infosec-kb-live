@@ -7,6 +7,13 @@ weight: 80
 summary: "The system that decides what every laptop and phone is allowed to be. It is also the most privileged software in the estate — capable of wiping, isolating and watching every device."
 issues: ["office/issues/unlocked-screens"]
 tags: ["mdm", "intune", "edr", "compliance", "exclusions"]
+red_blue:
+  - attack: "Stop the endpoint agent, using the local administrator rights that were granted for convenience."
+    defence: "Tamper protection on, local admin removed, and any device without an agent treated as unmanaged."
+  - attack: "Hide inside an EDR exclusion path that was added to fix an application in 2021."
+    defence: "Short, dated exclusion list reviewed quarterly, with alerting on new entries."
+  - attack: "Bring an unmanaged device onto the network and rely on it being trusted by association."
+    defence: "Compliance-gated access: no enrolment, no mail, no files, no VPN."
 ---
 
 ## How it works

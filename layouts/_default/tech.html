@@ -1,0 +1,64 @@
+{{ define "main" }}
+<div class="wrap">
+  <div class="page-head">
+    <p class="crumbs">
+      <a href="{{ site.Home.RelPermalink }}">Home</a><span>/</span><a href="{{ "technologies/" | relURL }}">Technology</a><span>/</span>{{ .Title }}
+    </p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.summary }}<p class="lede">{{ . }}</p>{{ end }}
+    <p class="device-meta">
+      {{ with .Params.layer }}<span class="chip chip-env">{{ . }}</span>{{ end }}
+      {{ with .Params.category }}<span class="chip chip-room">{{ . }}</span>{{ end }}
+    </p>
+  </div>
+</div>
+
+<div class="wrap article">
+  <div class="article-grid">
+    <div class="prose">
+      {{ .Content }}
+      {{ partial "red-blue.html" . }}
+      <a class="edit-link" href="{{ site.Params.editBase }}/{{ strings.TrimPrefix "content/" $.File.Path }}">Edit this page →</a>
+    </div>
+
+    <aside class="aside">
+      <div class="aside-block">
+        <p class="mono-label">Where you meet it</p>
+        {{ with .Params.used_in }}
+        <ul>
+          {{ range . }}<li><a href="{{ printf "%s%s/" site.Home.RelPermalink .url }}">{{ .label }}</a></li>{{ end }}
+        </ul>
+        {{ else }}
+        <p class="small muted">Everywhere.</p>
+        {{ end }}
+      </div>
+
+      <div class="aside-block">
+        <p class="mono-label">Same layer</p>
+        <ul>
+          {{ $self := . }}
+          {{ range where (where site.RegularPages "Section" "technologies") "Params.category" .Params.category }}
+            {{ if ne .RelPermalink $self.RelPermalink }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+          {{ end }}
+        </ul>
+      </div>
+
+      <div class="aside-block">
+        <p class="mono-label">How to read this</p>
+        <p class="small muted">Mechanism first, then the attack surface it creates, then the pairs at the bottom: what somebody does, and what stops it.</p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="nextsteps">
+    <a class="nextstep" href="{{ "technologies/" | relURL }}">
+      <span class="mono-label">Browse</span>
+      <strong>All technologies →</strong>
+    </a>
+    <a class="nextstep" href="{{ "devices/" | relURL }}">
+      <span class="mono-label">The hardware</span>
+      <strong>All devices →</strong>
+    </a>
+  </div>
+</div>
+{{ end }}

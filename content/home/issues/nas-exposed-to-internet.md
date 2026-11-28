@@ -16,6 +16,13 @@ references:
   - title: "IBM: Cost of a Data Breach"
     url: "https://www.ibm.com/reports/data-breach"
     kind: "report"
+red_blue:
+  - attack: "Exploit a pre-authentication flaw on the admin page that was forwarded from the router."
+    defence: "No port forward; remote access through a VPN, firmware current."
+  - attack: "Encrypt the shares and the snapshots with the same credentials used to log in."
+    defence: "Snapshots on separate credentials, and one copy that is offline or immutable."
+  - attack: "Browse a share with guest access enabled and read everything the household owns."
+    defence: "Guest access off, per-user permissions, access-based enumeration on."
 ---
 
 ## What this is

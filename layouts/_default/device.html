@@ -17,6 +17,7 @@
   <div class="article-grid">
     <div class="prose">
       {{ .Content }}
+      {{ partial "red-blue.html" . }}
       <a class="edit-link" href="{{ site.Params.editBase }}/{{ strings.TrimPrefix "content/" $.File.Path }}">Edit this page →</a>
     </div>
 
@@ -42,6 +43,15 @@
           {{ end }}
         </ul>
       </div>
+
+      {{ with .Params.tech }}
+      <div class="aside-block">
+        <p class="mono-label">The mechanism</p>
+        <ul>
+          {{ range . }}{{ with site.GetPage . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}{{ end }}
+        </ul>
+      </div>
+      {{ end }}
 
       <div class="aside-block">
         <p class="mono-label">Same category</p>

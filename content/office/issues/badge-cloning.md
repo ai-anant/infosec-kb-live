@@ -16,6 +16,13 @@ references:
   - title: "CISA: Physical Security"
     url: "https://www.cisa.gov/topics/physical-security"
     kind: "guidance"
+red_blue:
+  - attack: "Clone a 125 kHz badge from a metre away with a handheld reader."
+    defence: "Migrate to cryptographic or mobile credentials; badge plus PIN on sensitive doors."
+  - attack: "Follow somebody through the door carrying a box."
+    defence: "Reception training, and a mantra that holding the door for a stranger is the wrong kind of polite."
+  - attack: "Use a badge that should have been deactivated when the person left."
+    defence: "Same-day deactivation, and a quarterly reconciliation against the staff list."
 ---
 
 ## What this is

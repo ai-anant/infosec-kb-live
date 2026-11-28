@@ -16,6 +16,13 @@ references:
   - title: "Mirai source code analysis — how camera botnets are built"
     url: "https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/antonakakis"
     kind: "paper"
+red_blue:
+  - attack: "Scan for exposed cameras, log in with the credentials from the manual, and watch the hallway."
+    defence: "Credentials changed, camera on the IoT network, no inbound port forward."
+  - attack: "Factory-reset the doorbell from the pavement and re-pair it to your account."
+    defence: "Mounted out of arm's reach, tamper alerts on, account protected by 2FA."
+  - attack: "Read the feed through a shared vendor account that was handed around by password."
+    defence: "Per-person app access so one revocation does not require a password change for everyone."
 ---
 
 ## What this is

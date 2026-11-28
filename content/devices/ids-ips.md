@@ -7,6 +7,13 @@ weight: 17
 summary: "One watches and reports, the other sits in the path and blocks. Both rely on signatures for known attacks and on someone reading the alerts, and the second part is where they usually fail."
 issues: ["office/issues/exposed-admin-panels"]
 tags: ["snort", "suricata", "signatures", "tuning", "siem"]
+red_blue:
+  - attack: "Walk past signatures that stopped updating when the licence lapsed."
+    defence: "Signature currency treated as an operational task with an owner."
+  - attack: "Use the rules that were disabled for being noisy \u2014 usually the ones that fire on real attacks."
+    defence: "Documented, dated tuning, with the noisy rules re-enabled after filtering the source."
+  - attack: "Move freely east-west because only the perimeter is instrumented."
+    defence: "Sensors between user segments and servers, where ransomware actually travels."
 ---
 
 ## How it works

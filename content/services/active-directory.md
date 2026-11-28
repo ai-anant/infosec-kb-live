@@ -7,6 +7,16 @@ weight: 10
 summary: "The directory everything trusts. Whoever controls it is not an administrator of one system — they are every user in the organisation at once."
 issues: ["office/issues/vpn-without-mfa", "office/issues/exposed-admin-panels"]
 tags: ["kerberos", "ldap", "gpo", "entra", "tier-0"]
+tech: ["technologies/dns"]
+red_blue:
+  - attack: "Request a service ticket for an account with a registered service name and crack the password offline."
+    defence: "Group managed service accounts, or 25+ character service account passwords rotated on a schedule."
+  - attack: "Spray one common password across every account in the directory."
+    defence: "MFA on every interactive path, account lockout tuned, and a banned-password list."
+  - attack: "Replicate the directory with the rights inherited by a forgotten admin account."
+    defence: "Tier-0 ACL review, alerting on directory replication from non-DC hosts."
+  - attack: "Abuse a certificate template that lets the requester specify who the certificate is for."
+    defence: "Annual AD CS template review; remove requester-supplied subject names."
 ---
 
 ## How it works

@@ -16,6 +16,7 @@
   <div class="article-grid">
     <div class="prose">
       {{ .Content }}
+      {{ partial "red-blue.html" . }}
       {{ with site.Params.editBase }}
         <a class="edit-link" href="{{ . }}/{{ strings.TrimPrefix "content/" $.File.Path }}">Edit this page →</a>
       {{ end }}

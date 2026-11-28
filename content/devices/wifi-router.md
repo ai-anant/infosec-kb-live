@@ -7,6 +7,14 @@ weight: 10
 summary: "One box that routes, hands out addresses, runs the wireless, and holds the admin password nobody has changed. The most reachable thing in any building."
 issues: ["home/issues/router-never-configured", "home/issues/work-laptop-on-home-network", "office/issues/guest-wifi-password"]
 tags: ["nat", "dhcp", "wpa", "wps", "upnp"]
+tech: ["technologies/wifi"]
+red_blue:
+  - attack: "Log in with the admin password printed on the case, which is identical across the product line."
+    defence: "Unique admin password in a manager; a guest network that is genuinely isolated."
+  - attack: "Join with the shared pre-shared key and ARP-spoof the gateway for everyone else."
+    defence: "Rotation of the passphrase, or 802.1X so each device authenticates separately."
+  - attack: "Reach the router from the internet through the ISP's remote management channel."
+    defence: "Remote management and TR-069 off unless the provider can justify it in writing."
 ---
 
 ## How it works

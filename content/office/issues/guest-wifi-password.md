@@ -16,6 +16,13 @@ references:
   - title: "CISA: enterprise wireless security"
     url: "https://www.ncsc.gov.uk/collection/device-security-guidance/bring-your-own-device"
     kind: "guidance"
+red_blue:
+  - attack: "Join the guest network with the shared password and reach internal file shares because isolation was never configured."
+    defence: "Verify isolation by testing from a guest device, not by reading the access point configuration."
+  - attack: "Keep using the password for years after the contract ended, because nobody ever changed it."
+    defence: "Per-visitor credentials with an expiry, or a key rotated on a schedule."
+  - attack: "Stand up a rogue access point with the same SSID and capture what staff send to it."
+    defence: "Certificate-based enterprise Wi-Fi so a client verifies the network before joining."
 ---
 
 ## What this is

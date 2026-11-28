@@ -7,6 +7,14 @@ weight: 70
 summary: "A lens pointed at something valuable, a network stack written by a hardware company, and a design decision about whether the video goes to a cloud or opens a port in your wall."
 issues: ["home/issues/camera-default-password"]
 tags: ["rtsp", "onvif", "nvr", "cloud", "p2p"]
+tech: ["technologies/tls"]
+red_blue:
+  - attack: "Find the camera in a scan and log in with the password from the manual."
+    defence: "No inbound exposure; cloud relay or VPN only; credentials changed."
+  - attack: "Factory-reset the doorbell from the pavement and pair it to another account."
+    defence: "Mounted out of reach, tamper alerts on, and an account with 2FA."
+  - attack: "Read six weeks of footage from the recorder on an admin page with a default password."
+    defence: "Recorder on its own segment, unique credentials, and access to footage logged."
 ---
 
 ## How it works

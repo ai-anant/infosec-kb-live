@@ -7,6 +7,14 @@ weight: 20
 summary: "A small Linux server with disks in it, a web admin page, and a habit of being reachable from the internet because somebody wanted their photos on holiday."
 issues: ["home/issues/nas-exposed-to-internet", "office/issues/exposed-admin-panels"]
 tags: ["smb", "nfs", "raid", "snapshots", "ransomware"]
+tech: ["technologies/smb"]
+red_blue:
+  - attack: "Exploit a pre-authentication flaw on an appliance that is internet-facing by design."
+    defence: "No port forward; remote access through a VPN; firmware on a schedule rather than a mood."
+  - attack: "Read the shares through a guest-enabled folder nobody remembers creating."
+    defence: "Guest access off, per-user permissions, and a share named 'everyone' treated as a finding."
+  - attack: "Encrypt the drive with the same credentials that protect the backups to it."
+    defence: "A copy that is offline or immutable, with different credentials from production."
 ---
 
 ## How it works

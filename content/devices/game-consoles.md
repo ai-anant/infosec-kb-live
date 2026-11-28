@@ -7,6 +7,13 @@ weight: 150
 summary: "A always-on computer in the living room with a payment method, a chat system, and a browser nobody remembers is there."
 issues: []
 tags: ["console", "accounts", "payments", "voice-chat", "firmware"]
+red_blue:
+  - attack: "Use the account every household member shares, with a payment method attached."
+    defence: "Individual accounts, purchase PIN, and no stored card."
+  - attack: "Reach internal services from a console that was put on the corporate network for updates."
+    defence: "Guest or IoT network, firmware kept current."
+  - attack: "Talk a child into something over open voice chat."
+    defence: "Friends-only chat, and a conversation about strangers that predates the incident."
 ---
 
 ## How it works

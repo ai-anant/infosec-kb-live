@@ -6,6 +6,14 @@ envs: ["home", "office"]
 weight: 90
 summary: "The layer that ties the other devices together — and the one where a small mistake in a rule can unlock a door or turn the heating off in February."
 tags: ["zigbee", "z-wave", "matter", "thread", "automation"]
+tech: ["technologies/zigbee-thread-matter"]
+red_blue:
+  - attack: "Join the mesh using the default Zigbee network key from the specification."
+    defence: "Random network key at commissioning; a hub that refuses pre-joined devices."
+  - attack: "Use the hub's cloud account to operate locks and heating."
+    defence: "Account 2FA, remote access off where not needed, local control preferred."
+  - attack: "Trigger the rule that unlocks the front door by feeding the automation a false input."
+    defence: "Automations reviewed like code: what fires, what it unlocks, what happens when the sensor lies."
 ---
 
 ## How it works

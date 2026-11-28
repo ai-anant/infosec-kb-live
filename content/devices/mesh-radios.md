@@ -7,6 +7,14 @@ weight: 92
 summary: "Most smart devices never speak Wi-Fi. They speak a low-power mesh through a hub, and that hub is the trust centre for everything joined to it."
 issues: ["home/issues/router-never-configured"]
 tags: ["zigbee", "z-wave", "thread", "matter", "802.15.4"]
+tech: ["technologies/zigbee-thread-matter"]
+red_blue:
+  - attack: "Join a mesh commissioned with the vendor's published default network key."
+    defence: "Random key at commissioning; devices that arrive pre-joined are refused."
+  - attack: "Add yourself as an administrator of a Matter device you can physically reach."
+    defence: "Regular review of the administrator list per device."
+  - attack: "Jam the mesh and let the automation read silence as occupancy."
+    defence: "Heartbeat monitoring, and a defined safe state when a device disappears."
 ---
 
 ## How it works

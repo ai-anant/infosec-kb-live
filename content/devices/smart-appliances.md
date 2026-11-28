@@ -7,6 +7,13 @@ weight: 190
 summary: "The fridge with a camera, the oven with an app, the meter that reports your usage every fifteen minutes. The least maintained computers in the building, with the longest service life."
 issues: []
 tags: ["iot", "metering", "energy-data", "firmware", "supply-chain"]
+red_blue:
+  - attack: "Watch the kitchen through a fridge camera on a weakly protected account."
+    defence: "2FA on the appliance account, and remote viewing only if genuinely used."
+  - attack: "Pivot from a connected appliance sitting on the main network."
+    defence: "IoT network, and no internet access for appliances that do not need it."
+  - attack: "Leave an appliance running firmware that stopped being updated in 2029."
+    defence: "Record the support end date next to the warranty, and plan the replacement."
 ---
 
 ## How it works

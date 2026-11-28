@@ -7,6 +7,13 @@ weight: 40
 summary: "Where the documents live, and where permissions quietly stop meaning anything. The default sharing setting is generous, the default inheritance is broad, and the search index finds it all."
 issues: []
 tags: ["sharing-links", "permissions", "sync", "retention"]
+red_blue:
+  - attack: "Create an anonymous link, forward it, and let it outlive the project it was made for."
+    defence: "Specific-people links only, with expiry, and a periodic sweep of existing links."
+  - attack: "Read a library because inheritance left 'everyone' as a member six years ago."
+    defence: "Permission review per site; sensitivity labels that drive sharing defaults."
+  - attack: "Use search to find what permissions should have hidden."
+    defence: "Run the same search as a normal user every quarter, and fix what comes back."
 ---
 
 ## How it works

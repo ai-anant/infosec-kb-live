@@ -16,6 +16,13 @@ references:
   - title: "Shadowserver: exposed service reporting"
     url: "https://www.shadowserver.org/what-we-do/network-reporting/"
     kind: "data"
+red_blue:
+  - attack: "Find management interfaces by scanning the internet for the product name."
+    defence: "No public exposure: management planes on a management VLAN behind the VPN."
+  - attack: "Log in with vendor default credentials that the installer never changed."
+    defence: "Credentials changed and vaulted, MFA on the interface where it exists."
+  - attack: "Exploit an unauthenticated bug in an out-of-band controller to take the hardware."
+    defence: "BMC and hypervisor firmware patched on their own schedule, separately from the OS."
 ---
 
 ## What this is

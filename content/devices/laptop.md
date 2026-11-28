@@ -7,6 +7,13 @@ weight: 40
 summary: "The browser is the real operating system now, and everything interesting that happens on a laptop happens inside it. Disk encryption and who has admin rights are the two decisions that matter."
 issues: ["home/issues/work-laptop-on-home-network", "office/issues/unlocked-screens"]
 tags: ["endpoint", "encryption", "browser", "usb", "admin-rights"]
+red_blue:
+  - attack: "Steal the browser session cookie so the second factor never appears."
+    defence: "Short session lifetimes, device-bound tokens, and a password manager that re-authenticates."
+  - attack: "Phish a local administrator and disable the security agent that would have caught the next stage."
+    defence: "Standard account for daily work; elevation only when installing."
+  - attack: "Take the machine and read the disk because it was never encrypted."
+    defence: "Full-disk encryption with the recovery key stored somewhere that survives the laptop."
 ---
 
 ## How it works

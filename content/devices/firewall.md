@@ -7,6 +7,14 @@ weight: 15
 summary: "The box that decides what is allowed in and out, configured once by a specialist and then quietly eroded by every exception that was easier than saying no."
 issues: ["office/issues/exposed-admin-panels", "office/issues/vpn-without-mfa"]
 tags: ["nat", "acl", "utm", "rule-sprawl", "ha"]
+tech: ["technologies/dns", "technologies/tls"]
+red_blue:
+  - attack: "Exploit a rule buried near the top that permits any-to-any, which makes the rest decorative."
+    defence: "Intent-based rule review; unreachable rules deleted rather than trusted."
+  - attack: "Reach the management interface from an ordinary desk or the internet."
+    defence: "Dedicated management interface on an admin VLAN, behind MFA."
+  - attack: "Rely on an IPS subscription that expired two years ago while the dashboard still shows green."
+    defence: "Subscription expiry as a monitored alert, not a surprise during an incident."
 ---
 
 ## How it works

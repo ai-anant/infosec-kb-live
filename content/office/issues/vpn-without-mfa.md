@@ -16,6 +16,15 @@ references:
   - title: "Verizon Data Breach Investigations Report"
     url: "https://www.verizon.com/business/resources/reports/dbir/"
     kind: "report"
+red_blue:
+  - attack: "Spray a short list of common passwords against the VPN portal, slowly, under the lockout threshold."
+    defence: "MFA enforced on the portal, lockout tuned, and geographic or device restrictions."
+  - attack: "Proxy the login page, relay the second factor in real time, and replay the resulting session."
+    defence: "Phishing-resistant factors (passkeys or hardware keys) that a proxy cannot reuse."
+  - attack: "Exploit an unpatched flaw in the VPN appliance itself and walk in with no credentials."
+    defence: "Advisory monitoring, a named patch owner, and the appliance removed from direct internet exposure where possible."
+  - attack: "Send push approvals until somebody taps yes to make it stop."
+    defence: "Number matching, and rate limiting on authentication attempts."
 ---
 
 ## What this is

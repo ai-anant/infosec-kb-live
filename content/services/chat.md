@@ -7,6 +7,13 @@ weight: 50
 summary: "The place where decisions are actually made and recorded — which makes it the system of record, the biggest data store nobody classifies, and a collection of long-lived tokens."
 issues: []
 tags: ["tokens", "webhooks", "guests", "retention", "apps"]
+red_blue:
+  - attack: "Steal the browser session and read every channel the person was in, with no MFA prompt."
+    defence: "SSO with device compliance, short session lifetimes, and alerting on new locations."
+  - attack: "Install an app that asks for read access to all channels and never gets removed."
+    defence: "App approval workflow, scope review, and removal of anything without an owner."
+  - attack: "Use a webhook URL pasted into a repository to post into the channel \u2014 or read its history."
+    defence: "Webhooks stored in a secrets manager, rotated on staff changes."
 ---
 
 ## How it works

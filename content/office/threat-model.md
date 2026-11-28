@@ -2,6 +2,13 @@
 title: "The office threat model"
 env: "office"
 summary: "Two kinds of attacker, two very different paths: the automated one that scans for an exposed door, and the human one that sends an email about an invoice."
+red_blue:
+  - attack: "Buy a foothold instead of earning one, from somebody selling access to an exposed service."
+    defence: "A maintained inventory of what faces the internet, and alerting on anything new appearing there."
+  - attack: "Authenticate with valid credentials rather than exploiting a bug."
+    defence: "MFA, conditional access, and identity telemetry that notices a login behaving oddly."
+  - attack: "Travel through a trusted vendor's access."
+    defence: "Vendor access scoped, named, logged, and reviewed on a schedule."
 ---
 
 ## What's in here

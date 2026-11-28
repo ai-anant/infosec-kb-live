@@ -2,6 +2,13 @@
 title: "The home threat model"
 env: "home"
 summary: "Who would attack a house, what they want, and the four paths that actually work. Shallow on purpose — it exists to explain the issues, not to be a report."
+red_blue:
+  - attack: "Attack the one account that can reset every other account."
+    defence: "MFA on the primary email, and a breach check that tells you when a password is already public."
+  - attack: "Consume the devices that answer the internet."
+    defence: "Remove the exposure first: no port forwards to cameras or drives, and a periodic scan of your own public address."
+  - attack: "Use radio proximity rather than the network."
+    defence: "WPA3 or a long passphrase, rotated; a changed mesh key; Bluetooth off when unused."
 ---
 
 ## What's in here

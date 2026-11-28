@@ -7,6 +7,13 @@ weight: 80
 summary: "A computer running an app store, with a microphone in the remote and a business model built on knowing what you watch in order to sell that knowledge."
 issues: ["home/issues/smart-tv-watching-back"]
 tags: ["smart-tv", "acr", "chromecast", "airplay", "hdmi-cec"]
+red_blue:
+  - attack: "Fingerprint the screen and sell the viewing history."
+    defence: "Automatic content recognition off, re-checked after firmware updates."
+  - attack: "Push a fake login page to the meeting room screen through an open cast receiver."
+    defence: "Casting disabled or PIN-protected, and the display on the guest network."
+  - attack: "Install an off-store app with access to the account and payment method."
+    defence: "Store-only installation; no payment method on the TV account."
 ---
 
 ## How it works

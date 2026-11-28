@@ -16,6 +16,13 @@ references:
   - title: "CISA: Telework guidance"
     url: "https://www.cisa.gov/topics/risk-management/coronavirus/telework-guidance-and-resources"
     kind: "guidance"
+red_blue:
+  - attack: "Use a compromised smart plug as a position on the same subnet as the work laptop."
+    defence: "Work devices on a segment that cannot talk to IoT devices at all."
+  - attack: "Serve a poisoned DNS answer and capture the corporate credential as it is typed."
+    defence: "Router hardened, corporate VPN with MFA, and DNS changes visible."
+  - attack: "Print a work document to a home multifunction printer that retains jobs."
+    defence: "Job retention set to hours, or work documents not printed at home."
 ---
 
 ## What this is

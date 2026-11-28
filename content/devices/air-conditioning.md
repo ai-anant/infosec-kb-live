@@ -7,6 +7,13 @@ weight: 115
 summary: "A compressor, a refrigerant circuit, and increasingly a Wi-Fi module with a vendor cloud account attached to the machine that costs the most to run."
 issues: ["home/issues/voice-assistant-in-bedroom"]
 tags: ["hvac", "ir", "heat-pump", "bms", "vendor-cloud"]
+red_blue:
+  - attack: "Take the vendor cloud account and run the system from outside the building."
+    defence: "2FA on the account, registered to a role address rather than a person."
+  - attack: "Use the IR bridge's open local API as an unauthenticated remote control."
+    defence: "IoT network, inbound blocked, local API disabled if unused."
+  - attack: "Let the server room sit on the same comfort schedule as the open plan."
+    defence: "A separate cooling unit and an independent temperature alarm with a text message."
 ---
 
 ## How it works

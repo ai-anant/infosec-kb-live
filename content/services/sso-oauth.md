@@ -7,6 +7,13 @@ weight: 20
 summary: "Everyone signs in once and every app gets a token. That token is the thing attackers steal now, because it does not ask for the password and it does not ask for the second factor."
 issues: ["office/issues/vpn-without-mfa"]
 tags: ["oauth", "saml", "tokens", "consent", "ssrf"]
+red_blue:
+  - attack: "Send a link to an application that requests mail and file access, and rely on the user clicking consent."
+    defence: "User consent disabled; only administrators can grant, and every grant is reviewed."
+  - attack: "Proxy the identity provider's login, relay the second factor, and take the resulting session token."
+    defence: "Token protection, device-bound sessions, and phishing-resistant authentication."
+  - attack: "Use a service principal with tenant-wide permissions whose secret was set by a contractor."
+    defence: "Least-privilege scopes, certificate credentials, and a quarterly review of enterprise applications."
 ---
 
 ## How it works

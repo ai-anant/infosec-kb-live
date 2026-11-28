@@ -7,6 +7,16 @@ weight: 30
 summary: "The account that resets every other password, and the channel through which most money is lost. No exploit required — just a convincing reply in a real thread."
 issues: ["office/issues/vpn-without-mfa"]
 tags: ["dmarc", "bec", "mailbox-rules", "legacy-auth"]
+tech: ["technologies/smtp-email", "technologies/dns"]
+red_blue:
+  - attack: "Send mail as the domain from an arbitrary server because nothing in DNS says otherwise."
+    defence: "SPF, DKIM and DMARC at p=reject, monitored through the aggregate reports."
+  - attack: "Hide the replies with a server-side rule so the victim sees a quiet, normal mailbox."
+    defence: "Alert on new rules that forward externally or move messages to a folder marked read."
+  - attack: "Authenticate with a password over IMAP, which cannot carry a second factor."
+    defence: "Legacy authentication blocked at the tenant, exceptions fixed rather than allowed."
+  - attack: "Reply inside a real thread with a new bank account for the next invoice."
+    defence: "Bank changes verified by calling a number already held \u2014 never one in the email."
 ---
 
 ## How it works

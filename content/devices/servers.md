@@ -7,6 +7,13 @@ weight: 30
 summary: "Every server has a second computer inside it that stays awake when the machine is off. It is the most powerful interface in the building and the least supervised."
 issues: ["office/issues/exposed-admin-panels", "office/issues/vpn-without-mfa"]
 tags: ["bmc", "ipmi", "hypervisor", "out-of-band", "vlan"]
+red_blue:
+  - attack: "Log into a management controller still on vendor default credentials from a public address."
+    defence: "Management plane on its own VLAN, credentials vaulted, exposure re-checked monthly."
+  - attack: "Use the legacy IPMI cipher that permits authentication bypass on a host nobody has updated."
+    defence: "Legacy cipher suites disabled, firmware on a separate patch schedule from the OS."
+  - attack: "Move from a normal desk to the hypervisor console because they share a VLAN."
+    defence: "Tier-0 separation: hypervisor management reachable only from a designated admin network."
 ---
 
 ## How it works

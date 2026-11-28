@@ -7,6 +7,14 @@ weight: 100
 summary: "A device whose failure mode is a door. Everything about how it is designed — the radio, the battery, the mechanical override — becomes a physical security question."
 issues: ["office/issues/badge-cloning", "home/issues/camera-default-password"]
 tags: ["ble", "relay", "fail-safe", "guest-codes", "physical"]
+tech: ["technologies/bluetooth"]
+red_blue:
+  - attack: "Use a guest code that was issued to a cleaner three years ago and never revoked."
+    defence: "Per-person credentials, with a review of who holds one each quarter."
+  - attack: "Bypass the electronics entirely with a bump key in the mechanical override."
+    defence: "A decent cylinder and a reinforced strike \u2014 the lock is not the weak point, the door is."
+  - attack: "Wait for the battery to fail and the lock to fail open."
+    defence: "Know the fail direction, monitor battery level, and keep a documented manual override."
 ---
 
 ## How it works

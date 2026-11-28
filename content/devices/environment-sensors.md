@@ -7,6 +7,13 @@ weight: 105
 summary: "Small, cheap, battery-powered, and the input to decisions a building makes on its own. When they are wrong, the building does the wrong thing confidently."
 issues: ["home/issues/voice-assistant-in-bedroom"]
 tags: ["sensors", "occupancy", "battery", "automation", "leak"]
+red_blue:
+  - attack: "Wait for a sensor battery to die, and for the automation to treat silence as normal."
+    defence: "Heartbeat alerting on every sensor, with batteries replaced on a schedule."
+  - attack: "Feed the mesh a false reading with a cheap radio, because the frame is the authorisation."
+    defence: "Authenticated sensors where available; critical rooms on wired monitoring as well."
+  - attack: "Harvest occupancy data that was never meant to be retained."
+    defence: "A written retention decision for every sensor that reports presence."
 ---
 
 ## How it works

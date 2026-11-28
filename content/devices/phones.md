@@ -7,6 +7,14 @@ weight: 50
 summary: "The device with the most permissions, the most sensors, and the account that holds everything else. It is also the one people unlock fifty times a day without thinking."
 issues: ["home/issues/voice-assistant-in-bedroom", "office/issues/vpn-without-mfa"]
 tags: ["android", "ios", "mdm", "permissions", "mfa"]
+tech: ["technologies/bluetooth"]
+red_blue:
+  - attack: "Send approval prompts until the person taps yes out of irritation."
+    defence: "Number matching, or a hardware key for anything privileged."
+  - attack: "Install an APK from outside the store and grant it message access."
+    defence: "Store-only installation, and a permission review twice a year."
+  - attack: "Port the number to a new SIM and receive the one-time codes."
+    defence: "Non-SMS second factors, plus a SIM PIN and a carrier port-lock."
 ---
 
 ## How it works

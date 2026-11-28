@@ -7,6 +7,13 @@ weight: 170
 summary: "The devices with the weakest security, the least oversight, and the user with the least ability to notice when something is wrong."
 issues: ["home/issues/voice-assistant-in-bedroom"]
 tags: ["toys", "baby-monitor", "coppa", "cloud", "privacy"]
+red_blue:
+  - attack: "Watch a cloud baby monitor that still uses the credentials from the box."
+    defence: "Direct-radio monitor, or a hardened cloud one on its own network."
+  - attack: "Take the parent's account and open the feed with a shared password."
+    defence: "App-level sharing rather than password sharing, so access can be revoked."
+  - attack: "Keep using a toy whose support ended two years ago."
+    defence: "Buy for the support lifetime, and replace rather than hope."
 ---
 
 ## How it works

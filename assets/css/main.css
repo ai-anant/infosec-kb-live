@@ -782,6 +782,50 @@ img, svg { max-width: 100%; }
 }
 .hero-more a { text-decoration-color: var(--rule); }
 
+/* ---------- offence / defence pairs ---------- */
+
+.redblue {
+  margin: 3.2rem 0 0;
+  border-top: 2px solid var(--ink);
+  padding-top: 1.6rem;
+}
+.rb-head { margin-bottom: 1.4rem; }
+.rb-title {
+  font-size: 1.22rem;
+  margin: 0 0 .35rem;
+}
+.rb-note {
+  font-size: .9rem;
+  color: var(--ink-soft);
+  max-width: 34rem;
+  margin: 0;
+}
+.rb-list { list-style: none; padding: 0; margin: 0; }
+.rb-list > li {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  border-top: 1px solid var(--rule-soft);
+}
+.rb-list > li:last-child { border-bottom: 1px solid var(--rule-soft); }
+@media (min-width: 48rem) {
+  .rb-list > li { grid-template-columns: 1fr 1fr; }
+}
+.rb-cell { padding: .9rem 0; }
+@media (min-width: 48rem) {
+  .rb-cell { padding: .9rem 1.2rem .9rem 0; }
+  .rb-defence { border-left: 1px solid var(--rule-soft); padding-left: 1.2rem; }
+}
+.rb-cell p { margin: .3rem 0 0; font-size: .93rem; }
+.rb-tag {
+  font-family: var(--mono); font-size: .58rem; letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.rb-tag-red { color: var(--accent-warm); }
+.rb-tag-blue { color: #2c4a7c; }
+.rb-attack p { color: var(--ink); }
+.rb-defence p { color: var(--ink-soft); }
+
 /* ---------- utilities ---------- */
 
 .section-rule { border-top: 1px solid var(--rule); margin: 3.5rem 0 0; }

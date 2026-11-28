@@ -7,6 +7,14 @@ weight: 200
 summary: "USB sticks, charging cables, hotel ports and the drive someone found in a car park. The oldest attack in the book, and still the one people fall for because it is physical."
 issues: []
 tags: ["usb", "badusb", "juice-jacking", "drop-attack"]
+tech: ["technologies/usb"]
+red_blue:
+  - attack: "Drop labelled sticks in the car park and wait for curiosity."
+    defence: "A written, blameless 'hand it in, do not plug it in' rule, and mass storage blocked."
+  - attack: "Plug in a device that presents as a keyboard and types commands."
+    defence: "New HID devices require authorisation; ports in public areas are power-only."
+  - attack: "Quick-format a drive and sell it with the data still recoverable."
+    defence: "Overwrite before disposal; encryption on anything that leaves the building."
 ---
 
 ## How it works

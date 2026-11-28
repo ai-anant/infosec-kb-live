@@ -7,6 +7,13 @@ weight: 60
 summary: "A microphone in the room, a wake word on the device, and everything after it going to somebody's cloud. The interesting question is not whether it listens — it is what happens after it decides it heard you."
 issues: ["home/issues/voice-assistant-in-bedroom"]
 tags: ["microphone", "cloud", "skills", "privacy", "transcripts"]
+red_blue:
+  - attack: "Take the household account and listen through Drop In."
+    defence: "Account 2FA, Drop In off, and one profile per adult."
+  - attack: "Install a skill with calendar and contact access that is never removed."
+    defence: "Quarterly skill audit with least privilege; anything unexplainable comes out."
+  - attack: "Read the recordings and transcripts stored against the account."
+    defence: "Auto-delete on, human review opted out, hardware mute when not in use."
 ---
 
 ## How it works

@@ -16,6 +16,11 @@ references:
   - title: "UK Action Fraud: identity fraud guidance"
     url: "https://www.actionfraud.police.uk/"
     kind: "guidance"
+red_blue:
+  - attack: "Recover statements from the recycling and answer a bank's verification questions with them."
+    defence: "Cross-cut shredder, and paperless statements where the bank supports it."
+  - attack: "Redirect post with a change-of-address and collect the documents that follow."
+    defence: "Notice missing post quickly; tell the sender and the bank rather than waiting."
 ---
 
 ## What this is

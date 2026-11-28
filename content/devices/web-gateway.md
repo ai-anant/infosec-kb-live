@@ -7,6 +7,14 @@ weight: 19
 summary: "The box that decides which websites exist. Either it inspects everything and breaks half the internet, or it inspects nothing and is a category list with a logo."
 issues: ["office/issues/guest-wifi-password"]
 tags: ["proxy", "tls-inspection", "dns", "doh", "pinning"]
+tech: ["technologies/tls", "technologies/dns"]
+red_blue:
+  - attack: "Serve a convincing certificate for any site once the inspection root key is obtained."
+    defence: "Root CA key offline or in hardware, with an explicit procedure for using it."
+  - attack: "Use the sites on the bypass list, where nothing is inspected."
+    defence: "A short bypass list, each entry dated and justified, reviewed quarterly."
+  - attack: "Bypass filtering entirely by switching the browser to DNS-over-HTTPS."
+    defence: "DoH blocked or managed at the network layer."
 ---
 
 ## How it works

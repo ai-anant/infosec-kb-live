@@ -13,6 +13,13 @@ references:
   - title: "NCSC: 10 Steps to Cyber Security"
     url: "https://www.ncsc.gov.uk/collection/10-steps-to-cyber-security"
     kind: "guidance"
+red_blue:
+  - attack: "Use an unlocked session to change a supplier's bank details and send the confirmation yourself."
+    defence: "Five-minute automatic lock, enforced by policy rather than guidance."
+  - attack: "Open the browser's saved passwords on a machine that is already logged in."
+    defence: "Password manager that re-locks with the screen."
+  - attack: "Photograph a screen or a whiteboard from the corridor."
+    defence: "Privacy filters on customer-facing desks; whiteboards cleared at end of day."
 ---
 
 ## What this is

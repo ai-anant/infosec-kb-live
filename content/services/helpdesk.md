@@ -7,6 +7,13 @@ weight: 60
 summary: "A team whose job is to bypass authentication for people who ask nicely. Every technical control in the organisation routes around it, so the verification step is the control."
 issues: []
 tags: ["social-engineering", "mfa-reset", "vishing", "process"]
+red_blue:
+  - attack: "Call the desk, claim to be travelling with a new phone, and ask for MFA to be re-enrolled."
+    defence: "Callback to a number already on record; manager approval for any MFA reset."
+  - attack: "Answer verification questions with details taken from a company website and a social profile."
+    defence: "Verify with something not published, and give agents explicit permission to refuse."
+  - attack: "Reset a privileged account by asking someone who does not know what privileged means."
+    defence: "A separate, slower path for privileged accounts, with a second agent."
 ---
 
 ## How it works

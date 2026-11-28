@@ -7,6 +7,13 @@ weight: 180
 summary: "A camera and a map of your floor plan on wheels, connected to a cloud account, that moves through every room in the building."
 issues: []
 tags: ["lidar", "mapping", "cloud", "camera", "iot"]
+red_blue:
+  - attack: "Download the floor plan from a cloud account protected by a reused password."
+    defence: "Local-only mapping where supported; otherwise 2FA and a unique password."
+  - attack: "Drive the camera-equipped model through the house at night."
+    defence: "Remote viewing off, camera physically blocked, no-go zones configured."
+  - attack: "Let a contractor's device stay connected to the corporate network after the contract ends."
+    defence: "Guest network, documented, removed on contract end."
 ---
 
 ## How it works

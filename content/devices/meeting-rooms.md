@@ -7,6 +7,14 @@ weight: 130
 summary: "The room where the most sensitive conversations happen, fitted out with devices that were installed by an AV contractor and have never been on an asset register."
 issues: ["office/issues/unlocked-screens", "office/issues/badge-cloning"]
 tags: ["teams-rooms", "zoom-rooms", "cast", "hdmi", "av"]
+tech: ["technologies/tls"]
+red_blue:
+  - attack: "Cast to the boardroom screen from the guest network during an all-hands."
+    defence: "PIN or approval for wireless presentation; the room on a separate network."
+  - attack: "Use the room's calendared service account to join meetings it should not see."
+    defence: "A role account owned by IT, with its own credentials and a documented owner."
+  - attack: "Watch through the room camera that nobody covers."
+    defence: "Physical shutters, and cameras not powered when the room is empty."
 ---
 
 ## How it works

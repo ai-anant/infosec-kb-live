@@ -13,6 +13,13 @@ references:
   - title: "NCSC: managing deployed devices"
     url: "https://www.ncsc.gov.uk/collection/device-security-guidance/managing-deployed-devices"
     kind: "guidance"
+red_blue:
+  - attack: "Log into the printer's web interface with the default password and read the address book."
+    defence: "Admin password changed; the interface restricted to a management network."
+  - attack: "Export the LDAP bind credentials stored in the device and authenticate with them."
+    defence: "A minimum-privilege service account, password vaulted rather than stored on the device."
+  - attack: "Recover documents from the disk when the device is returned at end of lease."
+    defence: "Secure erase or encrypted storage, and a wipe step in the lease-return process."
 ---
 
 ## What this is

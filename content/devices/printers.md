@@ -7,6 +7,14 @@ weight: 110
 summary: "A server with a paper tray. It holds documents, credentials, and an admin password that is almost always the default."
 issues: ["office/issues/mfp-default-admin"]
 tags: ["mfp", "spooler", "scan-to-email", "ldap", "stored-jobs"]
+tech: ["technologies/smb"]
+red_blue:
+  - attack: "Log into the web interface with the vendor default and change the scan-to-email destination."
+    defence: "Admin password changed; interface restricted to a management VLAN."
+  - attack: "Read the LDAP bind credentials out of the address book."
+    defence: "Minimum-privilege service account, password held in a vault rather than on the device."
+  - attack: "Recover documents from the disk when the device goes back at end of lease."
+    defence: "Job retention of hours, secure erase, and a wipe step in the return process."
 ---
 
 ## How it works

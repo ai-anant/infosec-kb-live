@@ -19,6 +19,15 @@ references:
   - title: "Shadowserver: router and IoT exposure reports"
     url: "https://www.shadowserver.org/what-we-do/network-reporting/"
     kind: "data"
+red_blue:
+  - attack: "Log in with the admin password printed on the router's own sticker."
+    defence: "Unique admin password, stored in a manager \u2014 not on a note beside the router."
+  - attack: "Change the DNS server the router hands out, so bank names resolve to an attacker's copy of the login page."
+    defence: "Fixed, monitored resolvers; check the DHCP DNS setting after any router change."
+  - attack: "Ask UPnP to open a port, exposing an internal service without a human deciding."
+    defence: "UPnP off unless a specific device needs it, and the forward list reviewed."
+  - attack: "Exploit an abandoned firmware on a router the vendor stopped supporting years ago."
+    defence: "Replace at end of support \u2014 roughly five years \u2014 and enable automatic updates."
 ---
 
 ## What this is

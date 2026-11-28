@@ -16,6 +16,13 @@ references:
   - title: "FTC: guidance on connected toys and devices"
     url: "https://www.cisa.gov/news-events/alerts/2017/07/17/fbi-releases-article-privacy-risks-associated-internet-connected-childrens-toys"
     kind: "guidance"
+red_blue:
+  - attack: "Obtain the household account and open Drop In on the bedroom speaker."
+    defence: "Account 2FA, Drop In off, separate profiles per adult."
+  - attack: "Install a skill that asks for calendar and contacts, and keeps the access."
+    defence: "Quarterly skill review, minimum scopes, and removal of anything with no owner."
+  - attack: "Read the stored recordings and transcripts attached to the account."
+    defence: "Recordings set to auto-delete, human review opted out."
 ---
 
 ## What this is
