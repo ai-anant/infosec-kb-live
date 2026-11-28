@@ -7,8 +7,8 @@ scene: "scene-home.html"
 scene_caption: "A cutaway of an ordinary house. Numbered dots are the things worth knowing about."
 hotspots:
   - slug: "router-never-configured"
-    x: 19.7
-    y: 79.0
+    x: 18.8
+    y: 77.9
   - slug: "camera-default-password"
     x: 51.7
     y: 58.4
@@ -22,8 +22,8 @@ hotspots:
     x: 71.4
     y: 59.6
   - slug: "paper-trail-in-the-bin"
-    x: 27.5
-    y: 84.3
+    x: 29.2
+    y: 90.0
 stats:
   - n: "06"
     k: "issues in this section"

@@ -15,6 +15,7 @@
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
+{{- $css := resources.Get "css/main.css" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 <link rel="alternate" type="application/rss+xml" href="{{ "index.xml" | relURL }}" title="{{ site.Title }}">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%2314161a'/><path d='M8 3.2 4.4 4.7v3.4c0 2.2 1.5 4 3.6 4.7 2.1-.7 3.6-2.5 3.6-4.7V4.7Z' fill='none' stroke='%23f7f5ef' stroke-width='1.1'/></svg>">
