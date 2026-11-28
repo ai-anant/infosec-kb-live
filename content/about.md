@@ -22,14 +22,31 @@ It assumes the reader is competent and busy, not careless. Nothing here is writt
 nothing here assumes the reader has a technical background. Where a claim needs evidence, it is
 linked.
 
+## How the site is built
+
+Three layers, deliberately, because each answers a different question.
+
+- **The room.** A drawing of an ordinary home and an ordinary office floor, with the problems marked
+  on it. This is the way in.
+- **The device.** Twenty-seven pages on how a particular thing works and why the same box is a
+  different problem on a kitchen counter than in a server room.
+- **The system.** Eight pages on what an office actually runs on — identity, mail, files, chat, the
+  helpdesk, backups — where the failures are accounts and policies rather than hardware.
+
+The office also opens to a third level: the rack, drawn as an elevation, because a cupboard full of
+appliances is where most of those controls physically live.
+
 ## How to use it
 
 - **For yourself** — start with the environment you are in, follow the drawing, read the two or
   three issues that apply, then print the checklist.
-- **For a session** — the drawing is the agenda. Numbered dots give you six items in a fixed
-  order, and each one has a page you can project.
+- **For a session** — the drawing is the agenda. Numbered dots give you a fixed order, each with a
+  page you can project; zoom into a room when someone asks "what about that thing on the wall".
 - **For an organisation** — the office checklist is separated into effort tiers so that the
-  configuration work is not blocked behind the budget work.
+  configuration work is not blocked behind the budget work. The systems pages are written for the
+  person who owns a platform rather than a room.
+- **For a word you did not expect** — the [glossary]({{< relref "/glossary" >}}) defines the
+  twenty-two terms doing most of the work.
 
 ## Corrections
 

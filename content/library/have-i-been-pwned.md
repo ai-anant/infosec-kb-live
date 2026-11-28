@@ -1,5 +1,6 @@
 ---
 title: "Have I Been Pwned"
+layout: "library-entry"
 kind: "tool"
 audience: "home"
 level: "intro"

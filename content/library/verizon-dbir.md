@@ -1,5 +1,6 @@
 ---
 title: "Data Breach Investigations Report"
+layout: "library-entry"
 kind: "report"
 audience: "office"
 level: "intermediate"

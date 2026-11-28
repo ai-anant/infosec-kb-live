@@ -1,5 +1,6 @@
 ---
 title: "Proxmark3"
+layout: "library-entry"
 kind: "tool"
 audience: "office"
 level: "technical"

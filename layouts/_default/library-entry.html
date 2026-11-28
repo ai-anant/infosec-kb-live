@@ -1,0 +1,76 @@
+{{ define "main" }}
+{{ $e := . }}
+<div class="wrap">
+  <div class="page-head">
+    <p class="crumbs">
+      <a href="{{ site.Home.RelPermalink }}">Home</a><span>/</span>
+      <a href="{{ "library/" | relURL }}">Library</a><span>/</span>{{ .Title }}
+    </p>
+    <h1>{{ .Title }}</h1>
+    <p class="device-meta">
+      {{ with .Params.kind }}<span class="chip chip-room">{{ . }}</span>{{ end }}
+      {{ with .Params.audience }}<span class="chip chip-env">{{ . }}</span>{{ end }}
+      {{ with .Params.level }}<span class="chip chip-effort">{{ . }}</span>{{ end }}
+    </p>
+    {{ with .Params.authors }}<p class="byline" style="margin-top:1rem">{{ . }}</p>{{ end }}
+  </div>
+</div>
+
+<div class="wrap article">
+  <div class="article-grid">
+    <div class="prose">
+      <p class="lede" style="font-size:1.12rem; color:var(--ink-soft)">{{ .Params.why }}</p>
+
+      <p style="margin-top:2rem">
+        <a class="outlink" href="{{ .Params.link }}" rel="noopener">Read it at the source →</a>
+      </p>
+
+      {{ with .Content }}{{ . }}{{ end }}
+
+      {{/* reverse index: the pages on this site that cite this link */}}
+      {{ $url := .Params.link }}
+      {{ $cited := slice }}
+      {{ range where site.RegularPages "Section" "!=" "library" }}
+        {{ $issue := . }}
+        {{ range .Params.references }}
+          {{ if eq .url $url }}{{ $cited = $cited | append $issue }}{{ end }}
+        {{ end }}
+      {{ end }}
+      {{ $cited = uniq $cited }}
+      {{ with $cited }}
+      <h2>Where this is cited here</h2>
+      <ul>
+        {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+      </ul>
+      {{ end }}
+    </div>
+
+    <aside class="aside">
+      <div class="aside-block">
+        <p class="mono-label">Reading time</p>
+        <p class="small muted">{{ .Params.level }} level. Written for {{ with .Params.audience }}{{ if eq . "both" }}both environments{{ else }}the {{ . }}{{ end }}{{ else }}both environments{{ end }}.</p>
+      </div>
+      <div class="aside-block">
+        <p class="mono-label">More in the library</p>
+        <ul>
+          {{ $self := . }}
+          {{ range first 6 (where (where site.RegularPages "Section" "library") "Permalink" "ne" .Permalink) }}
+            <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+          {{ end }}
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <div class="nextsteps">
+    <a class="nextstep" href="{{ "library/" | relURL }}">
+      <span class="mono-label">Browse</span>
+      <strong>The whole library →</strong>
+    </a>
+    <a class="nextstep" href="{{ .Params.link }}" rel="noopener">
+      <span class="mono-label">Elsewhere</span>
+      <strong>Read the original →</strong>
+    </a>
+  </div>
+</div>
+{{ end }}

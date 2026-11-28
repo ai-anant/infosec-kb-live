@@ -16,10 +16,11 @@
         {{ with .note }}<p class="tier-note">{{ . }}</p>{{ end }}
         <ul class="checklist">
           {{ range .items }}
+          {{ $item := . }}
           <li>
-            {{ .text }}
-            {{ with .why }}<span class="why">{{ . }}</span>{{ end }}
-            {{ with .link }}<a class="small" style="font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase" href="{{ printf "%s%s" site.Home.RelPermalink . }}">details →</a>{{ end }}
+            {{ $item.text }}
+            {{ with $item.why }}<span class="why">{{ . }}</span>{{ end }}
+            {{ with $item.link }}<a class="small" style="font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase" href="{{ printf "%s%s" site.Home.RelPermalink . }}" aria-label="Details: {{ $item.text }}">details →</a>{{ end }}
           </li>
           {{ end }}
         </ul>

@@ -1,5 +1,6 @@
 ---
 title: "ENISA Threat Landscape"
+layout: "library-entry"
 kind: "report"
 audience: "office"
 level: "intermediate"

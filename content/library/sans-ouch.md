@@ -1,5 +1,6 @@
 ---
 title: "OUCH! Security Awareness Newsletter"
+layout: "library-entry"
 kind: "guidance"
 audience: "both"
 level: "intro"

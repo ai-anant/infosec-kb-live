@@ -1,5 +1,6 @@
 ---
 title: "Secure Our World"
+layout: "library-entry"
 kind: "guidance"
 audience: "both"
 level: "intro"

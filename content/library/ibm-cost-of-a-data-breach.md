@@ -1,5 +1,6 @@
 ---
 title: "Cost of a Data Breach Report"
+layout: "library-entry"
 kind: "report"
 audience: "office"
 level: "intermediate"

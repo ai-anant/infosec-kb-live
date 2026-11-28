@@ -1,0 +1,36 @@
+{{ define "main" }}
+<div class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="{{ site.Home.RelPermalink }}">Home</a><span>/</span>Not found</p>
+    <h1>404 — nothing at this address</h1>
+    <p class="lede">The page has moved, never existed, or was renamed when the site was reshaped. Nothing is broken on your end.</p>
+  </div>
+</div>
+
+<div class="wrap article">
+  <div class="article-grid">
+    <div class="prose">
+      <h2>Where to go instead</h2>
+      <ul>
+        <li><a href="{{ "home/" | relURL }}">The home</a> — a cutaway of an ordinary house</li>
+        <li><a href="{{ "office/" | relURL }}">The office</a> — a floor plan and the systems behind it</li>
+        <li><a href="{{ "devices/" | relURL }}">Devices</a> — 27 things with a power cable</li>
+        <li><a href="{{ "services/" | relURL }}">Systems</a> — identity, mail, files, chat, helpdesk</li>
+        <li><a href="{{ "library/" | relURL }}">Library</a> — the reading that is worth the time</li>
+        <li><a href="{{ "everything/" | relURL }}">Everything</a> — one list of every page</li>
+      </ul>
+      <p class="muted">If you followed a link from inside the site, that link is a bug worth reporting — the repository is public.</p>
+    </div>
+    <aside class="aside">
+      <div class="aside-block">
+        <p class="mono-label">Most visited</p>
+        <ul>
+          <li><a href="{{ "home/issues/router-never-configured/" | relURL }}">The router nobody logged into</a></li>
+          <li><a href="{{ "office/issues/vpn-without-mfa/" | relURL }}">VPN without a second factor</a></li>
+          <li><a href="{{ "home/tips/" | relURL }}">The home checklist</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+{{ end }}

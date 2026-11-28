@@ -1,0 +1,71 @@
+{{ define "main" }}
+<div class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="{{ site.Home.RelPermalink }}">Home</a><span>/</span>Everything</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.summary }}<p class="lede">{{ . }}</p>{{ end }}
+  </div>
+</div>
+
+<div class="wrap article">
+  <div class="prose" style="max-width:52rem">
+
+    {{ range $env := slice "home" "office" }}
+      {{ $root := site.GetPage $env }}
+      <h2>{{ $root.Title }}</h2>
+      <ul class="index-list">
+        <li><a href="{{ $root.RelPermalink }}">The room, drawn</a> <span class="muted">— overview, hotspots, room zoom</span></li>
+        <li><a href="{{ with site.GetPage (printf "%s/threat-model" $env) }}{{ .RelPermalink }}{{ end }}">Threat model</a> <span class="muted">— assets, actors, paths</span></li>
+        <li><a href="{{ with site.GetPage (printf "%s/tips" $env) }}{{ .RelPermalink }}{{ end }}">Checklist</a> <span class="muted">— tiered by effort</span></li>
+        <li><a href="{{ with site.GetPage (printf "%s/issues" $env) }}{{ .RelPermalink }}{{ end }}">All issues</a> <span class="muted">— {{ len (where site.RegularPages "Params.env" $env) }} pages</span></li>
+      </ul>
+      <ul class="index-sublist">
+        {{ range where site.RegularPages "Params.env" $env }}
+          <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>
+            {{ with .Params.severity }}<span class="chip chip-{{ . }}">{{ . }}</span>{{ end }}
+          </li>
+        {{ end }}
+      </ul>
+    {{ end }}
+
+    <h2>Devices <span class="muted" style="font-size:.7em">{{ len (where site.RegularPages "Section" "devices") }}</span></h2>
+    <ul class="index-sublist">
+      {{ range (where site.RegularPages "Section" "devices").ByWeight }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          <span class="muted">— {{ delimit .Params.envs " · " }}</span>
+        </li>
+      {{ end }}
+    </ul>
+
+    <h2>Systems <span class="muted" style="font-size:.7em">{{ len (where site.RegularPages "Section" "services") }}</span></h2>
+    <ul class="index-sublist">
+      {{ range (where site.RegularPages "Section" "services").ByWeight }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          <span class="muted">— {{ .Params.category }}</span>
+        </li>
+      {{ end }}
+    </ul>
+
+    <h2>The cupboard</h2>
+    <ul class="index-sublist">
+      <li><a href="{{ "office/the-edge/" | relURL }}">The cupboard, opened</a> <span class="muted">— level three, a rack elevation</span></li>
+    </ul>
+
+    <h2>Library <span class="muted" style="font-size:.7em">{{ len (where site.RegularPages "Section" "library") }}</span></h2>
+    <ul class="index-sublist">
+      {{ range (where site.RegularPages "Section" "library").ByWeight }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="muted">— {{ .Params.authors }}</span></li>
+      {{ end }}
+    </ul>
+
+    <h2>Reference</h2>
+    <ul class="index-sublist">
+      <li><a href="{{ "glossary/" | relURL }}">Glossary</a> <span class="muted">— the words doing the work</span></li>
+      <li><a href="{{ "about/" | relURL }}">About &amp; licence</a></li>
+      <li><a href="{{ "index.xml" | relURL }}">RSS feed</a></li>
+    </ul>
+
+    {{ with .Content }}<div style="margin-top:2.5rem">{{ . }}</div>{{ end }}
+  </div>
+</div>
+{{ end }}

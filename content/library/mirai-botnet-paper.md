@@ -1,5 +1,6 @@
 ---
 title: "Understanding the Mirai Botnet"
+layout: "library-entry"
 kind: "paper"
 audience: "both"
 level: "technical"

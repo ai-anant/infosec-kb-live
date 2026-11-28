@@ -1,0 +1,42 @@
+{{ define "main" }}
+<div class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="{{ site.Home.RelPermalink }}">Home</a><span>/</span>Glossary</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.summary }}<p class="lede">{{ . }}</p>{{ end }}
+  </div>
+</div>
+
+<div class="wrap article">
+  <div class="article-grid">
+    <div class="prose">
+      <dl class="glossary">
+        {{ range .Params.terms }}
+        {{ $t := . }}
+        <div class="gloss-item">
+          <dt id="{{ $t.term | urlize }}">
+            {{ $t.term }}
+            {{ with $t.also }}<span class="gloss-also">{{ . }}</span>{{ end }}
+          </dt>
+          <dd>
+            <p>{{ $t.def }}</p>
+            {{ with $t.link }}
+            <a class="gloss-link" href="{{ printf "%s%s/" site.Home.RelPermalink . }}">{{ $t.linkLabel }} →</a>
+            {{ end }}
+          </dd>
+        </div>
+        {{ end }}
+      </dl>
+      {{ .Content }}
+    </div>
+    <aside class="aside">
+      <div class="aside-block">
+        <p class="mono-label">Jump to</p>
+        <ul>
+          {{ range .Params.terms }}<li><a href="#{{ .term | urlize }}">{{ .term }}</a></li>{{ end }}
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+{{ end }}

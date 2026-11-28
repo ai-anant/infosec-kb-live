@@ -1,5 +1,6 @@
 ---
 title: "Cyber Aware"
+layout: "library-entry"
 kind: "guidance"
 audience: "home"
 level: "intro"

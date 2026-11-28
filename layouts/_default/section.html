@@ -187,9 +187,14 @@
     <h2>Everything with a power cable and an opinion</h2>
     <span class="mono-label" style="margin:0">{{ len .RegularPagesRecursive }} devices</span>
   </div>
-  <div class="cards">
+  <div class="filter-bar" data-filter-bar>
+    <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All <span>{{ len .RegularPagesRecursive }}</span></button>
+    <button type="button" class="filter-btn" data-filter="home" aria-pressed="false">Home</button>
+    <button type="button" class="filter-btn" data-filter="office" aria-pressed="false">Office</button>
+  </div>
+  <div class="cards" data-filter-target>
     {{ range .RegularPagesRecursive.ByWeight }}
-      <a class="card" href="{{ .RelPermalink }}">
+      <a class="card" href="{{ .RelPermalink }}" data-env="{{ delimit .Params.envs " " }}">
         <h3>{{ .Title }}</h3>
         {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
         <div class="card-foot">
@@ -199,6 +204,7 @@
       </a>
     {{ end }}
   </div>
+  <script src="{{ "js/device-filter.js" | relURL }}" defer></script>
 </div>
 {{ end }}
 
@@ -233,9 +239,10 @@
           {{ with .Params.audience }}{{ . }}{{ end }}{{ with .Params.level }} · {{ . }}{{ end }}
         </div>
         <div>
-          <h3><a href="{{ .Params.link }}" rel="noopener">{{ .Title }}</a></h3>
+          <h2 class="lib-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
           {{ with .Params.authors }}<p class="byline">{{ . }}</p>{{ end }}
           <p class="why">{{ .Params.why }}</p>
+          <p class="lib-out"><a href="{{ .Params.link }}" rel="noopener">Read at the source ↗</a></p>
         </div>
       </li>
     {{ end }}
