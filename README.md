@@ -14,6 +14,9 @@ office ─►  Office environment ──►  floor plan of a typical office
                                      ├─ tips (tiered checklist, prints cleanly)
                                      └─ devices (how it works, then home vs office)
 
+systems  ──►  8 system pages (AD/Entra, SSO/OAuth, email, SharePoint, chat,
+              helpdesk, backup, endpoint management) — split by office scale
+
 devices  ──►  20 device pages, each split by environment
               e.g. the same voice assistant is a bedroom decision and a
               boardroom transcription problem
@@ -41,6 +44,8 @@ Build output goes to `public/` (gitignored) and is published to the `gh-pages` b
 - [x] Original SVG scenes with numbered, linkable hotspots (6 per environment)
 - [x] 20 device pages: how it works, what's inside, home concerns, office concerns, checks, actions
 - [x] Two-way links: environment → devices, devices → issues, issues → devices
+- [x] 8 office system pages + a systems map showing everything hanging off identity
+- [x] Diagrams go full width and pan on phones rather than shrinking to unreadable
 - [x] Verified: build clean, 0 broken internal links, 50 external links responding, no horizontal
       overflow at 390px or 1280px, hotspot click-through lands on the right issue
 - [ ] More environments (school, clinic, small shop)

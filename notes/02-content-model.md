@@ -130,9 +130,58 @@ issue.
 **Adding a device** is one file plus one line in `content/devices/_index.md` if the count changes.
 The count in the lede is written by hand — check it.
 
+## System pages (`/services/`)
+
+The third content type, added because the office is not only a floor. Devices answer "what is in the
+room"; systems answer "what is the company actually running on, and who holds the keys".
+
+These are office-only, so the environment split does not apply. The split that matters for software
+is **scale**, because the failure modes genuinely differ: in a small office one person is the whole
+IT department, and in a large one the problem is process nobody can see the edges of.
+
+```markdown
+{{< env "Small office" >}}
+### What goes wrong when one person is the IT department
+- ...
+### The small-office specific failure
+- ...
+{{< /env >}}
+
+{{< env "Larger organisation" >}}
+### What goes wrong at scale
+- ...
+### The larger-organisation specific failure
+- ...
+{{< /env >}}
+```
+
+The `env` shortcode slugifies its argument, so any label works and gets its own accent colour. Known
+keys (`home`, `office`) get nicer display text; anything else is used verbatim. Colours live in
+`main.css` under `.env-block-<slug>`.
+
+Two diagrams sit on the office hub, deliberately: the floor plan (physical) and the systems map
+(everything hangs off identity). Both are full-width figures with a `.scene-inner` wrapper, which is
+what lets them pan on a phone instead of shrinking to unreadable text.
+
+**Front matter:**
+
+```yaml
+---
+title: "Active Directory and Entra ID"
+layout: "service"
+category: "identity"     # identity | email | files | collaboration | operations
+hosted: "hybrid"         # cloud | on-prem | hybrid — shown as a chip
+weight: 10
+summary: "One sentence."
+issues: ["office/issues/vpn-without-mfa"]
+---
+```
+
 ## Cross-links
 
 - environment hub → devices (filtered by `envs`)
+- office hub → all systems, with the systems map
+- system → the issues that reference it
 - device → issues (`issues:` front matter)
 - issue → device (reverse lookup on the same field), plus the generic "more in here" list
 - library → the research behind specific claims, via `references:` on issue pages
