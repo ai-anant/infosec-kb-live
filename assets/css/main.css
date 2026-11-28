@@ -823,7 +823,8 @@ img, svg { max-width: 100%; }
 /* ---------- print ---------- */
 
 @media print {
-  .topbar, .footer, .hotspot, .skip, .nextsteps, .edit-link { display: none !important; }
+  .topbar, .footer, .hotspot, .skip, .nextsteps, .edit-link,
+  .aside, .scene-more, .zoom-bar, .filter-bar, .pan-hint { display: none !important; }
   body { background: #fff; font-size: 11pt; }
   body::before { display: none; }
   .prose { max-width: none; }
