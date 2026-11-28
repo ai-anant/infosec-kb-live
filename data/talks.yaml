@@ -1,0 +1,441 @@
+talks:
+- year: 2025
+  edition: Black Hat USA 2025
+  title: Abusing Entra OAuth for Fun and Access to Internal Microsoft Applications
+  why: OAuth grants inside a tenant are the quietest way into internal applications, and the fix is governance
+    rather than a patch.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202025/Abusing%20Entra%20OAuth%20for%20Fun%20and%20Access%20to%20Internal%20Microsoft%20Applications.mp4
+  topics:
+  - label: 'Services: SSO and OAuth'
+    url: services/sso-oauth
+- year: 2025
+  edition: Black Hat USA 2025
+  title: Advanced Active Directory to Entra ID Lateral Movement Techniques
+  why: The hybrid path between the directory everyone owns and the tenant everyone rents.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202025/Advanced%20Active%20Directory%20to%20Entra%20ID%20Lateral%20Movement%20Techniques.mp4
+  topics:
+  - label: 'Services: Active Directory'
+    url: services/active-directory
+- year: 2025
+  edition: Black Hat USA 2025
+  title: Exploiting DNS for Stealthy User Tracking
+  why: DNS sees everything and logs almost nothing; this is what a resolver can tell about the people
+    behind it.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202025/Exploiting%20DNS%20for%20Stealthy%20User%20Tracking.mp4
+  topics:
+  - label: 'Technology: DNS'
+    url: technologies/dns
+- year: 2025
+  edition: Black Hat USA 2025
+  title: Turning Camera Surveillance on its Axis
+  why: Cameras pointed at a household, and what that footage is worth to someone else.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202025/Turning%20Camera%20Surveillance%20on%20its%20Axis.mp4
+  topics:
+  - label: 'Devices: cameras'
+    url: devices/cameras
+  - label: 'Technology: TLS'
+    url: technologies/tls
+- year: 2025
+  edition: Black Hat USA 2025
+  title: Wormable Zero-Click RCE in AirPlay Impacts Billions of Apple and IoT Devices
+  why: A protocol baked into speakers, televisions and set-top boxes, reachable without a password on
+    the same network.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202025/Wormable%20Zero-Click%20RCE%20in%20AirPlay%20Impacts%20Billions%20of%20Apple%20and%20IoT%20Devices.mp4
+  topics:
+  - label: 'Devices: smart TV'
+    url: devices/smart-tv
+  - label: 'Technology: Wi-Fi'
+    url: technologies/wifi
+- year: 2025
+  edition: Black Hat USA 2025
+  title: Lost & Found The Hidden Risks of Account Recovery in a Passwordless Future
+  why: Account recovery is the bypass that skips every control you built, and it belongs to the helpdesk.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202025/Lost%20%26%20Found%20The%20Hidden%20Risks%20of%20Account%20Recovery%20in%20a%20Passwordless%20Future.mp4
+  topics:
+  - label: 'Services: helpdesk'
+    url: services/helpdesk
+- year: 2024
+  edition: Black Hat USA 2024
+  title: 'Low Energy to High Energy: Hacking Nearby EV-Chargers Over Bluetooth'
+  why: Bluetooth, not as a pairing problem but as a control channel for equipment that matters physically.
+  schedule: https://www.blackhat.com/us-24/briefings/schedule/#low-energy-to-high-energy-hacking-nearby-ev-chargers-over-bluetooth-39732
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202024/Low%20Energy%20to%20High%20Energy%20Hacking%20Nearby%20EV-Chargers%20Over%20Bluetooth.mp4
+  topics:
+  - label: 'Technology: Bluetooth'
+    url: technologies/bluetooth
+- year: 2024
+  edition: Black Hat USA 2024
+  title: Surveilling the Masses with Wi-Fi Positioning Systems
+  why: The household's own access points become a positioning system that needs no cooperation from the
+    phones.
+  schedule: https://www.blackhat.com/us-24/briefings/schedule/#surveilling-the-masses-with-wi-fi-positioning-systems-38430
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202024/Surveilling%20the%20Masses%20with%20Wi-Fi%20Positioning%20Systems.mp4
+  topics:
+  - label: 'Technology: Wi-Fi'
+    url: technologies/wifi
+- year: 2024
+  edition: Black Hat USA 2024
+  title: 'Tunnel Vision: Exploring VPN Post-Exploitation Techniques'
+  why: What an attacker does with the access you gave them through the VPN, and why the tunnel should
+    not be the boundary.
+  schedule: https://www.blackhat.com/us-24/briefings/schedule/#tunnel-vision-exploring-vpn-post-exploitation-techniques-39617
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202024/Tunnel%20Vision%20Exploring%20VPN%20Post-Exploitation%20Techniques.mp4
+  topics:
+  - label: 'Devices: VPN and ZTNA'
+    url: devices/remote-access
+- year: 2024
+  edition: Black Hat USA 2024
+  title: 'UnOAuthorized: A Technique to Privilege Escalation to Global Administrator'
+  why: A route from an ordinary application role to global administrator — the identity failure this site
+    calls tier zero.
+  schedule: https://www.blackhat.com/us-24/briefings/schedule/#unoauthorized-a-technique-to-privilege-escalation-to-global-administrator-39231
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202024/UnOAuthorized%20A%20Technique%20to%20Privilege%20Escalation%20to%20Global%20Administrator.mp4
+  topics:
+  - label: 'Services: Active Directory'
+    url: services/active-directory
+- year: 2024
+  edition: Black Hat USA 2024
+  title: 'Into the Inbox: Novel Email Spoofing Attack Patterns'
+  why: Spoofing patterns that survive a naive DMARC deployment.
+  schedule: https://www.blackhat.com/us-24/briefings/schedule/#into-the-inbox-novel-email-spoofing-attack-patterns-39962
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202024/Into%20the%20Inbox%20Novel%20Email%20Spoofing%20Attack%20Patterns.mp4
+  topics:
+  - label: 'Technology: email'
+    url: technologies/smtp-email
+- year: 2024
+  edition: Black Hat USA 2024
+  title: 'Splitting the Email Atom: Exploiting Parsers to Bypass Access Controls'
+  why: Parser differences between mail systems, and why a message can be two things at once.
+  schedule: https://www.blackhat.com/us-24/briefings/schedule/#splitting-the-email-atom-exploiting-parsers-to-bypass-access-controls-39193
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202024/Splitting%20the%20Email%20Atom%20Exploiting%20Parsers%20to%20Bypass%20Access%20Controls.mp4
+  topics:
+  - label: 'Technology: email'
+    url: technologies/smtp-email
+- year: 2024
+  edition: Black Hat USA 2024
+  title: 'MaLDAPtive: Diving Deep Into LDAP Obfuscation, Deobfuscation & Detection'
+  why: 'LDAP obfuscation from the defender''s side: what directory traffic can hide from a filter.'
+  schedule: https://www.blackhat.com/us-24/briefings/schedule/#maldaptive-diving-deep-into-ldap-obfuscation-deobfuscation-38-detection-38458
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202024/MaLDAPtive%20Diving%20Deep%20Into%20LDAP%20Obfuscation%2C%20Deobfuscation%20%26%20Detection.mp4
+  topics:
+  - label: 'Services: Active Directory'
+    url: services/active-directory
+- year: 2024
+  edition: Black Hat USA 2024
+  title: 'Hook, Line and Sinker: Phishing Windows Hello for Business'
+  why: Phishing that targets the authentication mechanism itself rather than the password.
+  schedule: https://www.blackhat.com/us-24/briefings/schedule/#hook-line-and-sinker-phishing-windows-hello-for-business-39453
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202024/Hook%2C%20Line%20and%20Sinker%20Phishing%20Windows%20Hello%20for%20Business.mp4
+  topics:
+  - label: 'Services: SSO and OAuth'
+    url: services/sso-oauth
+- year: 2024
+  edition: Black Hat USA 2024
+  title: 'ACE Up the Sleeve: Hacking Into Apple''s New USB-C Controller'
+  why: The USB-C controller is a computer inside the cable, and this is what it will do.
+  schedule: https://www.blackhat.com/us-24/briefings/schedule/#ace-up-the-sleeve-hacking-into-apple39s-new-usb-c-controller-40102
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202024/ACE%20Up%20the%20Sleeve%20Hacking%20Into%20Apple%27s%20New%20USB-C%20Controller.mp4
+  topics:
+  - label: 'Technology: USB'
+    url: technologies/usb
+- year: 2023
+  edition: Black Hat USA 2023
+  title: A Pain in the NAS Exploiting Cloud Connectivity to PWN Your NAS
+  why: Consumer and small-business storage exposed through a vendor's cloud relay — exactly the pattern
+    this site warns about.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202023/A%20Pain%20in%20the%20NAS%20Exploiting%20Cloud%20Connectivity%20to%20PWN%20Your%20NAS.mp4
+  topics:
+  - label: 'Devices: network drive'
+    url: devices/network-drive
+- year: 2023
+  edition: Black Hat USA 2023
+  title: Badge of Shame Breaking into Secure Facilities with OSDP
+  why: The protocol behind office door readers, and how far a cloned or spoofed credential gets you inside
+    a building.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202023/Badge%20of%20Shame%20Breaking%20into%20Secure%20Facilities%20with%20OSDP.mp4
+  topics:
+  - label: 'Devices: locks and access'
+    url: devices/smart-locks
+- year: 2023
+  edition: Black Hat USA 2023
+  title: MaginotDNS Attacking the Boundary of DNS Caching Protection
+  why: Attacks on the boundary between a caching resolver and the authority above it.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202023/MaginotDNS%20Attacking%20the%20Boundary%20of%20DNS%20Caching%20Protection.mp4
+  topics:
+  - label: 'Technology: DNS'
+    url: technologies/dns
+- year: 2023
+  edition: Black Hat USA 2023
+  title: One Drive, Double Agent Clouded OneDrive Turns Sides
+  why: Cloud file sync as both the target and the exfiltration channel.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202023/One%20Drive%2C%20Double%20Agent%20Clouded%20OneDrive%20Turns%20Sides.mp4
+  topics:
+  - label: 'Services: SharePoint'
+    url: services/sharepoint
+- year: 2023
+  edition: Black Hat USA 2023
+  title: A SSLippery Slope Unraveling the Hidden Dangers of Certificate Misuse
+  why: 'Certificate misuse in the wild: what a valid certificate actually proves.'
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202023/A%20SSLippery%20Slope%20Unraveling%20the%20Hidden%20Dangers%20of%20Certificate%20Misuse.mp4
+  topics:
+  - label: 'Technology: TLS'
+    url: technologies/tls
+- year: 2023
+  edition: Black Hat USA 2023
+  title: mTLS When Certificate Authentication is Done Wrong
+  why: Mutual TLS is often deployed as a formality, and a formality is not authentication.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202023/mTLS%20When%20Certificate%20Authentication%20is%20Done%20Wrong.mp4
+  topics:
+  - label: 'Technology: TLS'
+    url: technologies/tls
+- year: 2023
+  edition: Black Hat USA 2023
+  title: A Manufacturer's Post-Shipment Approach to Fend-Off IoT Malware in Home Appliances
+  why: Home appliances as an attack surface, from the people who have to support them afterwards.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202023/A%20Manufacturer%27s%20Post-Shipment%20Approach%20to%20Fend-Off%20IoT%20Malware%20in%20Home%20Appliances.mp4
+  topics:
+  - label: 'Devices: smart appliances'
+    url: devices/smart-appliances
+- year: 2022
+  edition: Black Hat USA 2022
+  title: BrokenMesh New Attack Surfaces of Bluetooth Mesh
+  why: 'Bluetooth mesh: the same trust model as the Zigbee and Thread meshes on the home page, with the
+    same questions about keys.'
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202022/BrokenMesh%20New%20Attack%20Surfaces%20of%20Bluetooth%20Mesh.mp4
+  topics:
+  - label: 'Technologies: mesh'
+    url: technologies/zigbee-thread-matter
+- year: 2022
+  edition: Black Hat USA 2022
+  title: Ghost in the Wireless, iwlwifi Edition
+  why: Attacks inside the Wi-Fi driver itself — below anything you can configure.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202022/Ghost%20in%20the%20Wireless%2C%20iwlwifi%20Edition.mp4
+  topics:
+  - label: 'Technology: Wi-Fi'
+    url: technologies/wifi
+- year: 2022
+  edition: Black Hat USA 2022
+  title: I Am Whoever I Say I Am Infiltrating Identity Providers Using a 0Click Exploit
+  why: Identity providers as the target rather than the control.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202022/I%20Am%20Whoever%20I%20Say%20I%20Am%20Infiltrating%20Identity%20Providers%20Using%20a%200Click%20Exploit.mp4
+  topics:
+  - label: 'Services: SSO and OAuth'
+    url: services/sso-oauth
+- year: 2022
+  edition: Black Hat USA 2022
+  title: Elevating Kerberos to the Next Level
+  why: The ticket system that authorises everything on a Windows network, taken further than intended.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202022/Elevating%20Kerberos%20to%20the%20Next%20Level.mp4
+  topics:
+  - label: 'Services: Active Directory'
+    url: services/active-directory
+- year: 2021
+  edition: Black Hat USA 2021
+  title: FragAttacks Breaking Wi-Fi through Fragmentation and Aggregation
+  why: Fragmentation and aggregation flaws that survived in Wi-Fi for years, in every device that implemented
+    the standard.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202021/FragAttacks%20Breaking%20Wi-Fi%20through%20Fragmentation%20and%20Aggregation.mp4
+  topics:
+  - label: 'Technology: Wi-Fi'
+    url: technologies/wifi
+- year: 2021
+  edition: Black Hat USA 2021
+  title: Certified Pre-Owned Abusing Active Directory Certificate Services
+  why: Active Directory Certificate Services turned into a domain-wide escalation path.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202021/Certified%20Pre-Owned%20Abusing%20Active%20Directory%20Certificate%20Services.mp4
+  topics:
+  - label: 'Services: Active Directory'
+    url: services/active-directory
+- year: 2021
+  edition: Black Hat USA 2021
+  title: Diving in to Spooler Discovering LPE and RCE Vulnerabilities in Windows Printer
+  why: The Windows print spooler, and why the printer is a server with a queue nobody watches.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202021/Diving%20in%20to%20Spooler%20Discovering%20LPE%20and%20RCE%20Vulnerabilities%20in%20Windows%20Printer.mp4
+  topics:
+  - label: 'Devices: printers'
+    url: devices/printers
+- year: 2021
+  edition: Black Hat USA 2021
+  title: A New Class of DNS Vulnerabilities Affecting Many DNS-as-Service Platforms
+  why: What happens when DNS is a managed service rather than a server in a cupboard.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202021/A%20New%20Class%20of%20DNS%20Vulnerabilities%20Affecting%20Many%20DNS-as-Service%20Platforms.mp4
+  topics:
+  - label: 'Technology: DNS'
+    url: technologies/dns
+- year: 2021
+  edition: Black Hat USA 2021
+  title: ALPACA Application Layer Protocol Confusion - Analyzing and Mitigating Cracks in TLS Authentication
+  why: 'Protocol confusion in TLS: the certificate proves a name, not the protocol behind the port.'
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202021/ALPACA%20Application%20Layer%20Protocol%20Confusion%20-%20Analyzing%20and%20Mitigating%20Cracks%20in%20TLS%20Authentication.mp4
+  topics:
+  - label: 'Technology: TLS'
+    url: technologies/tls
+- year: 2020
+  edition: Black Hat USA 2020
+  title: Kr00k Serious Vulnerability Affected Encryption of Billion Wi-Fi Devices
+  why: A Wi-Fi chipset flaw affecting a billion devices — the kind that no configuration change prevents.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202020/Kr00k%20Serious%20Vulnerability%20Affected%20Encryption%20of%20Billion%20Wi-Fi%20Devices.mp4
+  topics:
+  - label: 'Technology: Wi-Fi'
+    url: technologies/wifi
+- year: 2020
+  edition: Black Hat USA 2020
+  title: Finding New Bluetooth Low Energy Exploits via Reverse Engineering Multiple Vendors' Firmwares
+  why: Firmware-level BLE exploitation across vendor stacks.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202020/Finding%20New%20Bluetooth%20Low%20Energy%20Exploits%20via%20Reverse%20Engineering%20Multiple%20Vendors%27%20Firmwares.mp4
+  topics:
+  - label: 'Technology: Bluetooth'
+    url: technologies/bluetooth
+- year: 2020
+  edition: Black Hat USA 2020
+  title: A Decade After Stuxnet's Printer Vulnerability Printing is Still the Stairway to Heaven
+  why: A printer bug that outlived the generation of devices that shipped with it.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202020/A%20Decade%20After%20Stuxnet%27s%20Printer%20Vulnerability%20Printing%20is%20Still%20the%20Stairway%20to%20Heaven.mp4
+  topics:
+  - label: 'Devices: printers'
+    url: devices/printers
+- year: 2020
+  edition: Black Hat USA 2020
+  title: Needing the DoH The Ongoing Encryption and Centralization of DNS
+  why: Encrypted DNS as a privacy win and a filtering loss, which is exactly the tension in the office
+    checklist.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202020/Needing%20the%20DoH%20The%20Ongoing%20Encryption%20and%20Centralization%20of%20DNS.mp4
+  topics:
+  - label: 'Technology: DNS'
+    url: technologies/dns
+- year: 2020
+  edition: Black Hat USA 2020
+  title: You have No Idea Who Sent that Email 18 Attacks on Email Sender Authentication
+  why: Eighteen attacks on sender authentication, from the people who tested it properly.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202020/You%20have%20No%20Idea%20Who%20Sent%20that%20Email%2018%20Attacks%20on%20Email%20Sender%20Authentication.mp4
+  topics:
+  - label: 'Technology: email'
+    url: technologies/smtp-email
+- year: 2019
+  edition: Black Hat USA 2019
+  title: Dragonblood Attacking the Dragonfly Handshake of WPA3
+  why: The WPA3 handshake, and why the upgrade from WPA2 was harder than the marketing suggested.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202019/Dragonblood%20Attacking%20the%20Dragonfly%20Handshake%20of%20WPA3.mp4
+  topics:
+  - label: 'Technology: Wi-Fi'
+    url: technologies/wifi
+- year: 2019
+  edition: Black Hat USA 2019
+  title: Moving from Hacking IoT Gadgets to Breaking into One of Europe's Highest Hotel Suites
+  why: From a smart plug to a hotel suite door — the physical consequence of a soft target.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202019/Moving%20from%20Hacking%20IoT%20Gadgets%20to%20Breaking%20into%20One%20of%20Europe%27s%20Highest%20Hotel%20Suites.mp4
+  topics:
+  - label: 'Devices: locks and access'
+    url: devices/smart-locks
+- year: 2019
+  edition: Black Hat USA 2019
+  title: SSO Wars The Token Menace
+  why: Tokens as the thing worth stealing, long before it became the standard story.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202019/SSO%20Wars%20The%20Token%20Menace.mp4
+  topics:
+  - label: 'Services: SSO and OAuth'
+    url: services/sso-oauth
+- year: 2018
+  edition: Black Hat USA 2018
+  title: Compression Oracle Attacks on VPN Networks
+  why: VPNs leaking through compression, at the layer the tunnel was supposed to protect.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202018/Compression%20Oracle%20Attacks%20on%20VPN%20Networks.mp4
+  topics:
+  - label: 'Devices: VPN and ZTNA'
+    url: devices/remote-access
+- year: 2018
+  edition: Black Hat USA 2018
+  title: Fire & Ice - Making and Breaking macOS Firewalls
+  why: Host firewalls as a control people trust and rarely verify.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202018/Fire%20%26%20Ice%20-%20Making%20and%20Breaking%20macOS%20Firewalls.mp4
+  topics:
+  - label: 'Devices: firewall'
+    url: devices/firewall
+- year: 2018
+  edition: Black Hat USA 2018
+  title: Identity Theft - Attacks on SSO Systems
+  why: Single sign-on concentrating risk, argued from the attack side a decade ago.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202018/Identity%20Theft%20-%20Attacks%20on%20SSO%20Systems.mp4
+  topics:
+  - label: 'Services: SSO and OAuth'
+    url: services/sso-oauth
+- year: 2018
+  edition: Black Hat USA 2018
+  title: Efail - Breaking S MIME and OpenPGP Email Encryption using Exfiltration Channels
+  why: Email encryption implemented in a way that leaks the plaintext anyway.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202018/Efail%20-%20Breaking%20S%20MIME%20and%20OpenPGP%20Email%20Encryption%20using%20Exfiltration%20Channels.mp4
+  topics:
+  - label: 'Technology: email'
+    url: technologies/smtp-email
+- year: 2017
+  edition: Black Hat USA 2017
+  title: Broadpwn - Remotely Compromising Android and iOS via a Bug in Broadcom's Wi-Fi Chipsets
+  why: A Wi-Fi chipset bug that needed no password and no interaction, and was reachable in a crowd.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202017/Broadpwn%20-%20Remotely%20Compromising%20Android%20and%20iOS%20via%20a%20Bug%20in%20Broadcom%27s%20Wi-Fi%20Chipsets.mp4
+  topics:
+  - label: 'Technology: Wi-Fi'
+    url: technologies/wifi
+- year: 2017
+  edition: Black Hat USA 2017
+  title: WiFuzz - Detecting and Exploiting Logical Flaws in the Wi-Fi Cryptographic Handshake
+  why: Logical flaws in the WPA handshake itself, not in its implementation.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202017/WiFuzz%20-%20Detecting%20and%20Exploiting%20Logical%20Flaws%20in%20the%20Wi-Fi%20Cryptographic%20Handshake.mp4
+  topics:
+  - label: 'Technology: Wi-Fi'
+    url: technologies/wifi
+- year: 2017
+  edition: Black Hat USA 2017
+  title: Exploiting Network Printers
+  why: The talk that made printers a legitimate target on every pentest.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202017/Exploiting%20Network%20Printers.mp4
+  topics:
+  - label: 'Devices: printers'
+    url: devices/printers
+- year: 2017
+  edition: Black Hat USA 2017
+  title: The Active Directory Botnet
+  why: Directory privilege as a persistent position rather than a stepping stone.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202017/The%20Active%20Directory%20Botnet.mp4
+  topics:
+  - label: 'Services: Active Directory'
+    url: services/active-directory
+- year: 2017
+  edition: Black Hat USA 2017
+  title: Attacking Encrypted USB Keys the Hard(ware) Way
+  why: Hardware encryption in a stick, and what the word 'encrypted' was doing there.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202017/Attacking%20Encrypted%20USB%20Keys%20the%20Hard%28ware%29%20Way.mp4
+  topics:
+  - label: 'Technology: USB'
+    url: technologies/usb
+- year: 2016
+  edition: Black Hat USA 2016
+  title: Gattacking Bluetooth Smart Devices - Introducing a New BLE Proxy Tool
+  why: 'A BLE proxy in your pocket: the tooling that made Bluetooth an everyday target.'
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202016/Gattacking%20Bluetooth%20Smart%20Devices%20-%20Introducing%20a%20New%20BLE%20Proxy%20Tool.mp4
+  topics:
+  - label: 'Technology: Bluetooth'
+    url: technologies/bluetooth
+- year: 2016
+  edition: Black Hat USA 2016
+  title: Does Dropping USB Drives in Parking Lots and Other Places Really Work
+  why: The study that turned a suspicion into a number.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202016/Does%20Dropping%20USB%20Drives%20in%20Parking%20Lots%20and%20Other%20Places%20Really%20Work.mp4
+  topics:
+  - label: 'Technology: USB'
+    url: technologies/usb
+- year: 2016
+  edition: Black Hat USA 2016
+  title: VoIP Wars - the Phreakers Awaken
+  why: Desk phones as computers with extensions attached.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202016/VoIP%20Wars%20-%20the%20Phreakers%20Awaken.mp4
+  topics:
+  - label: 'Devices: desk phones'
+    url: devices/desk-phones
+- year: 2016
+  edition: Black Hat USA 2016
+  title: Dark Side of the DNS Force
+  why: DNS as a control channel, long before it was fashionable.
+  watch: https://infocon.org/cons/Black%20Hat/Black%20Hat%20USA/Black%20Hat%20USA%202016/Dark%20Side%20of%20the%20DNS%20Force.mp4
+  topics:
+  - label: 'Technology: DNS'
+    url: technologies/dns

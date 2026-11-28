@@ -1,0 +1,70 @@
+{{ define "main" }}
+{{ $talks := hugo.Data.talks.talks }}
+{{ $years := slice }}
+{{ range $talks }}{{ $years = $years | append .year }}{{ end }}
+{{ $years = uniq $years }}
+
+<div class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="{{ site.Home.RelPermalink }}">Home</a><span>/</span>{{ .Title }}</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.summary }}<p class="lede">{{ . }}</p>{{ end }}
+    <p class="device-meta">
+      <span class="chip chip-env">black hat</span>
+      <span class="chip chip-room">{{ len $talks }} briefings</span>
+      <span class="chip chip-room">{{ len $years }} years</span>
+    </p>
+  </div>
+</div>
+
+<div class="wrap article">
+  <div class="article-grid">
+    <div class="prose talks-prose">
+      {{ .Content }}
+
+      {{ range $years }}
+      {{ $y := . }}
+      <section class="talk-year">
+        <h2 class="talk-year-title" id="{{ $y }}">{{ $y }}<span class="talk-count">{{ len (where $talks "year" $y) }} talks</span></h2>
+        <ol class="talk-list">
+          {{ range where $talks "year" $y }}
+          <li class="talk">
+            <h3 class="talk-title">
+              {{ if .schedule }}<a href="{{ .schedule }}" rel="noopener">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}
+            </h3>
+            <p class="talk-why">{{ .why }}</p>
+            <div class="talk-foot">
+              <span class="talk-edition">{{ .edition }}</span>
+              {{ range .topics }}<a class="talk-topic" href="{{ printf "%s%s/" site.Home.RelPermalink .url }}">{{ .label }}</a>{{ end }}
+              <a class="talk-watch" href="{{ .watch }}" rel="noopener">Watch ↗</a>
+            </div>
+          </li>
+          {{ end }}
+        </ol>
+      </section>
+      {{ end }}
+    </div>
+
+    <aside class="aside">
+      <div class="aside-block">
+        <p class="mono-label">Jump to a year</p>
+        <ul>
+          {{ range $years }}<li><a href="#{{ . }}">{{ . }}</a></li>{{ end }}
+        </ul>
+      </div>
+      <div class="aside-block">
+        <p class="mono-label">How this list was built</p>
+        <p class="small muted">Black Hat's own archive blocks automated access, so the titles and recordings here come from the public conference mirror and, for 2024, the official schedule page. Each entry links to the briefing and to the pages here where it lands.</p>
+      </div>
+      <div class="aside-block">
+        <p class="mono-label">Elsewhere</p>
+        <ul>
+          <li><a href="{{ "library/" | relURL }}">The library</a></li>
+          <li><a href="{{ "technologies/" | relURL }}">Technology pages</a></li>
+          <li><a href="{{ "glossary/" | relURL }}">Glossary</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+{{ end }}
