@@ -57,7 +57,7 @@
     });
 
     details.forEach(function (el) {
-      var on = el.getAttribute('data-room') === String(i);
+      var on = el.getAttribute('data-room-idx') === String(i);
       el.hidden = !on;
       el.removeAttribute('aria-hidden');
       scaleDot(el, s);
@@ -68,7 +68,7 @@
     });
 
     if (capEl) {
-      var n = details.filter(function (el) { return el.getAttribute('data-room') === String(i); }).length;
+      var n = details.filter(function (el) { return el.getAttribute('data-room-idx') === String(i); }).length;
       capEl.textContent = r.name + ' close up — ' + n + ' devices' + (r.note ? ' · ' + r.note : '');
     }
   }

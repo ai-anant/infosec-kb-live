@@ -27,7 +27,7 @@
       {{ end }}
       {{ range $ri, $room := .Params.rooms }}
         {{ range $room.items }}
-          <a class="hotspot detail" data-room="{{ $ri }}"
+          <a class="hotspot detail" data-room-idx="{{ $ri }}"
              href="{{ printf "%s%s" site.Home.RelPermalink .url }}"
              aria-label="{{ .label }}" hidden>
             <span class="detail-tag">{{ .label }}</span>
