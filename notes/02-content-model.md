@@ -1,0 +1,102 @@
+# 02 — Content model
+
+## URL scheme
+
+```
+/                          landing: two doors (Home, Office)
+/home/                     environment hub: the picture + summary + entry points
+/home/threat-model/        assets, actors, attack paths, impact
+/home/issues/              index of issues (filterable by severity / effort / room)
+/home/issues/<slug>/       one issue
+/home/tips/                actionable checklist (printable)
+/office/  ...              same four-beat structure
+/library/                  papers & talks (curated + ours)
+/library/<slug>/           one entry
+/about/                    who this is for, how to use it, licence, contact
+```
+
+Deep links are the reason for per-issue pages. Every issue must be sendable as a single URL —
+"read this one thing" is how awareness actually spreads.
+
+## Environment hub page (the picture page)
+
+Ordered blocks, top to bottom:
+
+1. **Scene** — full-width SVG illustration. Hotspots over each device/object, keyboard-focusable,
+   each linking to its issue. A legend underneath for anyone who can't use the hotspots.
+2. **One-paragraph reality check** — "this is a normal home, most of these devices are fine,
+   three or four of them usually aren't."
+3. **At a glance** — counts: N issues, of which M are high severity and fixable in under 10 minutes.
+4. **Threat model in one screen** — the short version; full detail one click away.
+5. **The five that matter** — editorially chosen top issues, not automatically sorted by severity.
+
+## Issue page
+
+Front matter:
+
+```yaml
+---
+title: "Smart cameras with default passwords"
+slug: smart-camera-default-password
+environment: home          # home | office
+room: "Front door"         # where it sits in the scene; drives the hotspot grouping
+device: "Video doorbell"
+severity: high             # high | medium | low
+effort: low                # low | medium | high  (how hard to fix)
+actors: [opportunistic-scanner, botnet-herder]
+summary: "One sentence a non-technical person understands."
+hotspot: { x: 62, y: 41 }  # % position on the scene, if the scene uses coordinates
+tags: [iot, default-creds, cloud]
+references:
+  - title: "..."
+    url: "..."
+    kind: paper | talk | advisory | news
+---
+```
+
+Body sections, always the same six, always in this order:
+
+1. **What this is** — plain description of the thing being discussed.
+2. **Why it matters here** — specific to this environment, not generic.
+3. **How it actually gets abused** — concrete incidents, not hypotheticals. Cite them.
+4. **What you should do** — numbered, imperative, ordered by cost. Starts with the free fix.
+5. **How to check** — how the reader confirms whether they're affected.
+6. **If it's already happened** — the containment steps. Most awareness content skips this and
+   it's the part people need at 11pm.
+
+## Tip page
+
+A checklist grouped by effort: **Under 5 minutes** / **An afternoon** / **Worth paying someone
+for**. Every item links back to its issue. Print stylesheet. This is the handout.
+
+## Threat model page
+
+Fixed four-part template so Home and Office are directly comparable:
+
+- **What's in here** — assets, ranked by what an attacker actually wants (money, accounts,
+  data, compute), not by what's expensive.
+- **Who comes looking** — 4–6 actor profiles with motivation and capability. Home and office
+  share some (ransomware crews) and differ sharply on others (wardriver vs. insider).
+- **How they get in** — entry points mapped to the scene.
+- **What it looks like when it goes wrong** — 2–3 short narratives, each 60 words, concrete.
+
+## Library entry
+
+```yaml
+---
+title: "..."
+authors: [...]
+kind: paper | talk | report | tool
+audience: home | office | both
+level: intro | intermediate | technical
+url: "..."
+why: "One or two sentences on why this is worth the reader's time."
+---
+```
+
+The `why` field is mandatory. A library without annotations is a bookmarks folder.
+
+## Navigator component
+
+A reusable per-page strip: *Environment → Threat model → Issues → Tips*, with the current step
+marked. Keeps the four-beat path visible no matter where someone lands from a search result.
