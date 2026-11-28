@@ -57,3 +57,17 @@ person who owns it now has never seen the admin page.
 
 Start with the server room. Two of the three high-severity issues on this floor are in that small
 room, and both are visible from the public internet.
+
+## Beyond the building
+
+The floor plan is only half of the office. The other half has no floor: an identity provider that
+every service trusts, a mail tenant that carries the money, files nobody can find, chat that has
+become the record of every decision, and a helpdesk whose job is to let people back in.
+
+That layer is drawn below. It is worth understanding for one reason: everything in the ring fails
+together, and attacks rarely start with a device any more. They start with a token.
+
+{{< systems-map >}}
+
+Each system has a page of its own under [systems]({{< relref "/services" >}}) — how it works, what is inside it, and
+what goes wrong in a small office versus a large one. Start with identity.

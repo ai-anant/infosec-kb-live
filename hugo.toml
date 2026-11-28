@@ -39,6 +39,10 @@ disableKinds = ["taxonomy", "term"]
     url = "/devices/"
     weight = 15
   [[menus.main]]
+    name = "Systems"
+    url = "/services/"
+    weight = 17
+  [[menus.main]]
     name = "Library"
     url = "/library/"
     weight = 30

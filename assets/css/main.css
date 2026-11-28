@@ -140,8 +140,9 @@ img, svg { max-width: 100%; }
 
 @media (max-width: 40rem) {
   .topbar-in { height: 3.4rem; }
-  .nav { gap: .9rem; }
-  .nav a { font-size: .66rem; letter-spacing: .06em; }
+  .nav { gap: .8rem; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { font-size: .62rem; letter-spacing: .04em; white-space: nowrap; }
   .brand span { display: none; }
 }
 
@@ -600,6 +601,10 @@ img, svg { max-width: 100%; }
 .env-block-home .mono-label { color: var(--green); }
 .env-block-office { border-left-color: #2c4a7c; }
 .env-block-office .mono-label { color: #2c4a7c; }
+.env-block-small-office { border-left-color: var(--amber); }
+.env-block-small-office .mono-label { color: var(--amber); }
+.env-block-larger-organisation { border-left-color: #4a4066; }
+.env-block-larger-organisation .mono-label { color: #4a4066; }
 
 /* ---------- utilities ---------- */
 

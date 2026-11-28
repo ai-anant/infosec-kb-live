@@ -107,6 +107,30 @@
 {{ end }}
 {{ end }}
 
+{{ if eq $env "office" }}
+{{ $svcs := where site.RegularPages "Section" "services" }}
+{{ with $svcs }}
+<div class="wrap">
+  <div class="section-head">
+    <h2>The systems it runs on</h2>
+    <a href="{{ "services/" | relURL }}">All systems →</a>
+  </div>
+  <div class="cards">
+    {{ range .ByWeight }}
+      <a class="card" href="{{ .RelPermalink }}">
+        <h3>{{ .Title }}</h3>
+        {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
+        <div class="card-foot">
+          {{ with .Params.category }}<span class="chip chip-room">{{ . }}</span>{{ end }}
+          {{ with .Params.hosted }}<span class="chip chip-effort">{{ . }}</span>{{ end }}
+        </div>
+      </a>
+    {{ end }}
+  </div>
+</div>
+{{ end }}
+{{ end }}
+
 {{ if eq .Params.kind "issues" }}
 <div class="wrap">
   <div class="section-head">
@@ -135,6 +159,27 @@
         <div class="card-foot">
           {{ range .Params.envs }}<span class="chip chip-env">{{ . }}</span>{{ end }}
           {{ with .Params.category }}<span class="chip chip-room">{{ . }}</span>{{ end }}
+        </div>
+      </a>
+    {{ end }}
+  </div>
+</div>
+{{ end }}
+
+{{ if eq .Params.kind "services" }}
+<div class="wrap">
+  <div class="section-head">
+    <h2>The systems the office actually runs on</h2>
+    <span class="mono-label" style="margin:0">{{ len .RegularPagesRecursive }} systems</span>
+  </div>
+  <div class="cards">
+    {{ range .RegularPagesRecursive.ByWeight }}
+      <a class="card" href="{{ .RelPermalink }}">
+        <h3>{{ .Title }}</h3>
+        {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
+        <div class="card-foot">
+          {{ with .Params.category }}<span class="chip chip-room">{{ . }}</span>{{ end }}
+          {{ with .Params.hosted }}<span class="chip chip-effort">{{ . }}</span>{{ end }}
         </div>
       </a>
     {{ end }}

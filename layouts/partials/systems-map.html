@@ -1,0 +1,93 @@
+{{- /* The office's systems map: everything hangs off identity. */ -}}
+<svg viewBox="0 0 1200 640" role="img" aria-labelledby="sysmap-title sysmap-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="sysmap-title">The office systems map</title>
+  <desc id="sysmap-desc">Identity sits at the centre. Email, finance systems, the helpdesk, backups, chat, files, developer tools and endpoints all hang off it, each receiving a token. Two red annotations show the paths attackers actually use: a stolen session token replayed straight past multi-factor authentication, and an OAuth consent grant given by a user to an app that then reads their data.</desc>
+
+  <defs>
+    <filter id="m-rough" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.014 0.02" numOctaves="2" seed="9" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="m-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#7b8089"/>
+    </marker>
+    <marker id="m-arrow-bad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#a8341c"/>
+    </marker>
+  </defs>
+
+  <g font-family="ui-monospace, monospace">
+
+    <!-- connector lines: identity out to each service -->
+    <g stroke="#c9c3b4" stroke-width="1.4" fill="none" filter="url(#m-rough)">
+      <path d="M700 320 L905 320" marker-end="url(#m-arrow)"/>
+      <path d="M672 358 L830 470" marker-end="url(#m-arrow)"/>
+      <path d="M600 380 L600 468" marker-end="url(#m-arrow)"/>
+      <path d="M528 358 L370 470" marker-end="url(#m-arrow)"/>
+      <path d="M500 320 L295 320" marker-end="url(#m-arrow)"/>
+      <path d="M528 282 L370 170" marker-end="url(#m-arrow)"/>
+      <path d="M600 260 L600 172" marker-end="url(#m-arrow)"/>
+      <path d="M672 282 L830 170" marker-end="url(#m-arrow)"/>
+    </g>
+
+    <!-- identity -->
+    <g filter="url(#m-rough)">
+      <rect x="500" y="260" width="200" height="120" rx="6" fill="#fdfcf8" stroke="#14161a" stroke-width="2.4"/>
+      <text x="600" y="298" text-anchor="middle" font-size="12" fill="#14161a" letter-spacing="2">IDENTITY</text>
+      <text x="600" y="318" text-anchor="middle" font-size="9.5" fill="#7b8089">AD · Entra ID · LDAP</text>
+      <text x="600" y="336" text-anchor="middle" font-size="9.5" fill="#7b8089">Kerberos · SAML · OIDC</text>
+      <text x="600" y="360" text-anchor="middle" font-size="8.5" fill="#4b5058">the account is the perimeter</text>
+    </g>
+
+    <!-- services -->
+    <g filter="url(#m-rough)" fill="#fdfcf8" stroke="#14161a" stroke-width="1.8">
+      <rect x="905" y="292" width="170" height="56" rx="3"/>
+      <rect x="830" y="470" width="170" height="56" rx="3"/>
+      <rect x="515" y="468" width="170" height="56" rx="3"/>
+      <rect x="285" y="470" width="170" height="56" rx="3"/>
+      <rect x="125" y="292" width="170" height="56" rx="3"/>
+      <rect x="285" y="142" width="170" height="56" rx="3"/>
+      <rect x="515" y="116" width="170" height="56" rx="3"/>
+      <rect x="830" y="142" width="170" height="56" rx="3"/>
+    </g>
+    <g font-size="10" fill="#14161a" text-anchor="middle" letter-spacing="1.2">
+      <text x="990" y="316">EMAIL</text>
+      <text x="915" y="494">FINANCE / HR</text>
+      <text x="600" y="492">HELPDESK</text>
+      <text x="370" y="494">BACKUP</text>
+      <text x="210" y="316">CHAT</text>
+      <text x="370" y="166">FILES</text>
+      <text x="600" y="140">DEV TOOLS</text>
+      <text x="915" y="166">ENDPOINTS</text>
+    </g>
+    <g font-size="8.5" fill="#7b8089" text-anchor="middle">
+      <text x="990" y="332">M365 · Google</text>
+      <text x="915" y="510">the money</text>
+      <text x="600" y="508">the reset desk</text>
+      <text x="370" y="510">3-2-1</text>
+      <text x="210" y="332">Slack · Teams</text>
+      <text x="370" y="182">SharePoint · Drive</text>
+      <text x="600" y="156">CI · repos · secrets</text>
+      <text x="915" y="182">MDM · EDR</text>
+    </g>
+
+    <!-- what attackers actually do -->
+    <g stroke="#a8341c" stroke-width="1.8" fill="none" stroke-dasharray="6 5" filter="url(#m-rough)">
+      <path d="M470 210 C 430 160, 470 120, 528 250" marker-end="url(#m-arrow-bad)"/>
+      <path d="M760 440 C 720 400, 730 380, 690 355" marker-end="url(#m-arrow-bad)"/>
+    </g>
+    <g font-size="9" fill="#a8341c">
+      <text x="392" y="106">a stolen token is</text>
+      <text x="392" y="120">a valid session: MFA</text>
+      <text x="392" y="134">is not in the path</text>
+      <text x="700" y="452">a consent grant</text>
+      <text x="700" y="466">is a permanent key</text>
+    </g>
+
+    <!-- caption -->
+    <g font-size="9" fill="#7b8089">
+      <text x="60" y="596">Solid arrows: the user signs in once, the service receives a token. Dashed red: the two paths that skip the sign-in entirely.</text>
+      <text x="60" y="614">Everything in the ring fails together. That is why identity is the only part worth calling tier zero.</text>
+    </g>
+  </g>
+</svg>
