@@ -1,0 +1,137 @@
+{{- /* Floor plan of a typical office. Hand-drawn ink style, single stroke weight. */ -}}
+<svg viewBox="0 0 1200 700" role="img" aria-labelledby="scene-office-title scene-office-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="scene-office-title">A floor plan of an ordinary office</title>
+  <desc id="scene-office-desc">A plan view of an office with an open plan desk area, a small server room, a meeting room, a print room and a reception area with a badge reader and a guest Wi-Fi sign.</desc>
+
+  <defs>
+    <filter id="o-rough" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.011 0.019" numOctaves="2" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="o-rougher" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.03" numOctaves="2" seed="5" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="o-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#d8d3c6" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <g fill="none" stroke="#14161a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- shell -->
+    <g filter="url(#o-rough)">
+      <rect x="50" y="60" width="1100" height="600" stroke-width="3"/>
+      <path d="M720 60v600" stroke-width="2.6"/>
+      <path d="M720 300h430" stroke-width="2.2"/>
+      <path d="M720 470h430" stroke-width="2.2"/>
+      <!-- server room walls with a door gap -->
+      <path d="M230 470v90M230 620v40" stroke-width="2.2"/>
+      <path d="M50 470h180" stroke-width="2.2"/>
+    </g>
+
+    <!-- room labels -->
+    <g font-family="ui-monospace, monospace" font-size="9.5" fill="#7b8089" letter-spacing="1.4" stroke="none">
+      <text x="76" y="96">OPEN PLAN</text>
+      <text x="76" y="496">SERVER</text>
+      <text x="760" y="96">MEETING</text>
+      <text x="760" y="326">PRINT</text>
+      <text x="760" y="500">RECEPTION</text>
+    </g>
+
+    <!-- ============ OPEN PLAN DESKS ============ -->
+    <g filter="url(#o-rougher)" stroke-width="1.9">
+      <!-- desk A -->
+      <rect x="110" y="140" width="150" height="56" rx="2"/>
+      <rect x="128" y="152" width="44" height="28" rx="2"/>
+      <circle cx="185" cy="228" r="17"/>
+      <!-- desk B -->
+      <rect x="330" y="140" width="150" height="56" rx="2"/>
+      <rect x="348" y="152" width="44" height="28" rx="2"/>
+      <circle cx="405" cy="228" r="17"/>
+      <!-- desk C -->
+      <rect x="110" y="300" width="150" height="56" rx="2"/>
+      <rect x="128" y="312" width="44" height="28" rx="2"/>
+      <circle cx="185" cy="388" r="17"/>
+      <!-- desk D -->
+      <rect x="330" y="300" width="150" height="56" rx="2"/>
+      <rect x="348" y="312" width="44" height="28" rx="2"/>
+      <circle cx="405" cy="388" r="17"/>
+      <!-- desk E -->
+      <rect x="500" y="190" width="130" height="56" rx="2"/>
+      <rect x="518" y="202" width="44" height="28" rx="2"/>
+      <circle cx="565" cy="278" r="17"/>
+      <!-- cable spaghetti, drawn as a tangle -->
+      <path d="M470 250c12 14 26-10 36 4s-8 22 6 26"/>
+    </g>
+    <g font-family="ui-monospace, monospace" font-size="8.5" fill="#7b8089" stroke="none">
+      <text x="185" y="132" text-anchor="middle">desks</text>
+    </g>
+
+    <!-- ============ SERVER ROOM ============ -->
+    <g filter="url(#o-rougher)" stroke-width="1.9">
+      <rect x="70" y="510" width="70" height="120" rx="2"/>
+      <path d="M78 530h54M78 548h54M78 566h54M78 584h54M78 602h54"/>
+      <rect x="158" y="510" width="56" height="120" rx="2"/>
+      <path d="M164 530h44M164 548h44M164 566h44M164 584h44M164 602h44"/>
+      <!-- uplink to the outside world -->
+      <path d="M105 510v-26h100" stroke-width="1.6" stroke-dasharray="4 4"/>
+      <path d="M205 484l-8-5M205 484l-8 5" stroke-width="1.6"/>
+    </g>
+    <g font-family="ui-monospace, monospace" font-size="8.5" fill="#7b8089" stroke="none">
+      <text x="105" y="648" text-anchor="middle">racks</text>
+      <text x="190" y="470" text-anchor="middle">to the internet</text>
+    </g>
+
+    <!-- ============ MEETING ROOM ============ -->
+    <g filter="url(#o-rougher)" stroke-width="1.9">
+      <rect x="860" y="80" width="170" height="10" rx="2"/>
+      <rect x="830" y="152" width="230" height="88" rx="8"/>
+      <circle cx="874" cy="132" r="12"/><circle cx="1014" cy="132" r="12"/>
+      <circle cx="874" cy="260" r="12"/><circle cx="1014" cy="260" r="12"/>
+      <!-- whiteboard -->
+      <rect x="1066" y="86" width="66" height="84"/>
+      <path d="M1074 104h50M1074 118h40M1074 132h46"/>
+    </g>
+    <g font-family="ui-monospace, monospace" font-size="8.5" fill="#7b8089" stroke="none">
+      <text x="945" y="200" text-anchor="middle">table</text>
+      <text x="945" y="284" text-anchor="middle">conference display ↑</text>
+      <text x="1099" y="184" text-anchor="middle">whiteboard</text>
+    </g>
+
+    <!-- ============ PRINT ROOM ============ -->
+    <g filter="url(#o-rougher)" stroke-width="1.9">
+      <rect x="800" y="340" width="92" height="74" rx="2"/>
+      <path d="M812 340v-16h56v16"/>
+      <path d="M812 370h68"/>
+      <rect x="962" y="370" width="48" height="58" rx="2"/>
+      <path d="M972 380h28M972 392h28"/>
+      <rect x="1046" y="400" width="62" height="42" rx="1"/>
+      <path d="M1046 420h62"/>
+    </g>
+    <g font-family="ui-monospace, monospace" font-size="8.5" fill="#7b8089" stroke="none">
+      <text x="846" y="432" text-anchor="middle">MFP</text>
+      <text x="986" y="444" text-anchor="middle">shredder</text>
+      <text x="1077" y="392" text-anchor="middle">paper</text>
+    </g>
+
+    <!-- ============ RECEPTION ============ -->
+    <g filter="url(#o-rougher)" stroke-width="1.9">
+      <rect x="830" y="540" width="230" height="56" rx="4"/>
+      <circle cx="945" cy="628" r="15"/>
+      <!-- badge reader -->
+      <rect x="736" y="492" width="18" height="28" rx="2"/>
+      <path d="M740 500h10" stroke="#2c4a7c" stroke-width="1.6"/>
+      <!-- guest wi-fi sign -->
+      <rect x="1076" y="508" width="52" height="42" rx="2"/>
+      <path d="M1090 534a20 20 0 0 1 24 0" stroke-width="1.7"/>
+      <path d="M1094 526a28 28 0 0 1 16 0" stroke-width="1.7"/>
+      <circle cx="1102" cy="540" r="2.4" fill="#14161a"/>
+    </g>
+    <g font-family="ui-monospace, monospace" font-size="8.5" fill="#7b8089" stroke="none">
+      <text x="945" y="528" text-anchor="middle">reception desk</text>
+      <text x="745" y="484" text-anchor="middle">badge</text>
+      <text x="1102" y="566" text-anchor="middle">guest wi-fi</text>
+    </g>
+  </g>
+</svg>

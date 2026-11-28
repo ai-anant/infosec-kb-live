@@ -1,0 +1,51 @@
+{{ define "main" }}
+<div class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="{{ site.Home.RelPermalink }}">Home</a><span>/</span><a href="{{ printf "%s/" .Params.env | relURL }}">{{ with eq .Params.env "home" }}The home{{ else }}The office{{ end }}</a><span>/</span>Checklist</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.summary }}<p class="lede">{{ . }}</p>{{ end }}
+  </div>
+</div>
+
+<div class="wrap article">
+  <div class="article-grid">
+    <div class="prose">
+      {{ range .Params.tiers }}
+      <div class="tier">
+        <h2>{{ .title }}</h2>
+        {{ with .note }}<p class="tier-note">{{ . }}</p>{{ end }}
+        <ul class="checklist">
+          {{ range .items }}
+          <li>
+            {{ .text }}
+            {{ with .why }}<span class="why">{{ . }}</span>{{ end }}
+            {{ with .link }}<a class="small" style="font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase" href="{{ printf "%s%s" site.Home.RelPermalink . }}">details →</a>{{ end }}
+          </li>
+          {{ end }}
+        </ul>
+      </div>
+      {{ end }}
+
+      {{ .Content }}
+    </div>
+
+    <aside class="aside">
+      <div class="aside-block">
+        <p class="mono-label">Print this</p>
+        <p class="small muted">This page is set up to print cleanly. Use your browser's print command — the drawing, navigation and sidebar are removed automatically.</p>
+      </div>
+      <div class="aside-block">
+        <p class="mono-label">Why these tiers</p>
+        <p class="small muted">Ordered by effort, not severity. The free fixes remove most of the realistic risk, and a list nobody finishes protects nobody.</p>
+      </div>
+      <div class="aside-block">
+        <p class="mono-label">Go deeper</p>
+        <ul>
+          <li><a href="{{ printf "%s/threat-model/" .Params.env | relURL }}">The full threat model</a></li>
+          <li><a href="{{ printf "%s/issues/" .Params.env | relURL }}">Every issue in detail</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+{{ end }}

@@ -1,0 +1,173 @@
+{{- /* Cutaway of a typical home. Hand-drawn ink style, single stroke weight. */ -}}
+<svg viewBox="0 0 1200 700" role="img" aria-labelledby="scene-home-title scene-home-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="scene-home-title">A cutaway of an ordinary home</title>
+  <desc id="scene-home-desc">A house shown in section with five rooms: living room, kitchen, hallway, a child's bedroom and a home office. Labelled objects include a smart television, a router, a voice assistant, a smart fridge, a meter, a bin of bills, a front door with doorbell and camera, parcels, a tablet, a speaker, a laptop, a network drive and a printer.</desc>
+
+  <defs>
+    <filter id="h-rough" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.011 0.019" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="h-rougher" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.03" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="h-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#d8d3c6" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <g fill="none" stroke="#14161a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- ground -->
+    <path d="M8 662h1184" stroke="#bdb6a5" stroke-width="2.5"/>
+
+    <!-- roof + body -->
+    <g filter="url(#h-rough)">
+      <path d="M45 158 600 58l555 100" stroke-width="2.6"/>
+      <path d="M45 158 600 58l555 100v18H45z" fill="url(#h-hatch)" stroke="none"/>
+      <rect x="70" y="150" width="1060" height="505" stroke-width="2.6"/>
+    </g>
+
+    <!-- interior walls -->
+    <g filter="url(#h-rough)" stroke-width="2.2">
+      <path d="M290 150v505"/>
+      <path d="M530 150v505"/>
+      <path d="M770 150v505"/>
+      <path d="M960 150v505"/>
+    </g>
+
+    <!-- room names -->
+    <g font-family="ui-monospace, monospace" font-size="9.5" fill="#7b8089" letter-spacing="1.4" stroke="none">
+      <text x="180" y="184" text-anchor="middle">LIVING</text>
+      <text x="410" y="184" text-anchor="middle">KITCHEN</text>
+      <text x="650" y="184" text-anchor="middle">HALL</text>
+      <text x="865" y="184" text-anchor="middle">KIDS' ROOM</text>
+      <text x="1045" y="184" text-anchor="middle">STUDY</text>
+    </g>
+
+    <!-- ================= LIVING ROOM ================= -->
+    <g filter="url(#h-rougher)" stroke-width="1.9">
+      <!-- television -->
+      <rect x="110" y="300" width="82" height="50" rx="2"/>
+      <path d="M129 362h34"/>
+      <path d="M110 356h82"/>
+      <!-- sofa -->
+      <path d="M96 512v-34h12v-10h74v10h12v34z"/>
+      <path d="M108 478v34M170 478v34"/>
+      <!-- assistant on side table -->
+      <path d="M232 430c0-9 4-14 9-14s9 5 9 14v10h-18z"/>
+      <path d="M224 440h34"/>
+      <!-- router -->
+      <rect x="200" y="540" width="72" height="26" rx="2"/>
+      <path d="M212 540l-6-22M258 540l6-22"/>
+      <path d="M214 553h4M240 553h4"/>
+    </g>
+    <g font-family="ui-monospace, monospace" font-size="8.5" fill="#7b8089" stroke="none">
+      <text x="151" y="378" text-anchor="middle">smart TV</text>
+      <text x="241" y="402" text-anchor="middle">assistant</text>
+      <text x="236" y="588" text-anchor="middle">router</text>
+    </g>
+
+    <!-- ================= KITCHEN ================= -->
+    <g filter="url(#h-rougher)" stroke-width="1.9">
+      <!-- fridge -->
+      <rect x="318" y="300" width="72" height="118" rx="3"/>
+      <path d="M318 348h72"/>
+      <path d="M330 320v12"/>
+      <!-- meter -->
+      <rect x="450" y="300" width="48" height="38" rx="2"/>
+      <path d="M458 312h32M458 320h20"/>
+      <!-- counter -->
+      <path d="M300 432h222"/>
+      <path d="M300 432v10h222v-10"/>
+      <!-- assistant on counter -->
+      <path d="M404 418c0-8 4-13 9-13s9 5 9 13v4h-18z"/>
+      <!-- bin with bills -->
+      <path d="M300 594v-34h60v34"/>
+      <path d="M300 560l-6-10M360 560l6-10"/>
+      <path d="M312 574h12M332 570h14M320 586h18" stroke="#a8341c" stroke-width="1.6"/>
+    </g>
+    <g font-family="ui-monospace, monospace" font-size="8.5" fill="#7b8089" stroke="none">
+      <text x="354" y="292" text-anchor="middle">smart fridge</text>
+      <text x="474" y="292" text-anchor="middle">meter</text>
+      <text x="330" y="554" text-anchor="middle">bills in the bin</text>
+    </g>
+
+    <!-- ================= HALL ================= -->
+    <g filter="url(#h-rougher)" stroke-width="1.9">
+      <!-- front door -->
+      <rect x="600" y="470" width="90" height="185"/>
+      <circle cx="672" cy="548" r="3"/>
+      <!-- smart lock -->
+      <rect x="658" y="500" width="18" height="30" rx="2"/>
+      <!-- doorbell -->
+      <rect x="558" y="505" width="26" height="38" rx="4"/>
+      <circle cx="571" cy="516" r="5"/>
+      <!-- camera above door -->
+      <path d="M596 396l6 8"/>
+      <path d="M600 400h40l-4 18h-36z"/>
+      <circle cx="610" cy="409" r="4"/>
+      <!-- parcels -->
+      <path d="M700 626v-38h44v38z"/>
+      <path d="M722 626v-38"/>
+      <path d="M750 626v-26h30v26z"/>
+      <!-- key hooks -->
+      <path d="M724 300h44v30h-44z"/>
+      <path d="M736 306v10M752 306v10"/>
+    </g>
+    <g font-family="ui-monospace, monospace" font-size="8.5" fill="#7b8089" stroke="none">
+      <text x="571" y="497" text-anchor="middle">doorbell</text>
+      <text x="622" y="390" text-anchor="middle">camera</text>
+      <text x="722" y="584" text-anchor="middle">parcels</text>
+      <text x="746" y="294" text-anchor="middle">keys</text>
+    </g>
+
+    <!-- ================= KIDS' ROOM ================= -->
+    <g filter="url(#h-rougher)" stroke-width="1.9">
+      <!-- console / TV -->
+      <rect x="798" y="300" width="86" height="52" rx="2"/>
+      <path d="M818 364h36"/>
+      <path d="M798 358h86"/>
+      <!-- bed -->
+      <path d="M790 540v-44h96v44z"/>
+      <path d="M790 516h96"/>
+      <!-- speaker -->
+      <path d="M846 420c0-10 5-15 11-15s11 5 11 15v12h-22z"/>
+      <path d="M838 432h38"/>
+      <!-- tablet -->
+      <rect x="880" y="396" width="48" height="32" rx="3" transform="rotate(-8 904 412)"/>
+    </g>
+    <g font-family="ui-monospace, monospace" font-size="8.5" fill="#7b8089" stroke="none">
+      <text x="841" y="380" text-anchor="middle">console</text>
+      <text x="857" y="462" text-anchor="middle">speaker</text>
+      <text x="906" y="384" text-anchor="middle">tablet</text>
+    </g>
+
+    <!-- ================= STUDY ================= -->
+    <g filter="url(#h-rougher)" stroke-width="1.9">
+      <!-- desk -->
+      <path d="M972 472h150"/>
+      <path d="M982 472v22M1112 472v22"/>
+      <!-- laptop -->
+      <path d="M998 420h58v34h-58z"/>
+      <path d="M992 460h70"/>
+      <!-- NAS -->
+      <rect x="1088" y="300" width="30" height="76" rx="2"/>
+      <path d="M1094 314h18M1094 326h18M1094 338h18"/>
+      <!-- printer -->
+      <rect x="986" y="540" width="76" height="48" rx="2"/>
+      <path d="M998 540v-14h52v14"/>
+      <path d="M998 566h52"/>
+      <!-- sticky note -->
+      <rect x="1084" y="382" width="34" height="34" transform="rotate(6 1101 399)"/>
+      <path d="M1090 394h20M1090 402h14" stroke="#a8341c" stroke-width="1.4"/>
+    </g>
+    <g font-family="ui-monospace, monospace" font-size="8.5" fill="#7b8089" stroke="none">
+      <text x="1027" y="412" text-anchor="middle">work laptop</text>
+      <text x="1103" y="292" text-anchor="middle">NAS</text>
+      <text x="1024" y="532" text-anchor="middle">printer</text>
+      <text x="1101" y="374" text-anchor="middle">sticky note</text>
+    </g>
+  </g>
+</svg>

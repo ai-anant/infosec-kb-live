@@ -1,0 +1,107 @@
+{{ define "main" }}
+{{ $env := .Params.env }}
+<div class="wrap">
+  <div class="page-head">
+    <p class="crumbs">
+      <a href="{{ site.Home.RelPermalink }}">Home</a>
+      {{ with $env }}<span>/</span><a href="{{ printf "%s/" . | relURL }}">{{ with eq . "home" }}The home{{ else }}The office{{ end }}</a>{{ end }}
+      {{ with .Parent }}{{ if ne .Kind "home" }}<span>/</span><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}
+    </p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.summary }}<p class="lede">{{ . }}</p>{{ end }}
+  </div>
+</div>
+
+<div class="wrap article">
+  <div class="article-grid">
+    <div class="prose">
+      {{ .Content }}
+      {{ with site.Params.editBase }}
+        <a class="edit-link" href="{{ . }}/{{ strings.TrimPrefix "content/" $.File.Path }}">Edit this page →</a>
+      {{ end }}
+    </div>
+
+    <aside class="aside">
+      <div class="aside-block">
+        <p class="mono-label">At a glance</p>
+        <dl>
+          {{ with .Params.severity }}
+          <div>
+            <dt>Severity</dt>
+            <dd><span class="chip chip-{{ . }}">{{ . }}</span></dd>
+          </div>
+          {{ end }}
+          {{ with .Params.effort }}
+          <div>
+            <dt>Effort to fix</dt>
+            <dd><span class="chip chip-effort">{{ . }}</span></dd>
+          </div>
+          {{ end }}
+          {{ with .Params.room }}
+          <div>
+            <dt>Where</dt>
+            <dd>{{ . }}</dd>
+          </div>
+          {{ end }}
+          {{ with .Params.device }}
+          <div>
+            <dt>Device</dt>
+            <dd>{{ . }}</dd>
+          </div>
+          {{ end }}
+          {{ with $env }}
+          <div>
+            <dt>Environment</dt>
+            <dd><a href="{{ printf "%s/" . | relURL }}">{{ with eq . "home" }}The home{{ else }}The office{{ end }}</a></dd>
+          </div>
+          {{ end }}
+        </dl>
+      </div>
+
+      {{ with .Params.tags }}
+      <div class="aside-block">
+        <p class="mono-label">Tags</p>
+        <p class="small muted">{{ delimit . " · " }}</p>
+      </div>
+      {{ end }}
+
+      {{ with .Params.references }}
+      <div class="aside-block">
+        <p class="mono-label">Sources</p>
+        <ul>
+          {{ range . }}
+            <li><a href="{{ .url }}" rel="noopener">{{ .title }}</a>
+              {{ with .kind }}<span class="mono-label" style="margin:0; display:block">{{ . }}</span>{{ end }}
+            </li>
+          {{ end }}
+        </ul>
+      </div>
+      {{ end }}
+
+      {{ if $env }}
+      <div class="aside-block">
+        <p class="mono-label">More in here</p>
+        <ul>
+          {{ range first 6 (where (where site.RegularPages "Params.env" $env) "Params.slug" "ne" $.Params.slug) }}
+            <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+          {{ end }}
+        </ul>
+      </div>
+      {{ end }}
+    </aside>
+  </div>
+
+  {{ if $env }}
+  <div class="nextsteps">
+    <a class="nextstep" href="{{ printf "%s/tips/" $env | relURL }}">
+      <span class="mono-label">Act on it</span>
+      <strong>The {{ $env }} checklist →</strong>
+    </a>
+    <a class="nextstep" href="{{ printf "%s/issues/" $env | relURL }}">
+      <span class="mono-label">Keep reading</span>
+      <strong>All {{ $env }} issues →</strong>
+    </a>
+  </div>
+  {{ end }}
+</div>
+{{ end }}

@@ -1,0 +1,44 @@
+baseURL = "https://ai-anant.github.io/infosec-kb-live/"
+title = "Infosec KB"
+locale = "en-GB"
+enableRobotsTXT = true
+enableGitInfo = false
+pluralizeListTitles = false
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  tagline = "Security awareness for the rooms people actually stand in."
+  description = "A knowledge base of what turns up in real homes and real offices: the devices, the threat model, the issues, and what to do about them."
+  editBase = "https://github.com/ai-anant/infosec-kb-live/edit/main/content"
+  github = "https://github.com/ai-anant/infosec-kb-live"
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
+
+[outputs]
+  home = ["HTML", "RSS"]
+
+[menus]
+  [[menus.main]]
+    name = "Home"
+    url = "/home/"
+    weight = 10
+  [[menus.main]]
+    name = "Office"
+    url = "/office/"
+    weight = 20
+  [[menus.main]]
+    name = "Library"
+    url = "/library/"
+    weight = 30
+  [[menus.main]]
+    name = "About"
+    url = "/about/"
+    weight = 40

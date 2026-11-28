@@ -1,0 +1,14 @@
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="{{ site.Home.RelPermalink }}">
+      <svg class="brand-mark" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M8 3.4 4.6 4.8v3.3c0 2.1 1.4 3.8 3.4 4.5 2-.7 3.4-2.4 3.4-4.5V4.8Z" fill="none" stroke-width="1.1"/></svg>
+      <span>{{ site.Title }}</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      {{ range site.Menus.main }}
+        {{- $active := or (eq $.RelPermalink .URL) (and (ne .URL "/") (hasPrefix $.RelPermalink .URL)) -}}
+        <a href="{{ .URL | relURL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{ end }}
+    </nav>
+  </div>
+</header>

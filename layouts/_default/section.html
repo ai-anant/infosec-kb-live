@@ -1,0 +1,137 @@
+{{ define "main" }}
+{{ $env := .Params.env }}
+
+<div class="wrap">
+  <div class="page-head">
+    <p class="crumbs"><a href="{{ site.Home.RelPermalink }}">Home</a><span>/</span>{{ .Title }}</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.lede }}<p class="lede">{{ . }}</p>{{ end }}
+  </div>
+</div>
+
+{{ if .Params.scene }}
+<div class="wrap scene-block">
+  <div class="scene">
+    {{ partial .Params.scene . }}
+    {{ range $i, $h := .Params.hotspots }}
+      {{ with site.GetPage (printf "%s/issues/%s" $env $h.slug) }}
+        <a class="hotspot" href="{{ .RelPermalink }}" title="{{ .Title }}"
+           style="left:{{ $h.x }}%;top:{{ $h.y }}%"
+           aria-label="Issue {{ printf "%02d" (add $i 1) }}: {{ .Title }}">
+          <span class="hotspot-idx">{{ printf "%02d" (add $i 1) }}</span>
+        </a>
+      {{ end }}
+    {{ end }}
+  </div>
+  <p class="scene-caption">
+    <span>{{ .Params.scene_caption }}</span>
+    <span>{{ len .Params.hotspots }} marked</span>
+  </p>
+
+  <ol class="legend">
+    {{ range $i, $h := .Params.hotspots }}
+      {{ with site.GetPage (printf "%s/issues/%s" $env $h.slug) }}
+        <li>
+          <a href="{{ .RelPermalink }}">
+            <span class="legend-idx">{{ printf "%02d" (add $i 1) }}</span>
+            <span class="legend-title">{{ .Title }}</span>
+            <span class="chip chip-{{ .Params.severity }}">{{ .Params.severity }}</span>
+          </a>
+        </li>
+      {{ end }}
+    {{ end }}
+  </ol>
+</div>
+{{ end }}
+
+<div class="wrap">
+  {{ with .Params.stats }}
+  <div class="stats">
+    {{ range . }}
+      <div class="stat"><span class="n">{{ .n }}</span><span class="k">{{ .k }}</span></div>
+    {{ end }}
+  </div>
+  {{ end }}
+</div>
+
+{{ if .Params.threat_gist }}
+<div class="wrap">
+  <div class="section-head">
+    <h2>The threat model, briefly</h2>
+    <a href="{{ printf "%s/threat-model/" $env | relURL }}">Full model →</a>
+  </div>
+  <div class="prose" style="max-width:var(--measure)">{{ .Params.threat_gist | markdownify }}</div>
+</div>
+{{ end }}
+
+{{ if .Params.top_issues }}
+<div class="wrap">
+  <div class="section-head">
+    <h2>The ones that matter most</h2>
+    <a href="{{ printf "%s/issues/" $env | relURL }}">All issues →</a>
+  </div>
+  <div class="cards">
+    {{ range .Params.top_issues }}
+      {{ with site.GetPage (printf "%s/issues/%s" $env .) }}
+        {{ partial "issue-card.html" . }}
+      {{ end }}
+    {{ end }}
+  </div>
+</div>
+{{ end }}
+
+{{ if eq .Params.kind "issues" }}
+<div class="wrap">
+  <div class="section-head">
+    <h2>Everything marked on the drawing</h2>
+    <span class="mono-label" style="margin:0">sorted by how much it matters</span>
+  </div>
+  <div class="cards">
+    {{ range .RegularPagesRecursive.ByWeight }}
+      {{ partial "issue-card.html" . }}
+    {{ end }}
+  </div>
+</div>
+{{ end }}
+
+{{ if eq .Params.kind "library" }}
+<div class="wrap">
+  <ul class="lib-list">
+    {{ range .RegularPagesRecursive }}
+      <li class="lib-item">
+        <div class="lib-meta">
+          {{ .Params.kind }}<br>
+          {{ with .Params.audience }}{{ . }}{{ end }}{{ with .Params.level }} · {{ . }}{{ end }}
+        </div>
+        <div>
+          <h3><a href="{{ .Params.link }}" rel="noopener">{{ .Title }}</a></h3>
+          {{ with .Params.authors }}<p class="byline">{{ . }}</p>{{ end }}
+          <p class="why">{{ .Params.why }}</p>
+        </div>
+      </li>
+    {{ end }}
+  </ul>
+</div>
+{{ end }}
+
+{{ with .Content }}
+<div class="wrap">
+  <div class="prose" style="max-width:var(--measure); margin-top:2.5rem">{{ . }}</div>
+</div>
+{{ end }}
+
+{{ if $env }}
+<div class="wrap">
+  <div class="nextsteps">
+    <a class="nextstep" href="{{ printf "%s/threat-model/" $env | relURL }}">
+      <span class="mono-label">Next</span>
+      <strong>Who comes looking →</strong>
+    </a>
+    <a class="nextstep" href="{{ printf "%s/tips/" $env | relURL }}">
+      <span class="mono-label">Or skip ahead</span>
+      <strong>The checklist →</strong>
+    </a>
+  </div>
+</div>
+{{ end }}
+{{ end }}

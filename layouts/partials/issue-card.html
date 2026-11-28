@@ -1,0 +1,10 @@
+{{ $p := . }}
+<a class="card" href="{{ $p.RelPermalink }}">
+  <h3>{{ $p.Title }}</h3>
+  {{ with $p.Params.summary }}<p>{{ . }}</p>{{ end }}
+  <div class="card-foot">
+    {{ with $p.Params.severity }}<span class="chip chip-{{ . }}">{{ . }}</span>{{ end }}
+    {{ with $p.Params.effort }}<span class="chip chip-effort">{{ . }} effort</span>{{ end }}
+    {{ with $p.Params.room }}<span class="chip chip-room">{{ . }}</span>{{ end }}
+  </div>
+</a>
