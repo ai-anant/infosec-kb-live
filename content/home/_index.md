@@ -137,6 +137,15 @@ top_issues:
   - "router-never-configured"
   - "camera-default-password"
   - "nas-exposed-to-internet"
+red_blue:
+  - attack: "A camera or router that answers the internet on the password from the box."
+    defence: "No inbound exposure, changed credentials, and smart devices on their own network."
+  - attack: "One password reused across email, banking and shopping, exposed years ago in a breach nobody recalls."
+    defence: "A password manager for everything, and a second factor on the account that can reset the rest."
+  - attack: "A work laptop sharing a flat network with the camera, the console and the child's tablet."
+    defence: "A guest or IoT segment the work device cannot reach in either direction."
+  - attack: "A message about a parcel, a bill or a bank that ends on a page asking for card details."
+    defence: "Check the domain, not the display name; never enter card details from a link."
 ---
 
 Most homes are not badly run. They accumulated. A router arrived with the connection, a camera

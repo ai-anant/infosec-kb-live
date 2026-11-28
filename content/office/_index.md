@@ -112,6 +112,15 @@ top_issues:
   - "vpn-without-mfa"
   - "exposed-admin-panels"
   - "badge-cloning"
+red_blue:
+  - attack: "A remote access service protected by a password, found by scanning and sprayed with a breach list."
+    defence: "MFA on every remote path, enforced, with no exception list."
+  - attack: "A management interface answering the internet with the vendor's default credentials."
+    defence: "Management on its own VLAN behind the VPN, credentials changed and vaulted."
+  - attack: "A finance process that accepts a change of bank details by email."
+    defence: "A call-back to a number already held \u2014 never the one in the message."
+  - attack: "A badge that was never deactivated, still opening a door eighteen months after the person left."
+    defence: "Same-day deactivation and a quarterly reconciliation against the staff list."
 ---
 
 Offices are usually attacked from the outside over the internet, or from the inside by someone who

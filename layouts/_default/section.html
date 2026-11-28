@@ -83,6 +83,12 @@
   {{ end }}
 </div>
 
+{{ with .Params.red_blue }}
+<div class="wrap">
+  {{ partial "red-blue.html" $ }}
+</div>
+{{ end }}
+
 {{ if .Params.threat_gist }}
 <div class="wrap">
   <div class="section-head">
