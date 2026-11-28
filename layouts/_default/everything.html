@@ -11,7 +11,7 @@
   <div class="prose" style="max-width:52rem">
 
     {{ range $env := slice "home" "office" }}
-      {{ $root := site.GetPage $env }}
+      {{ $root := site.GetPage (printf "/%s" $env) }}
       <h2>{{ $root.Title }}</h2>
       <ul class="index-list">
         <li><a href="{{ $root.RelPermalink }}">The room, drawn</a> <span class="muted">— overview, hotspots, room zoom</span></li>
