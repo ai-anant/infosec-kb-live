@@ -5,7 +5,7 @@ category: "display"
 envs: ["home", "office"]
 weight: 80
 summary: "A computer running an app store, with a microphone in the remote and a business model built on knowing what you watch in order to sell that knowledge."
-issues: []
+issues: ["home/issues/smart-tv-watching-back"]
 tags: ["smart-tv", "acr", "chromecast", "airplay", "hdmi-cec"]
 ---
 
