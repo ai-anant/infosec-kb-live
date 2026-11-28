@@ -78,6 +78,22 @@
       </div>
       {{ end }}
 
+      {{ $self := . }}
+      {{ if $env }}
+      {{ $devs := slice }}
+      {{ range where site.RegularPages "Section" "devices" }}
+        {{ if in .Params.issues (strings.TrimPrefix "/" $self.Path) }}{{ $devs = $devs | append . }}{{ end }}
+      {{ end }}
+      {{ with $devs }}
+      <div class="aside-block">
+        <p class="mono-label">The device</p>
+        <ul>
+          {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+        </ul>
+      </div>
+      {{ end }}
+      {{ end }}
+
       {{ if $env }}
       <div class="aside-block">
         <p class="mono-label">More in here</p>

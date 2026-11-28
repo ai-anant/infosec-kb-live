@@ -1,0 +1,69 @@
+{{ define "main" }}
+<div class="wrap">
+  <div class="page-head">
+    <p class="crumbs">
+      <a href="{{ site.Home.RelPermalink }}">Home</a><span>/</span><a href="{{ "devices/" | relURL }}">Devices</a><span>/</span>{{ .Title }}
+    </p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.summary }}<p class="lede">{{ . }}</p>{{ end }}
+    <p class="device-meta">
+      {{ range .Params.envs }}<span class="chip chip-env">{{ . }}</span>{{ end }}
+      {{ with .Params.category }}<span class="chip chip-room">{{ . }}</span>{{ end }}
+    </p>
+  </div>
+</div>
+
+<div class="wrap article">
+  <div class="article-grid">
+    <div class="prose">
+      {{ .Content }}
+      <a class="edit-link" href="{{ site.Params.editBase }}/{{ strings.TrimPrefix "content/" $.File.Path }}">Edit this page →</a>
+    </div>
+
+    <aside class="aside">
+      <div class="aside-block">
+        <p class="mono-label">Problems it appears in</p>
+        {{ if .Params.issues }}
+        <ul>
+          {{ range .Params.issues }}
+            {{ with site.GetPage . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+          {{ end }}
+        </ul>
+        {{ else }}
+        <p class="small muted">None written up yet.</p>
+        {{ end }}
+      </div>
+
+      <div class="aside-block">
+        <p class="mono-label">Where it lives</p>
+        <ul>
+          {{ range .Params.envs }}
+            <li><a href="{{ printf "%s/" . | relURL }}">{{ with eq . "home" }}The home{{ else }}The office{{ end }}</a></li>
+          {{ end }}
+        </ul>
+      </div>
+
+      <div class="aside-block">
+        <p class="mono-label">Same category</p>
+        <ul>
+          {{ $self := . }}
+          {{ range where (where site.RegularPages "Section" "devices") "Params.category" .Params.category }}
+            {{ if ne .RelPermalink $self.RelPermalink }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+          {{ end }}
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <div class="nextsteps">
+    <a class="nextstep" href="{{ "devices/" | relURL }}">
+      <span class="mono-label">Browse</span>
+      <strong>All devices →</strong>
+    </a>
+    <a class="nextstep" href="{{ "library/" | relURL }}">
+      <span class="mono-label">Go deeper</span>
+      <strong>Papers &amp; talks →</strong>
+    </a>
+  </div>
+</div>
+{{ end }}
