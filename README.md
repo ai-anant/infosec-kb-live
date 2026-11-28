@@ -12,7 +12,11 @@ office ─►  Office environment ──►  floor plan of a typical office
                                      ├─ threat model (assets, actors, paths, impact)
                                      ├─ issues (one page per problem, plain language)
                                      ├─ tips (tiered checklist, prints cleanly)
-                                     └─ papers & talks
+                                     └─ devices (how it works, then home vs office)
+
+devices  ──►  20 device pages, each split by environment
+              e.g. the same voice assistant is a bedroom decision and a
+              boardroom transcription problem
 ```
 
 Two doors on the landing page; everything else hangs off those two environments.
@@ -21,7 +25,7 @@ Two doors on the landing page; everything else hangs off those two environments.
 
 | Path | What's in it |
 |------|--------------|
-| `content/` | Pages: environments, issues, threat models, checklists, library, about |
+|  Pages: environments, issues, threat models, checklists, library, about | Pages: environments, issues, threat models, checklists, library, about |
 | `layouts/` | Templates, including the two hand-drawn SVG scenes |
 | `static/css/main.css` | The whole stylesheet, no framework, no web fonts |
 | `notes/` | Spec, decisions, content model, environment inventory, deploy notes |
@@ -35,9 +39,12 @@ Build output goes to `public/` (gitignored) and is published to the `gh-pages` b
 - [x] Repo public, Pages live from `gh-pages`
 - [x] Hugo site: landing fork, two environment hubs, issue pages, threat models, checklists, library
 - [x] Original SVG scenes with numbered, linkable hotspots (6 per environment)
+- [x] 20 device pages: how it works, what's inside, home concerns, office concerns, checks, actions
+- [x] Two-way links: environment → devices, devices → issues, issues → devices
 - [x] Verified: build clean, 0 broken internal links, 50 external links responding, no horizontal
       overflow at 390px or 1280px, hotspot click-through lands on the right issue
 - [ ] More environments (school, clinic, small shop)
+- [ ] Link issues to the library entry behind each claim
 - [ ] Our own talks and papers in the library
 - [ ] Optional: move to Actions builds once a token with `workflow` scope exists
 

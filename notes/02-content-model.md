@@ -80,6 +80,66 @@ Fixed four-part template so Home and Office are directly comparable:
 - **How they get in** — entry points mapped to the scene.
 - **What it looks like when it goes wrong** — 2–3 short narratives, each 60 words, concrete.
 
+## Device pages (`/devices/`)
+
+Added after the first pass, because the environment pages answered "what is in this room" but not
+"how does this thing work, and why is it a different problem here than there".
+
+A device page has one job: explain the mechanism, then split by environment. Front matter:
+
+```yaml
+---
+title: "Always-listening assistants: Alexa, Google, Siri"
+layout: "device"          # required, or the page gets the generic single template
+category: "voice"         # grouping; drives "same category" in the sidebar
+envs: ["home", "office"]  # which environments list it; "same device, different problem"
+weight: 60
+summary: "One sentence."
+issues: ["home/issues/voice-assistant-in-bedroom"]   # back-links, resolved with site.GetPage
+---
+```
+
+The body uses a fixed sequence of H2s — **How it works**, **What's inside**, **What to check**,
+**What to do** — with the environment split in between, rendered by the `env` shortcode:
+
+```markdown
+{{< env home >}}
+### What goes wrong at home
+- ...
+### What people usually miss
+- ...
+{{< /env >}}
+
+{{< env office >}}
+### What is different in an office
+- ...
+### The office-specific failure
+- ...
+{{< /env >}}
+```
+
+That shortcode is the whole design idea. The same device appears twice on one page, with a green
+rule for home and a blue one for office, so the reader can see the difference rather than be told
+about it.
+
+**Ordering and integration.** `weight` orders the index. Every device that declares an environment
+is listed on that environment's hub under "The devices in here", and every issue page looks up the
+devices that reference it, giving a two-way link between the room view, the device view and the
+issue.
+
+**Adding a device** is one file plus one line in `content/devices/_index.md` if the count changes.
+The count in the lede is written by hand — check it.
+
+## Cross-links
+
+- environment hub → devices (filtered by `envs`)
+- device → issues (`issues:` front matter)
+- issue → device (reverse lookup on the same field), plus the generic "more in here" list
+- library → the research behind specific claims, via `references:` on issue pages
+
+Nothing links *to* the library from an issue yet. That is the next obvious improvement: an issue
+about camera default passwords should link the Mirai paper directly.
+
 ## Library entry
 
 ```yaml
