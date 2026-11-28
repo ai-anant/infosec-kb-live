@@ -177,6 +177,55 @@ issues: ["office/issues/vpn-without-mfa"]
 ---
 ```
 
+## Scene tiers
+
+The scene has two layers, because a seventh dot on the home drawing would have made the first tier
+unreadable on a phone.
+
+- **Tier 1 — the issues.** Numbered dots, always visible, one per problem page. This is the reading
+  order and the printable index.
+- **Tier 2 — the devices.** A room button zooms the drawing into that room and reveals the devices
+  inside it, labelled, each linking to its `/devices/` page. Tier 2 is where a device that is
+  *not a problem on its own* still gets a mention — the games console, the tablet, the printer.
+
+Both layers are front matter on the environment page:
+
+```yaml
+zoom_reset: "Whole house"      # label for the reset button
+rooms:
+  - name: "Living room"
+    box: [80, 280, 200, 330]   # [x, y, w, h] in the 1200x700 drawing
+    note: "the screen everyone shares"
+    items:
+      - label: "Smart TV"
+        url: "devices/smart-tv/"   # relative to site root, either devices/ or an issue path
+        x: 12.6                     # percent of the whole canvas
+        y: 46.4
+```
+
+`box` decides the zoom: the scale is `min(viewBoxWidth / box.w, viewBoxHeight / box.h)`, capped at
+3.2. Percent coordinates for items mean they ride the same transform as the drawing, so they land on
+the right object at any screen size.
+
+**Implementation, and why it is written this way.** `static/js/scene-zoom.js` sets a
+`translate(...) scale(...)` on `.scene-inner` with `transform-origin: 0 0`, then counter-scales every
+dot by `1/s` so the tap targets stay 30px instead of growing with the zoom. Tier-1 dots fade out;
+tier-2 dots for the active room un-hide.
+
+Three details that were learned by breaking them:
+
+1. **Detail dots need their own `left`/`top`.** Forgetting them makes the anchors stack in the corner
+   of the canvas — they are absolutely positioned, and "absolute with no offsets" means "wherever the
+   flow put it". Checked by comparing each dot's centre against the scene rectangle, not by eye.
+2. **Do not reuse `data-room` for both the buttons and the dots.** The selector becomes ambiguous and
+   any script (including a test) clicking `[data-room][0]` gets a device link instead of a room.
+   Buttons use `data-room`, dots use `data-room-idx`.
+3. **Progressive enhancement is the default.** Tier-2 anchors carry the `hidden` attribute in the
+   HTML and `[hidden]{display:none!important}` in CSS, so with JS off the first tier works exactly as
+   before and nothing appears stuck.
+
+Escape resets the view, as does the reset button, and resizing recalculates the transform.
+
 ## Cross-links
 
 - environment hub → devices (filtered by `envs`)
