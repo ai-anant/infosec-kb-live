@@ -24,6 +24,58 @@ hotspots:
   - slug: "unlocked-screens"
     x: 12.5
     y: 23.7
+# Second tier: zoom a room and show the devices in it.
+zoom_reset: "Whole floor"
+rooms:
+  - name: "The desks"
+    box: [90, 120, 440, 290]
+    note: "where the phishing lands"
+    items:
+      - label: "Laptops"
+        url: "devices/laptop"
+        x: 15.4
+        y: 24.0
+  - name: "Server room"
+    box: [55, 475, 185, 185]
+    note: "the smallest room, the biggest risk"
+    items:
+      - label: "Racks"
+        url: "devices/servers"
+        x: 8.8
+        y: 81.4
+      - label: "Uplink"
+        url: "devices/wifi-router"
+        x: 17.1
+        y: 67.1
+  - name: "Meeting room"
+    box: [725, 65, 420, 230]
+    note: "the room where the recording happens"
+    items:
+      - label: "Room system"
+        url: "devices/meeting-rooms"
+        x: 78.8
+        y: 12.1
+      - label: "Whiteboard"
+        url: "office/issues/unlocked-screens"
+        x: 91.6
+        y: 18.3
+  - name: "Print and reception"
+    box: [725, 305, 420, 355]
+    note: "documents, badges and a shared password"
+    items:
+      - label: "Printer"
+        url: "devices/printers"
+        x: 70.5
+        y: 53.9
+      - label: "Badge reader"
+        url: "devices/smart-locks"
+        x: 62.1
+        y: 72.3
+      - label: "Guest Wi-Fi sign"
+        url: "office/issues/guest-wifi-password"
+        x: 91.8
+        y: 75.6
+
 stats:
   - n: "06"
     k: "issues in this section"

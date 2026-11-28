@@ -48,7 +48,7 @@
     {{ range $i, $room := . }}
       <button type="button" class="zoom-btn" data-room="{{ $i }}" aria-pressed="false">{{ $room.name }}</button>
     {{ end }}
-    <button type="button" class="zoom-btn zoom-reset" data-zoom-reset>Whole house</button>
+    <button type="button" class="zoom-btn zoom-reset" data-zoom-reset>{{ default "Whole house" $.Params.zoom_reset }}</button>
   </div>
   {{ end }}
 
