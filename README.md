@@ -46,6 +46,7 @@ Build output goes to `public/` (gitignored) and is published to the `gh-pages` b
 - [x] 27 device pages: how it works, what's inside, home concerns, office concerns, checks, actions
 - [x] Two-way links: environment → devices, devices → issues, issues → devices
 - [x] 8 office system pages + a systems map showing everything hanging off identity
+- [x] Three levels of depth: floor plan → room zoom → the rack elevation (`/office/the-edge/`)
 - [x] Diagrams go full width and pan on phones rather than shrinking to unreadable
 - [x] Verified: build clean, 0 broken internal links, 50 external links responding, no horizontal
       overflow at 390px or 1280px, hotspot click-through lands on the right issue

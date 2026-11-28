@@ -226,6 +226,42 @@ Three details that were learned by breaking them:
 
 Escape resets the view, as does the reset button, and resizing recalculates the transform.
 
+## Three levels of depth
+
+The office now has three pictures, each answering the question the previous one raises.
+
+| Level | Picture | Question it answers | Where |
+|-------|---------|--------------------|-------|
+| 1 | Floor plan | What is in the building? | `/office/` |
+| 2 | Room zoom | What is in this part of it? | `/office/` (zoom bar) |
+| 3 | Rack elevation | What is in the box, and what can someone standing in front of it reach? | `/office/the-edge/` |
+
+Level 3 gets its own page rather than another figure on the hub, for a reason worth recording: a rack
+elevation is read top-to-bottom in rack units, which is a different reading direction from a floor
+plan. Squeezing it onto the environment page would have made both worse.
+
+The rack page is data-driven from `units:` — label, note, optional `url`, and a `y` percentage —
+so adding a unit is one block of front matter. A unit without a `url` still appears in the list, it
+just has no dot, which is how the patch panel and the UPS are handled.
+
+**The trap here was arithmetic.** The dot percentages were first computed against assumed 50px row
+spacing, which put every dot between rows. The check that catches it is comparing each dot's centre
+against the rectangle it is supposed to be inside, and its nearest label:
+
+```js
+const units = [...svg.querySelectorAll('rect')].filter(r => r.getAttribute('x') === '406');
+// for each dot: is its centre inside a unit rect, and is that the expected one?
+```
+
+After the fix every dot sits 1–2px from its label centre. Percentages are now derived from geometry
+(`(102 + 50*i) / 700`), not typed by hand — worth remembering for any future diagram.
+
+## Where the levels link
+
+- `/office/` → level 3, via `scene_more` under the floor-plan caption
+- level 3 → every device page, plus the issues in that room
+- the rack page's sidebar states the ladder explicitly: floor → room → box
+
 ## Cross-links
 
 - environment hub → devices (filtered by `envs`)
