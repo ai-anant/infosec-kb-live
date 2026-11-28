@@ -7,10 +7,10 @@ scene: "scene-office.html"
 scene_caption: "A plan view of an ordinary office floor. Numbered dots are the things worth knowing about."
 hotspots:
   - slug: "vpn-without-mfa"
-    x: 7.9
-    y: 75.7
+    x: 15.6
+    y: 87.7
   - slug: "exposed-admin-panels"
-    x: 16.7
+    x: 8.8
     y: 88.6
   - slug: "badge-cloning"
     x: 62.1
@@ -39,14 +39,26 @@ rooms:
     box: [55, 475, 185, 185]
     note: "the smallest room, the biggest risk"
     items:
-      - label: "Racks"
+      - label: "Servers"
         url: "devices/servers"
         x: 8.8
         y: 81.4
-      - label: "Uplink"
-        url: "devices/wifi-router"
-        x: 17.1
-        y: 67.1
+      - label: "Firewall"
+        url: "devices/firewall"
+        x: 15.6
+        y: 74.4
+      - label: "IDS / IPS"
+        url: "devices/ids-ips"
+        x: 15.6
+        y: 78.8
+      - label: "Web gateway"
+        url: "devices/web-gateway"
+        x: 15.6
+        y: 83.2
+      - label: "VPN"
+        url: "devices/remote-access"
+        x: 15.6
+        y: 87.7
   - name: "Meeting room"
     box: [725, 65, 420, 230]
     note: "the room where the recording happens"

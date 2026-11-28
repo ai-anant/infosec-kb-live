@@ -32,7 +32,7 @@ hotspots:
 # box is [x, y, w, h] in the 1200x700 drawing; items are percentages of the whole canvas.
 rooms:
   - name: "Living room"
-    box: [80, 280, 200, 330]
+    box: [80, 240, 200, 365]
     note: "the screen everyone shares"
     items:
       - label: "Smart TV"
@@ -47,6 +47,10 @@ rooms:
         url: "devices/wifi-router/"
         x: 19.7
         y: 79.0
+      - label: "Air conditioning"
+        url: "devices/air-conditioning/"
+        x: 20.1
+        y: 37.0
   - name: "Kitchen"
     box: [295, 285, 215, 370]
     note: "appliances that outlive their software"
@@ -71,6 +75,10 @@ rooms:
         url: "devices/smart-locks/"
         x: 55.6
         y: 73.6
+      - label: "Hub"
+        url: "devices/mesh-radios/"
+        x: 58.8
+        y: 55.9
   - name: "Kids' room"
     box: [775, 285, 190, 320]
     note: "the devices with the least oversight"
@@ -87,6 +95,10 @@ rooms:
         url: "devices/phones/"
         x: 75.3
         y: 58.9
+      - label: "Sensor"
+        url: "devices/environment-sensors/"
+        x: 77.1
+        y: 45.7
   - name: "Study"
     box: [965, 290, 175, 300]
     note: "work, storage, paper"

@@ -70,17 +70,24 @@
 
     <!-- ============ SERVER ROOM ============ -->
     <g filter="url(#o-rougher)" stroke-width="1.9">
+      <!-- server rack -->
       <rect x="70" y="510" width="70" height="120" rx="2"/>
       <path d="M78 530h54M78 548h54M78 566h54M78 584h54M78 602h54"/>
-      <rect x="158" y="510" width="56" height="120" rx="2"/>
-      <path d="M164 530h44M164 548h44M164 566h44M164 584h44M164 602h44"/>
-      <!-- uplink to the outside world -->
-      <path d="M105 510v-26h100" stroke-width="1.6" stroke-dasharray="4 4"/>
-      <path d="M205 484l-8-5M205 484l-8 5" stroke-width="1.6"/>
+      <!-- appliance shelf: the network edge, rack mounted -->
+      <rect x="158" y="505" width="58" height="125" rx="2"/>
+      <path d="M158 536h58M158 567h58M158 598h58"/>
+      <path d="M187 505v-31" stroke-width="1.6" stroke-dasharray="4 4"/>
+      <path d="M187 470l-5 8M187 470l5 8" stroke-width="1.6"/>
+    </g>
+    <g font-family="ui-monospace, monospace" font-size="7" fill="#4b5058" stroke="none" text-anchor="middle">
+      <text x="187" y="525">FW</text>
+      <text x="187" y="556">IPS</text>
+      <text x="187" y="587">GW</text>
+      <text x="187" y="618">VPN</text>
     </g>
     <g font-family="ui-monospace, monospace" font-size="8.5" fill="#7b8089" stroke="none">
       <text x="105" y="648" text-anchor="middle">racks</text>
-      <text x="190" y="470" text-anchor="middle">to the internet</text>
+      <text x="187" y="461" text-anchor="middle">to the internet</text>
     </g>
 
     <!-- ============ MEETING ROOM ============ -->
