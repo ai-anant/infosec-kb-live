@@ -305,6 +305,27 @@ sidebar as "The mechanism". Sixteen pages currently do.
 the word is special. Use `site.GetPage "/home"`. That bug made the Everything index list the site
 title as a section heading and link to `/` where it meant `/home/`.
 
+## Black Hat briefings (`/talks/`)
+
+52 briefings, 2016–2025, newest first, stored in `data/talks.yaml` and rendered by
+`layouts/_default/talks.html`. Each entry carries a year, an edition, a one-line reason it belongs
+here, one or two links to the pages on this site it informs, and an archive link to the recording.
+
+**How the data was obtained matters, because it is not scrapeable on demand.** blackhat.com sits
+behind a Cloudflare challenge that blocks `curl`, the headless browser, and most reader proxies. The
+reliable route was the public conference mirror at `infocon.org/cons/Black Hat/...`, whose directory
+listings give the full talk list per year as filenames. Those filenames become the titles, so
+punctuation differs from the official form (a colon becomes a space). For 2024 the official schedule
+page was reachable once, so those nine titles and their exact anchors were corrected against it.
+
+**If you extend this:** expect the mirror route, not the vendor site. Store the archive URL in
+`watch` and the official URL in `schedule` when you have one; the template prefers `schedule` for the
+title link and always offers `watch`.
+
+**Known gaps:** 2011–2015 listings on the mirror do not use `.mp4` and returned nothing to the
+parser; Black Hat Europe is not yet covered; talks that match a topic but were not selected are
+still in the mirror if you want more.
+
 ## Cross-links
 
 - environment hub → devices (filtered by `envs`)

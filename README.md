@@ -47,6 +47,7 @@ Build output goes to `public/` (gitignored) and is published to the `gh-pages` b
       reveals the devices inside each room (5 rooms at home, 4 in the office)
 - [x] 27 device pages: how it works, what's inside, home concerns, office concerns, checks, actions
 - [x] 8 technology pages: the mechanism underneath (Wi-Fi, Bluetooth, mesh, TLS, DNS, email, SMB, USB)
+- [x] 52 Black Hat briefings, 2016–2025, each linked to the pages it informs
 - [x] Offence/defence pairs on 63 pages — every issue, device, system, threat model, checklist and hub
 - [x] Two-way links: environment → devices, devices → issues, issues → devices
 - [x] 8 office system pages + a systems map showing everything hanging off identity
