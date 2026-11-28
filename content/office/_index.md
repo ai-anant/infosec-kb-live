@@ -7,11 +7,11 @@ scene: "scene-office.html"
 scene_caption: "A plan view of an ordinary office floor. Numbered dots are the things worth knowing about."
 hotspots:
   - slug: "vpn-without-mfa"
-    x: 8.8
-    y: 81.4
+    x: 7.9
+    y: 75.7
   - slug: "exposed-admin-panels"
-    x: 15.5
-    y: 81.4
+    x: 16.7
+    y: 88.6
   - slug: "badge-cloning"
     x: 62.1
     y: 72.3

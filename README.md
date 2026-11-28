@@ -3,46 +3,53 @@
 IT security awareness knowledge base — a static site about what actually turns up in real
 environments, what it means, and what people should do about it.
 
-Private repo: notes, specs, and source for the site. The published site is what this becomes.
-
-## Shape of the thing
+**Live:** https://ai-anant.github.io/infosec-kb-live/
 
 ```
-home  ──►  Home environment  ──►  picture of a typical home
-office ─►  Office environment ──►  picture of a typical office
+home  ──►  Home environment  ──►  cutaway drawing of a typical home
+office ─►  Office environment ──►  floor plan of a typical office
                                      │
                                      ├─ threat model (assets, actors, paths, impact)
-                                     ├─ issues (one card per problem, plain language)
-                                     ├─ tips (short, do-this-today actions)
-                                     └─ papers & talks (curated + our own)
+                                     ├─ issues (one page per problem, plain language)
+                                     ├─ tips (tiered checklist, prints cleanly)
+                                     └─ papers & talks
 ```
 
-Two doors on the landing page. Everything else hangs off those two environments, so the same
-reading pattern works whether someone lands from a training session, a talk, or a search engine.
+Two doors on the landing page; everything else hangs off those two environments.
 
 ## Repo layout
 
 | Path | What's in it |
 |------|--------------|
-| `notes/` | Spec, decisions, content model, environment inventory, open questions. Start here. |
-| `site/` | Hugo source (to be created) |
-| `.github/workflows/` | Pages build + deploy (needs a token with `workflow` scope) |
+| `content/` | Pages: environments, issues, threat models, checklists, library, about |
+| `layouts/` | Templates, including the two hand-drawn SVG scenes |
+| `static/css/main.css` | The whole stylesheet, no framework, no web fonts |
+| `notes/` | Spec, decisions, content model, environment inventory, deploy notes |
+| `hugo.toml` | Site config |
+
+Build output goes to `public/` (gitignored) and is published to the `gh-pages` branch. See
+[`notes/05-deploy.md`](notes/05-deploy.md).
 
 ## Status
 
-- [x] Repo created (private)
-- [x] `anantshri` invited as collaborator (write)
-- [x] Notes: brief, decisions, content model, environment inventory
-- [ ] Illustration system for the two environment scenes
-- [ ] Hugo scaffold
-- [ ] Content: home + office (threat model, issues, tips)
-- [ ] Library: papers & talks
-- [ ] Pages deployment
+- [x] Repo public, Pages live from `gh-pages`
+- [x] Hugo site: landing fork, two environment hubs, issue pages, threat models, checklists, library
+- [x] Original SVG scenes with numbered, linkable hotspots (6 per environment)
+- [x] Verified: build clean, 0 broken internal links, 50 external links responding, no horizontal
+      overflow at 390px or 1280px, hotspot click-through lands on the right issue
+- [ ] More environments (school, clinic, small shop)
+- [ ] Our own talks and papers in the library
+- [ ] Optional: move to Actions builds once a token with `workflow` scope exists
 
 ## Reading order for notes
 
-1. [`notes/00-brief.md`](notes/00-brief.md) — what was asked for, in the words it was asked in
-2. [`notes/01-decisions.md`](notes/01-decisions.md) — what's settled, what's still open
-3. [`notes/02-content-model.md`](notes/02-content-model.md) — site structure, URL scheme, front matter
-4. [`notes/03-environment-inventory.md`](notes/03-environment-inventory.md) — the actual stuff in each environment (this is what the art and the threat models are built from)
-5. [`notes/04-open-questions.md`](notes/04-open-questions.md) — blockers and decisions needed
+1. [`notes/00-brief.md`](notes/00-brief.md) — the brief, verbatim
+2. [`notes/01-decisions.md`](notes/01-decisions.md) — what's settled, what's open
+3. [`notes/02-content-model.md`](notes/02-content-model.md) — URL scheme, front matter, page templates
+4. [`notes/03-environment-inventory.md`](notes/03-environment-inventory.md) — the raw material
+5. [`notes/04-open-questions.md`](notes/04-open-questions.md) — remaining decisions
+6. [`notes/05-deploy.md`](notes/05-deploy.md) — build, publish, and the traps
+
+## Licence
+
+Content and illustrations CC BY-SA 4.0. Code MIT.

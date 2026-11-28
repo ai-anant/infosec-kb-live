@@ -13,8 +13,8 @@ hotspots:
     x: 51.7
     y: 58.4
   - slug: "nas-exposed-to-internet"
-    x: 91.9
-    y: 48.3
+    x: 91.1
+    y: 44.0
   - slug: "work-laptop-on-home-network"
     x: 85.6
     y: 62.4

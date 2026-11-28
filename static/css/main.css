@@ -315,6 +315,13 @@ img, svg { max-width: 100%; }
   .hotspot::after { animation: none; }
 }
 
+/* on narrow screens the drawing shrinks, so the dots need to shrink with it */
+@media (max-width: 46rem) {
+  .hotspot { width: 34px; height: 34px; }
+  .hotspot::before { width: 19px; height: 19px; border-width: 1.5px; }
+  .hotspot .hotspot-idx { font-size: .52rem; }
+}
+
 /* legend under the scene */
 .legend {
   list-style: none; padding: 0; margin: 1.4rem 0 0;
