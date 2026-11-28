@@ -67,6 +67,15 @@ tiers:
       - text: "Run a tabletop exercise on a ransomware day"
         why: "The decisions that matter are made in the first hour, by people under pressure."
         link: ""
+red_blue:
+  - attack: "A password-only VPN is sprayed with a breach list and yields a working session."
+    defence: "This week: MFA on every remote access path, with no exception list."
+  - attack: "A printer still on its default admin login hands over a domain service account."
+    defence: "This week: change default credentials on every appliance in the building."
+  - attack: "Ransomware deletes the backup catalogue before encrypting production."
+    defence: "This month: an immutable or offline copy, with credentials that do not live in the directory."
+  - attack: "A leaver still holds a badge that opens the server room."
+    defence: "This week: same-day deactivation, and a quarterly reconciliation against the staff list."
 ---
 
 Print this and take it to whoever owns the budget. The three tiers are deliberately separated by

@@ -67,6 +67,15 @@ tiers:
       - text: "Check your credit file once a year"
         why: "It is free, and it is how identity fraud is normally discovered."
         link: "home/issues/paper-trail-in-the-bin/"
+red_blue:
+  - attack: "An automated scan finds the doorbell on the factory password and drafts it into a botnet."
+    defence: "Tier one: change the camera password and move it to the guest network."
+  - attack: "A password reused in an old breach unlocks the email account, and through it everything else."
+    defence: "Tier one: two-factor on the primary email, and a password manager for the rest."
+  - attack: "A discarded statement answers a bank's identity questions on a phone call."
+    defence: "Worth money: a cross-cut shredder, used on anything carrying an account number."
+  - attack: "A stolen laptop is a data breach because the disk was never encrypted."
+    defence: "Worth money: full-disk encryption, with the recovery key stored somewhere that survives."
 ---
 
 Print this page and put it on the fridge. The tier names are honest about the effort — nothing
