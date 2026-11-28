@@ -262,6 +262,49 @@ After the fix every dot sits 1–2px from its label centre. Percentages are now 
 - level 3 → every device page, plus the issues in that room
 - the rack page's sidebar states the ladder explicitly: floor → room → box
 
+## Offence and defence, as data
+
+Every content page carries an optional `red_blue` list. It is not prose — it is a list of pairs, and
+the partial renders them as a two-column table with the attack on the left and the control on the
+right.
+
+```yaml
+red_blue:
+  - attack: "Spray one common password across every account in the directory."
+    defence: "MFA on every interactive path, lockout tuned, and a banned-password list."
+```
+
+**Why pairs rather than two lists.** A separate "attacks" section and a separate "defences" section
+can be read independently and still leave the reader unable to answer "so what stops that one?".
+Pairing forces the content to be honest: if there is no defence, the row is visibly one-sided.
+
+**Where it renders** — the same partial, `layouts/partials/red-blue.html`, is included by every
+template that can carry pairs: `single.html` (issues, threat models), `device.html`, `service.html`,
+`tech.html`, `tips.html`, `rack.html`, and `section.html` (the environment hubs). It is guarded by
+`{{ with .Params.red_blue }}`, so pages without pairs simply do not render it.
+
+**Coverage** — 63 of 82 content files. The ones without are section indexes, the library entries
+(external documents, not our claims), the glossary, About, and Everything. That is deliberate.
+
+## Technology pages (`/technologies/`)
+
+A second axis, orthogonal to devices: the mechanism rather than the box. Eight pages — Wi-Fi,
+Bluetooth/BLE, Zigbee/Thread/Matter, TLS, DNS, SMTP/email, SMB, USB — each following the same shape:
+
+**How it works** (the mechanism in the order it happens: association, handshake, record, resolution)
+→ **The layers you can attack** (the mechanism mapped to where it is weak) → **What to check** →
+the shared red/blue pairs.
+
+The rule that keeps them from duplicating the device pages: a device page says *turn off WPS*; a
+technology page says *why the PIN is attackable*, which is what makes the control credible.
+
+Devices and systems link sideways into these with a `tech:` front matter list, rendered in the
+sidebar as "The mechanism". Sixteen pages currently do.
+
+**The trap:** `site.GetPage "home"` resolves to the **site homepage**, not the `/home/` section —
+the word is special. Use `site.GetPage "/home"`. That bug made the Everything index list the site
+title as a section heading and link to `/` where it meant `/home/`.
+
 ## Cross-links
 
 - environment hub → devices (filtered by `envs`)

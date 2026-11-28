@@ -14,6 +14,8 @@ office ─►  Office environment ──►  floor plan of a typical office
                                      ├─ tips (tiered checklist, prints cleanly)
                                      └─ devices (how it works, then home vs office)
 
+technology ─► 8 mechanism pages (how the radio, protocol or handshake actually works)
+
 systems  ──►  8 system pages (AD/Entra, SSO/OAuth, email, SharePoint, chat,
               helpdesk, backup, endpoint management) — split by office scale
 
@@ -44,6 +46,8 @@ Build output goes to `public/` (gitignored) and is published to the `gh-pages` b
 - [x] Original SVG scenes with two tiers: numbered issue hotspots, plus room zoom that
       reveals the devices inside each room (5 rooms at home, 4 in the office)
 - [x] 27 device pages: how it works, what's inside, home concerns, office concerns, checks, actions
+- [x] 8 technology pages: the mechanism underneath (Wi-Fi, Bluetooth, mesh, TLS, DNS, email, SMB, USB)
+- [x] Offence/defence pairs on 63 pages — every issue, device, system, threat model, checklist and hub
 - [x] Two-way links: environment → devices, devices → issues, issues → devices
 - [x] 8 office system pages + a systems map showing everything hanging off identity
 - [x] Three levels of depth: floor plan → room zoom → the rack elevation (`/office/the-edge/`)
