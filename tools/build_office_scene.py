@@ -245,10 +245,10 @@ for name, (lab, issue, device) in LINKS.items():
         f'<rect class="halo" x="{x-pad}" y="{y-pad}" width="{w+pad*2}" height="{h+pad*2}" rx="7"/></a>')
 add('</g>')
 
-lift = ['<g class="lift-layer" filter="url(#liftblur)">']
+lift = ['<g class="lift-layer">']
 for _n in LINKS:
     _x, _y, _w, _h = OBJ[_n]
-    lift.append(f'<rect class="lift" data-obj="{_n}" x="{_x-3}" y="{_y+_h-5}" width="{_w+6}" height="12" rx="6"/>')
+    lift.append(f'<rect class="lift" data-obj="{_n}" x="{_x-10}" y="{_y-10}" width="{_w+20}" height="{_h+20}" rx="10"/>')
 lift.append('</g>')
 out.insert(FURN_AT, "\n".join(lift))
 

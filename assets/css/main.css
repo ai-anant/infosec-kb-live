@@ -414,8 +414,13 @@ img, svg { max-width: 100%; }
 a.hot { cursor: pointer; }
 /* Every clickable object is outlined in the accent colour at rest, with a soft
    shadow underneath it. The outline is the primary cue; the shadow gives depth. */
-.lift { fill: #14161a; opacity: .16; transition: opacity .18s ease; }
-.lift.lit { opacity: .30; }
+.lift {
+  fill: #fdfcf8;
+  opacity: .82;
+  filter: drop-shadow(0 3px 6px rgba(20, 22, 26, .18));
+  transition: opacity .18s ease, filter .18s ease;
+}
+.lift.lit { opacity: .95; filter: drop-shadow(0 6px 12px rgba(20, 22, 26, .28)); }
 
 a.hot .halo {
   fill: transparent;
