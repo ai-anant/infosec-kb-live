@@ -31,6 +31,8 @@ scene_more:
   url: "office/the-edge/"
 # Second tier: zoom a room and show the devices in it.
 # Generated alongside the drawing, so the dots always land on the object.
+# Second tier: zoom a room and show the devices in it.
+# Generated alongside the drawing, so the dots always land on the object.
 rooms:
   - name: "The desks"
     box: [90, 110, 590, 330]
@@ -74,7 +76,7 @@ rooms:
         x: 90.9
         y: 23.7
   - name: "Print and reception"
-    box: [714, 436, 410, 170]
+    box: [714, 310, 410, 296]
     items:
       - label: "Printer"
         url: "devices/printers"

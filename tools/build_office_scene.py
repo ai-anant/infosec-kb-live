@@ -235,7 +235,7 @@ print("\n# rooms")
 ROOMS = [("The desks", 90, 110, 590, 330, ["laptops"]),
          ("Server room", 76, 440, 200, 160, ["servers","fw","ips","gw","vpn"]),
          ("Meeting room", 714, 100, 410, 194, ["roomsystem","whiteboard"]),
-         ("Print and reception", 714, 436, 410, 170, ["mfp","badge","wifi"])]
+         ("Print and reception", 714, 310, 410, 296, ["mfp","badge","wifi"])]
 LAB = {"laptops":"Laptops","servers":"Servers","fw":"Firewall","ips":"IDS / IPS","gw":"Web gateway",
        "vpn":"VPN","roomsystem":"Room system","whiteboard":"Whiteboard","mfp":"Printer",
        "badge":"Badge reader","wifi":"Guest Wi-Fi sign"}
