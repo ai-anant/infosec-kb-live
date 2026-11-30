@@ -418,9 +418,9 @@ a.hot { cursor: pointer; }
 .lift.lit { opacity: .28; }
 
 a.hot .halo {
-  fill: transparent;
-  stroke: color-mix(in srgb, var(--ink) 14%, transparent);
-  stroke-width: 1;
+  fill: color-mix(in srgb, var(--ink) 3%, transparent);
+  stroke: color-mix(in srgb, var(--ink) 22%, transparent);
+  stroke-width: 1.2;
   transition: stroke .16s ease, fill .16s ease, stroke-width .16s ease;
 }
 a.hot:hover .halo,
