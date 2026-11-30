@@ -253,7 +253,10 @@ img, svg { max-width: 100%; }
 @media (max-height: 720px) {
   .hero .eyebrow { display: none; }
   .hero h1 { font-size: clamp(1.6rem, 3.6vw, 2.4rem); margin-bottom: .6rem; }
-  .hero .lede { display: none; }
+  .hero .lede {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden; font-size: .88rem; line-height: 1.4; margin-bottom: 0;
+  }
   .doors { margin-top: 1rem; }
   .door { min-height: 8rem; padding: 1rem 1.15rem .85rem; }
   .door-glyph { width: 28px; height: 28px; margin-bottom: .55rem; }
@@ -265,6 +268,12 @@ img, svg { max-width: 100%; }
 @media (max-width: 40rem) and (max-height: 720px) {
   .hero { padding: 1rem 0 .8rem; }
   .door { min-height: 7.2rem; }
+}
+/* very short phones: the lede goes, the doors stay */
+@media (max-height: 640px) {
+  .hero .lede { display: none; }
+  .door { min-height: 6.6rem; }
+  .door p { display: none; }
 }
 
 /* ---------- page header ---------- */
