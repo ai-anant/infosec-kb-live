@@ -1,9 +1,9 @@
 {{ define "main" }}
 <section class="hero">
-  <div class="wrap">
+  <div class="wrap hero-in">
     <span class="eyebrow">Security awareness · a knowledge base</span>
     <h1>What's actually in the room with you.</h1>
-    <p class="lede">Every home and every office is a small network of things nobody chose deliberately — the router from the ISP, the camera by the door, the printer in the corner. This is a map of what's there, who comes looking, and what to do about it.</p>
+    <p class="lede">Every home and office is a small network of things nobody chose — the router from the ISP, the camera by the door, the printer in the corner. This is a map of what's there, who comes looking, and what to do about it.</p>
 
     <div class="doors">
       <a class="door door-home" href="{{ "home/" | relURL }}">
@@ -14,7 +14,7 @@
           <line x1="24" y1="13" x2="24" y2="16"/>
         </svg>
         <h2>The home</h2>
-        <p>A router nobody configured, a doorbell camera, a child's tablet, a NAS in a cupboard. Start with the picture of an ordinary house.</p>
+        <p>A router nobody configured, a doorbell camera, a child's tablet, a NAS in a cupboard.</p>
         <div class="door-meta"><span>Environment 01</span><span class="door-go">→</span></div>
       </a>
 
@@ -28,7 +28,7 @@
           <rect x="23" y="27" width="12" height="7"/>
         </svg>
         <h2>The office</h2>
-        <p>Exposed VPNs, clonable badges, a printer that knows the domain password. Start with the picture of an ordinary floor.</p>
+        <p>Exposed VPNs, clonable badges, a printer that knows the domain password.</p>
         <div class="door-meta"><span>Environment 02</span><span class="door-go">→</span></div>
       </a>
     </div>
@@ -39,7 +39,11 @@
       <a href="{{ "library/" | relURL }}">library</a>, the
       <a href="{{ "glossary/" | relURL }}">glossary</a>, or
       <a href="{{ "everything/" | relURL }}">everything at once</a>.</p>
+  </div>
+</section>
 
+<section class="strip-section">
+  <div class="wrap">
     <div class="strip">
       <div>
         <span class="num">01</span>
