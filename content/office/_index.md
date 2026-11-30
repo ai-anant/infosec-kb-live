@@ -7,89 +7,87 @@ scene: "scene-office.html"
 scene_caption: "A plan view of an ordinary office floor. Numbered dots are the things worth knowing about."
 hotspots:
   - slug: "vpn-without-mfa"
-    x: 15.6
-    y: 87.7
+    x: 20.3
+    y: 75.7
   - slug: "exposed-admin-panels"
-    x: 8.8
-    y: 88.6
+    x: 10.6
+    y: 74.3
   - slug: "badge-cloning"
-    x: 62.1
-    y: 72.3
+    x: 62.5
+    y: 69.3
   - slug: "mfp-default-admin"
-    x: 70.5
-    y: 53.9
+    x: 69.7
+    y: 51.7
   - slug: "guest-wifi-password"
-    x: 91.8
-    y: 75.6
+    x: 90.3
+    y: 69.1
   - slug: "unlocked-screens"
-    x: 12.5
-    y: 23.7
-# Second tier: zoom a room and show the devices in it.
+    x: 16.2
+    y: 24.7
+
 zoom_reset: "Whole floor"
 scene_more:
   label: "Level three: open the cupboard →"
   url: "office/the-edge/"
+# Second tier: zoom a room and show the devices in it.
+# Generated alongside the drawing, so the dots always land on the object.
 rooms:
   - name: "The desks"
-    box: [90, 120, 440, 290]
-    note: "where the phishing lands"
+    box: [90, 110, 590, 330]
     items:
       - label: "Laptops"
         url: "devices/laptop"
-        x: 15.4
-        y: 24.0
+        x: 16.2
+        y: 24.7
   - name: "Server room"
-    box: [55, 475, 185, 185]
-    note: "the smallest room, the biggest risk"
+    box: [76, 440, 200, 160]
     items:
       - label: "Servers"
         url: "devices/servers"
-        x: 8.8
-        y: 81.4
+        x: 10.6
+        y: 74.3
       - label: "Firewall"
         url: "devices/firewall"
-        x: 15.6
-        y: 74.4
+        x: 16.0
+        y: 69.1
       - label: "IDS / IPS"
         url: "devices/ids-ips"
-        x: 15.6
-        y: 78.8
+        x: 20.3
+        y: 69.1
       - label: "Web gateway"
         url: "devices/web-gateway"
-        x: 15.6
-        y: 83.2
+        x: 16.0
+        y: 75.7
       - label: "VPN"
         url: "devices/remote-access"
-        x: 15.6
-        y: 87.7
+        x: 20.3
+        y: 75.7
   - name: "Meeting room"
-    box: [725, 65, 420, 230]
-    note: "the room where the recording happens"
+    box: [714, 100, 410, 194]
     items:
       - label: "Room system"
         url: "devices/meeting-rooms"
-        x: 78.8
-        y: 12.1
+        x: 76.7
+        y: 15.5
       - label: "Whiteboard"
         url: "office/issues/unlocked-screens"
-        x: 91.6
-        y: 18.3
+        x: 90.9
+        y: 23.7
   - name: "Print and reception"
-    box: [725, 305, 420, 355]
-    note: "documents, badges and a shared password"
+    box: [714, 436, 410, 170]
     items:
       - label: "Printer"
         url: "devices/printers"
-        x: 70.5
-        y: 53.9
+        x: 69.7
+        y: 51.7
       - label: "Badge reader"
         url: "devices/smart-locks"
-        x: 62.1
-        y: 72.3
+        x: 62.5
+        y: 69.3
       - label: "Guest Wi-Fi sign"
         url: "office/issues/guest-wifi-password"
-        x: 91.8
-        y: 75.6
+        x: 90.3
+        y: 69.1
 
 stats:
   - n: "06"

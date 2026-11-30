@@ -7,114 +7,109 @@ scene: "scene-home.html"
 scene_caption: "A cutaway of an ordinary house. Numbered dots are the things worth knowing about."
 hotspots:
   - slug: "router-never-configured"
-    x: 18.8
-    y: 77.9
+    x: 20.9
+    y: 59.1
   - slug: "smart-tv-watching-back"
-    x: 12.6
-    y: 46.4
+    x: 16.3
+    y: 52.6
   - slug: "camera-default-password"
-    x: 51.7
-    y: 58.4
+    x: 49.6
+    y: 60.6
   - slug: "nas-exposed-to-internet"
-    x: 91.1
-    y: 44.0
+    x: 92.8
+    y: 52.3
   - slug: "work-laptop-on-home-network"
-    x: 85.6
-    y: 62.4
+    x: 86.6
+    y: 65.6
   - slug: "voice-assistant-in-bedroom"
-    x: 71.4
-    y: 59.6
+    x: 73.4
+    y: 66.6
   - slug: "paper-trail-in-the-bin"
-    x: 29.2
-    y: 90.0
+    x: 41.7
+    y: 83.9
 
 # Second tier: zoom a room and show the devices in it.
-# box is [x, y, w, h] in the 1200x700 drawing; items are percentages of the whole canvas.
+# Generated alongside the drawing, so the dots always land on the object.
 rooms:
   - name: "Living room"
-    box: [80, 240, 200, 365]
-    note: "the screen everyone shares"
+    box: [60, 170, 236, 470]
     items:
       - label: "Smart TV"
         url: "devices/smart-tv/"
-        x: 12.6
-        y: 46.4
+        x: 16.3
+        y: 52.6
       - label: "Voice assistant"
         url: "devices/voice-assistants/"
-        x: 20.1
-        y: 60.7
+        x: 22.9
+        y: 65.9
       - label: "Router"
         url: "devices/wifi-router/"
-        x: 19.7
-        y: 79.0
+        x: 20.9
+        y: 59.1
       - label: "Air conditioning"
         url: "devices/air-conditioning/"
-        x: 20.1
-        y: 37.0
+        x: 19.0
+        y: 29.9
   - name: "Kitchen"
-    box: [295, 285, 215, 370]
-    note: "appliances that outlive their software"
+    box: [308, 180, 220, 460]
     items:
       - label: "Smart fridge"
         url: "devices/smart-appliances/"
-        x: 29.5
-        y: 47.1
+        x: 29.8
+        y: 57.3
       - label: "Bills in the bin"
         url: "home/issues/paper-trail-in-the-bin/"
-        x: 27.5
-        y: 85.7
+        x: 41.7
+        y: 83.9
   - name: "Hall"
-    box: [535, 380, 230, 280]
-    note: "the way in"
+    box: [536, 380, 220, 260]
     items:
       - label: "Door camera"
         url: "devices/cameras/"
-        x: 51.8
-        y: 58.4
+        x: 49.6
+        y: 60.6
       - label: "Smart lock"
         url: "devices/smart-locks/"
-        x: 55.6
-        y: 73.6
+        x: 56.5
+        y: 72.4
       - label: "Hub"
         url: "devices/mesh-radios/"
-        x: 58.8
-        y: 55.9
+        x: 60.2
+        y: 63.9
   - name: "Kids' room"
-    box: [775, 285, 190, 320]
-    note: "the devices with the least oversight"
+    box: [764, 300, 184, 340]
     items:
       - label: "Games console"
         url: "devices/game-consoles/"
-        x: 70.1
-        y: 46.6
+        x: 70.5
+        y: 54.6
       - label: "Voice assistant"
         url: "devices/voice-assistants/"
-        x: 71.4
-        y: 60.9
+        x: 73.4
+        y: 66.6
       - label: "Tablet"
         url: "devices/phones/"
         x: 75.3
-        y: 58.9
+        y: 78.6
       - label: "Sensor"
         url: "devices/environment-sensors/"
-        x: 77.1
-        y: 45.7
+        x: 77.9
+        y: 48.4
   - name: "Study"
-    box: [965, 290, 175, 300]
-    note: "work, storage, paper"
+    box: [956, 320, 184, 320]
     items:
       - label: "Network drive"
         url: "devices/network-drive/"
-        x: 91.9
-        y: 48.3
+        x: 92.8
+        y: 52.3
       - label: "Work laptop"
         url: "devices/laptop/"
-        x: 85.6
-        y: 62.6
+        x: 86.6
+        y: 65.6
       - label: "Printer"
         url: "devices/printers/"
-        x: 85.3
-        y: 80.6
+        x: 83.8
+        y: 81.4
 
 stats:
   - n: "07"
