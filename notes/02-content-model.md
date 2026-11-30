@@ -365,6 +365,43 @@ A dot on the television samples near-black; a dot on the desk samples the wood c
 in the room samples the paper background. That check caught nothing this time and caught everything
 last time, which is the point.
 
+## The drawing is the navigation
+
+There are no numbered dots on the scenes. The drawn object is the link.
+
+**How it works.** The scene builders emit a hit layer as the last group in the SVG: one `<a class="hot">`
+per object, containing a `<title>` (the accessible name and the native tooltip) and a transparent
+`<rect class="halo">` sized to the object plus a 5px pad. The rect has `fill: transparent` so it is
+hit-testable without being visible; CSS gives it a stroke and a 9% fill on hover, focus or `.lit`.
+
+```svg
+<a class="hot" href="/infosec-kb-live/home/issues/router-never-configured/"
+   data-obj="router" data-issue="…" data-device="…" aria-label="The router nobody has logged into">
+  <title>The router nobody has logged into</title>
+  <rect class="halo" x="223" y="399" width="56" height="30" rx="7"/>
+</a>
+```
+
+**Two targets per object, resolved by context.** `data-issue` and `data-device` are both on the
+element. At rest the object links to its issue; zoomed into a room, `scene-zoom.js` swaps every
+`href` to the device page and reveals a `.devlabel` pill beside each device. The caption says which
+mode you are in, and Escape or the reset button swaps them back. Objects with no issue (the fridge,
+the games console) carry an empty `data-issue` and link straight to the device page — **do not emit the
+site root for a missing URL**, which is exactly the bug that sent the fridge to the homepage.
+
+**The legend is the index.** Numbers are gone; each row carries `data-target="<object id>"`, and
+hovering either the row or the object lights the other (`.lit` on the object, `.lit` on the `<li>`).
+That is the only JavaScript in the drawing, and it is an enhancement: with JS off, every object still
+links to its issue and the legend still lists every one.
+
+**The rack works the same way.** Each unit row is an absolutely positioned `.rack-hit` sized
+`left:33.8%; top:(centre-3.14)%; width:32.4%; height:6.3%` — the drawn row, not a dot on top of it.
+The unit name appears on hover.
+
+**What this cost.** The builders had to know the link for every object, so `LINKS` in each script is
+now the source of truth for ids, labels and destinations as well as geometry. Adding an object means
+adding its rectangle, its drawing, and its `LINKS` entry.
+
 ## Cross-links
 
 - environment hub → devices (filtered by `envs`)

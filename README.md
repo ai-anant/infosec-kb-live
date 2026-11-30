@@ -44,6 +44,7 @@ Build output goes to `public/` (gitignored) and is published to the `gh-pages` b
 
 - [x] Repo public, Pages live from `gh-pages`
 - [x] Hugo site: landing fork, two environment hubs, issue pages, threat models, checklists, library
+- [x] Scenes where the drawn object is the link: hover to light it, zoom a room to reach its devices
 - [x] Original SVG scenes with two tiers: numbered issue hotspots, plus room zoom that
       reveals the devices inside each room (5 rooms at home, 4 in the office)
 - [x] 27 device pages: how it works, what's inside, home concerns, office concerns, checks, actions
