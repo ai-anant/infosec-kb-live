@@ -23,9 +23,10 @@
       {{ range .Params.units }}
         {{ $u := . }}
         {{ with $u.url }}
-          <a class="hotspot" href="{{ printf "%s%s/" site.Home.RelPermalink . }}"
-             style="left:50%;top:{{ $u.y }}%"
-             aria-label="{{ $u.label }}"></a>
+          {{/* each rack unit is its own hit area, sized to the drawn row */}}
+          <a class="rack-hit" href="{{ printf "%s%s/" site.Home.RelPermalink . }}"
+             style="left:33.8%;top:{{ sub $u.y 3.14 }}%;width:32.4%;height:6.3%"
+             aria-label="{{ $u.label }}"><span class="rack-tag">{{ $u.label }}</span></a>
         {{ end }}
       {{ end }}
     </div>
