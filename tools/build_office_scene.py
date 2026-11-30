@@ -83,6 +83,9 @@ add('''<defs>
   <filter id="drop" x="-20%" y="-20%" width="140%" height="140%">
     <feDropShadow dx="0" dy="1.5" stdDeviation="2.2" flood-color="#14161a" flood-opacity=".12"/>
   </filter>
+  <filter id="liftblur" x="-30%" y="-60%" width="160%" height="220%">
+    <feGaussianBlur stdDeviation="3.2"/>
+  </filter>
 </defs>''')
 
 add(f'<rect width="{W}" height="{H}" fill="{PAPER}"/>')
@@ -126,6 +129,7 @@ add(label(722, 118, "MEETING"))
 add(label(722, 326, "PRINT"))
 add(label(722, 456, "RECEPTION"))
 
+FURN_AT = len(out)   # shadows go in here, behind the furniture
 # ---------------------------------------------------------------- open plan
 for pod_x in (120, 320, 520):
     add(desk(pod_x, 150, 150, 46, "top"))
@@ -240,6 +244,13 @@ for name, (lab, issue, device) in LINKS.items():
         f'aria-label="{lab}"><title>{lab}</title>'
         f'<rect class="halo" x="{x-pad}" y="{y-pad}" width="{w+pad*2}" height="{h+pad*2}" rx="7"/></a>')
 add('</g>')
+
+lift = ['<g class="lift-layer" filter="url(#liftblur)">']
+for _n in LINKS:
+    _x, _y, _w, _h = OBJ[_n]
+    lift.append(f'<rect class="lift" data-obj="{_n}" x="{_x-3}" y="{_y+_h-5}" width="{_w+6}" height="12" rx="6"/>')
+lift.append('</g>')
+out.insert(FURN_AT, "\n".join(lift))
 
 add('</svg>')
 

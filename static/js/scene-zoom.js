@@ -102,9 +102,13 @@
   hots.forEach(function (a) {
     var id = a.getAttribute('data-obj');
     var li = document.querySelector('.legend li[data-target="' + id + '"]');
-    if (!li) return;
-    a.addEventListener('mouseenter', function () { li.classList.add('lit'); });
-    a.addEventListener('mouseleave', function () { li.classList.remove('lit'); });
+    var lift = inner.querySelector('.lift[data-obj="' + id + '"]');
+    function on() { if (li) li.classList.add('lit'); if (lift) lift.classList.add('lit'); }
+    function off() { if (li) li.classList.remove('lit'); if (lift) lift.classList.remove('lit'); }
+    a.addEventListener('mouseenter', on);
+    a.addEventListener('mouseleave', off);
+    a.addEventListener('focus', on);
+    a.addEventListener('blur', off);
   });
 
   var t;

@@ -97,6 +97,9 @@ add('''<defs>
     <rect width="24" height="24" fill="#f1eee5"/>
     <path d="M0 24 L24 0" stroke="#e3ddcf" stroke-width="1"/>
   </pattern>
+  <filter id="liftblur" x="-30%" y="-60%" width="160%" height="220%">
+    <feGaussianBlur stdDeviation="3.2"/>
+  </filter>
 </defs>''')
 
 # ---------------------------------------------------------------- shell
@@ -124,6 +127,7 @@ for x, name in [(178, "LIVING"), (412, "KITCHEN"), (642, "HALL"), (852, "KIDS' R
     add(label(x, 158, name, size=9, spacing=2.2, fill="#9a9384"))
     add(f'<path d="M{x-34} 166 H{x+34}" stroke="#d9d2c2" stroke-width="1"/>')
 
+FURN_AT = len(out)   # shadows go in here, behind the furniture
 # ---------------------------------------------------------------- LIVING
 add(f'<rect x="60" y="600" width="236" height="40" fill="{FLOOR}"/>')
 add(shadow(170, 566, 82, 9))
@@ -336,6 +340,13 @@ for name, (lab, issue, device) in LINKS.items():
         f'aria-label="{lab}"><title>{lab}</title>'
         f'<rect class="halo" x="{x-pad}" y="{y-pad}" width="{w+pad*2}" height="{h+pad*2}" rx="7"/></a>')
 add('</g>')
+
+lift = ['<g class="lift-layer" filter="url(#liftblur)">']
+for _n in LINKS:
+    _x, _y, _w, _h = OBJ[_n]
+    lift.append(f'<rect class="lift" data-obj="{_n}" x="{_x-3}" y="{_y+_h-5}" width="{_w+6}" height="12" rx="6"/>')
+lift.append('</g>')
+out.insert(FURN_AT, "\n".join(lift))
 
 add('</svg>')
 
