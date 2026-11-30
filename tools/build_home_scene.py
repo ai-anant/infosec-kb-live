@@ -330,7 +330,9 @@ for name, (lab, issue, device) in LINKS.items():
     pad = 5
     href = issue or device
     P = '{{ site.Home.RelPermalink }}'   # resolved by Hugo at build time
-    add(f'<a class="hot" href="{P}{href}" data-obj="{name}" data-issue="{P}{issue or ""}" data-device="{P}{device or ""}" '
+    di = (P + issue) if issue else ""
+    dd = (P + device) if device else ""
+    add(f'<a class="hot" href="{P}{href}" data-obj="{name}" data-issue="{di}" data-device="{dd}" '
         f'aria-label="{lab}"><title>{lab}</title>'
         f'<rect class="halo" x="{x-pad}" y="{y-pad}" width="{w+pad*2}" height="{h+pad*2}" rx="7"/></a>')
 add('</g>')
