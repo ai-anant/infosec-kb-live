@@ -389,13 +389,14 @@ mode you are in, and Escape or the reset button swaps them back. Objects with no
 the games console) carry an empty `data-issue` and link straight to the device page — **do not emit the
 site root for a missing URL**, which is exactly the bug that sent the fridge to the homepage.
 
-**Making the affordance visible without hovering.** A hover-only cue is invisible until you find it, so
+**Making the affordance visible without hovering — three cues.** A hover-only cue is invisible until you find it, so
 every clickable object carries two resting cues:
 
-- a **lift shadow** — a blurred dark bar under the object, drawn in a layer inserted *behind* the
-  furniture (`out.insert(FURN_AT, …)` in the builders), at `opacity: .13`
-- a **hairline outline** — the halo at `stroke: ink 22%`, `fill: ink 3%`, because objects sitting on
-  furniture (the router on the media unit) hide their own shadow
+- a **raised card** — a paper-coloured rounded rect, 10px larger than the object on every side, with
+  a drop shadow, drawn in a layer inserted *behind* the furniture (`out.insert(FURN_AT, …)`)
+- an **accent outline** — the halo at `stroke: accent 62%`, 2px, with a soft glow. This uses each
+  environment's accent, so home outlines are green and office outlines are blue
+- the outline carries on its own where a card is hidden behind furniture the object stands on
 
 On hover, focus or legend highlight the halo goes to accent at 2px and the lift deepens to `.28`.
 
@@ -414,6 +415,26 @@ The unit name appears on hover.
 **What this cost.** The builders had to know the link for every object, so `LINKS` in each script is
 now the source of truth for ids, labels and destinations as well as geometry. Adding an object means
 adding its rectangle, its drawing, and its `LINKS` entry.
+
+## The fold rule for the landing page
+
+The two doors are the product; they must be visible without scrolling. That is a testable claim, and
+the site is built to pass it:
+
+```js
+const bottoms = [...document.querySelectorAll('.door')].map(d => d.getBoundingClientRect().bottom);
+Math.max(...bottoms) <= window.innerHeight;   // must be true
+```
+
+The hero is `min-height: calc(100svh - 3.9rem)` with the doors inside it and the three-step strip
+moved *below* the fold deliberately. Three breakpoints keep the promise:
+
+- `max-height: 720px` — eyebrow hidden, h1 smaller, lede clamped to two lines, doors 8rem
+- `max-width: 40rem` + `max-height: 720px` — doors 7.2rem, hero padding halved
+- `max-height: 640px` — lede and door descriptions hidden, doors 6.6rem
+
+Verified at 1440×900, 1366×768, 1280×720, 1280×650, 1024×768, 768×1024, 430×932, 390×844, 390×667,
+360×640 and 360×600: doors end above the fold at every one.
 
 ## Cross-links
 
