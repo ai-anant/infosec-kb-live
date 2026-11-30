@@ -412,23 +412,26 @@ img, svg { max-width: 100%; }
 /* ---------- the object is the link ---------- */
 
 a.hot { cursor: pointer; }
-/* every clickable object sits on a soft shadow, so the affordance is visible
-   before you hover anything */
-.lift { fill: #14161a; opacity: .13; transition: opacity .18s ease; }
-.lift.lit { opacity: .28; }
+/* Every clickable object is outlined in the accent colour at rest, with a soft
+   shadow underneath it. The outline is the primary cue; the shadow gives depth. */
+.lift { fill: #14161a; opacity: .16; transition: opacity .18s ease; }
+.lift.lit { opacity: .30; }
 
 a.hot .halo {
-  fill: color-mix(in srgb, var(--ink) 3%, transparent);
-  stroke: color-mix(in srgb, var(--ink) 22%, transparent);
-  stroke-width: 1.2;
+  fill: transparent;
+  stroke: color-mix(in srgb, var(--accent) 62%, transparent);
+  stroke-width: 2;
+  stroke-dasharray: 0;
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--accent) 35%, transparent));
   transition: stroke .16s ease, fill .16s ease, stroke-width .16s ease;
 }
 a.hot:hover .halo,
 a.hot:focus-visible .halo,
 a.hot.lit .halo {
   stroke: var(--accent);
-  stroke-width: 2;
-  fill: color-mix(in srgb, var(--accent) 9%, transparent);
+  stroke-width: 2.6;
+  fill: color-mix(in srgb, var(--accent) 12%, transparent);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 55%, transparent));
 }
 a.hot:focus { outline: none; }
 
