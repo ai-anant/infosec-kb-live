@@ -248,10 +248,23 @@ img, svg { max-width: 100%; }
   display: block; margin-bottom: .7rem;
 }
 
-/* very short viewports: drop the eyebrow rather than push the doors down */
-@media (max-height: 700px) {
+/* Short viewports (laptops at 700px, older phones at 640-670): the doors still
+   win. Supporting copy goes, the doors get tighter. */
+@media (max-height: 720px) {
   .hero .eyebrow { display: none; }
-  .hero h1 { font-size: clamp(1.7rem, 3.8vw, 2.6rem); }
+  .hero h1 { font-size: clamp(1.6rem, 3.6vw, 2.4rem); margin-bottom: .6rem; }
+  .hero .lede { display: none; }
+  .doors { margin-top: 1rem; }
+  .door { min-height: 8rem; padding: 1rem 1.15rem .85rem; }
+  .door-glyph { width: 28px; height: 28px; margin-bottom: .55rem; }
+  .door h2 { font-size: 1.25rem; margin-bottom: .25rem; }
+  .door p { font-size: .82rem; }
+  .door-meta { padding-top: .6rem; }
+  .hero-more { margin-top: .7rem; font-size: .76rem; }
+}
+@media (max-width: 40rem) and (max-height: 720px) {
+  .hero { padding: 1rem 0 .8rem; }
+  .door { min-height: 7.2rem; }
 }
 
 /* ---------- page header ---------- */
