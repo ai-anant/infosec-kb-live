@@ -389,6 +389,19 @@ mode you are in, and Escape or the reset button swaps them back. Objects with no
 the games console) carry an empty `data-issue` and link straight to the device page — **do not emit the
 site root for a missing URL**, which is exactly the bug that sent the fridge to the homepage.
 
+**Making the affordance visible without hovering.** A hover-only cue is invisible until you find it, so
+every clickable object carries two resting cues:
+
+- a **lift shadow** — a blurred dark bar under the object, drawn in a layer inserted *behind* the
+  furniture (`out.insert(FURN_AT, …)` in the builders), at `opacity: .13`
+- a **hairline outline** — the halo at `stroke: ink 22%`, `fill: ink 3%`, because objects sitting on
+  furniture (the router on the media unit) hide their own shadow
+
+On hover, focus or legend highlight the halo goes to accent at 2px and the lift deepens to `.28`.
+
+One caveat worth knowing: the shadow is drawn behind everything, so an object standing on a piece of
+furniture casts its shadow onto that furniture and it can be hidden. The outline covers those cases.
+
 **The legend is the index.** Numbers are gone; each row carries `data-target="<object id>"`, and
 hovering either the row or the object lights the other (`.lit` on the object, `.lit` on the `<li>`).
 That is the only JavaScript in the drawing, and it is an enhancement: with JS off, every object still
