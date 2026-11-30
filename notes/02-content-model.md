@@ -326,6 +326,45 @@ title link and always offers `watch`.
 parser; Black Hat Europe is not yet covered; talks that match a topic but were not selected are
 still in the mirror if you want more.
 
+## The scene drawings are generated, not hand-edited
+
+`tools/build_home_scene.py` and `tools/build_office_scene.py` write
+`layouts/partials/scene-home.html` and `scene-office.html`, and print the `hotspots:` and `rooms:`
+blocks that go with them.
+
+**Why.** The first version of these drawings was hand-written SVG with hand-typed percentages, and the
+two drifted apart every time anything moved — the rack dots ended up between rows, the TV dot ended up
+three percent off the screen. Generating the coordinates from the same numbers that place the shapes
+removes that class of bug entirely: `obj("router", 228, 404, 46, 20)` puts the router at that rectangle
+*and* emits `x: 20.9, y: 59.1` for its hotspot.
+
+**To change a scene:** edit the builder, run it, paste the printed YAML over the `hotspots:`/`rooms:`
+blocks in `content/<env>/_index.md`, rebuild. Do not edit the partial by hand; it carries a comment
+saying so.
+
+**Style decisions worth keeping.**
+
+- The home is a **cutaway elevation** (a doll's house): rooms side by side, furniture drawn from the
+  front, a little depth from a darker offset face behind each piece (`box()`).
+- The office is an **architectural plan**: poché walls, door swings, windows in the top wall, desks
+  drawn from above, a north arrow and a "not to scale" note. Plans are read differently from
+  elevations, and the two drawings should not look interchangeable.
+- One palette across both: ink `#14161a`, paper `#f7f5ef`, wood `#c8a684`, sage `#93a49a`, rust
+  `#b4451f`, green `#2f6f4e`.
+
+**Verification that works without eyes.** Rasterise the inline SVG to a canvas, hide the hotspot layer,
+and sample the pixel under each dot:
+
+```js
+const c = document.createElement('canvas'); c.width = 1200; c.height = 700;
+g.drawImage(img, 0, 0, 1200, 700);
+const d = g.getImageData(px-1, py-1, 3, 3).data;   // px,py from the hotspot's left/top percentages
+```
+
+A dot on the television samples near-black; a dot on the desk samples the wood colour; a dot floating
+in the room samples the paper background. That check caught nothing this time and caught everything
+last time, which is the point.
+
 ## Cross-links
 
 - environment hub → devices (filtered by `envs`)

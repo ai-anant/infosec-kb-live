@@ -33,6 +33,7 @@ Two doors on the landing page; everything else hangs off those two environments.
 |  Pages: environments, issues, threat models, checklists, library, about | Pages: environments, issues, threat models, checklists, library, about |
 | `layouts/` | Templates, including the two hand-drawn SVG scenes |
 | `static/css/main.css` | The whole stylesheet, no framework, no web fonts |
+| `tools/` | Scene builders — they emit the SVG *and* the hotspot coordinates |
 | `notes/` | Spec, decisions, content model, environment inventory, deploy notes |
 | `hugo.toml` | Site config |
 
