@@ -16,30 +16,16 @@
   <div class="scene"{{ if $rooms }} data-zoom data-vb-w="1200" data-vb-h="700" data-rooms="{{ $rooms | jsonify }}"{{ end }}>
     <div class="scene-inner">
       {{ partial .Params.scene . }}
-      {{ range $i, $h := .Params.hotspots }}
-        {{ with site.GetPage (printf "%s/issues/%s" $env $h.slug) }}
-          <a class="hotspot" href="{{ .RelPermalink }}" title="{{ .Title }}"
-             style="left:{{ $h.x }}%;top:{{ $h.y }}%"
-             aria-label="Issue {{ printf "%02d" (add $i 1) }}: {{ .Title }}">
-            <span class="hotspot-idx">{{ printf "%02d" (add $i 1) }}</span>
-          </a>
-        {{ end }}
-      {{ end }}
       {{ range $ri, $room := .Params.rooms }}
         {{ range $room.items }}
-          <a class="hotspot detail" data-room-idx="{{ $ri }}"
-             style="left:{{ .x }}%;top:{{ .y }}%"
-             href="{{ printf "%s%s" site.Home.RelPermalink .url }}"
-             aria-label="{{ .label }}" hidden>
-            <span class="detail-tag">{{ .label }}</span>
-          </a>
+          <span class="devlabel" data-room="{{ $ri }}" style="left:{{ .x }}%;top:{{ .y }}%" hidden>{{ .label }}</span>
         {{ end }}
       {{ end }}
     </div>
   </div>
   <p class="scene-caption">
     <span data-zoom-caption>{{ .Params.scene_caption }} <span class="pan-hint">· swipe to pan</span></span>
-    <span>{{ len .Params.hotspots }} marked</span>
+    <span>{{ len .Params.hotspots }} things to click</span>
   </p>
 
   {{ with .Params.scene_more }}
@@ -57,11 +43,11 @@
   {{ end }}
 
   <ol class="legend">
-    {{ range $i, $h := .Params.hotspots }}
+    {{ range .Params.hotspots }}
+      {{ $h := . }}
       {{ with site.GetPage (printf "%s/issues/%s" $env $h.slug) }}
-        <li>
+        <li data-target="{{ $h.target }}">
           <a href="{{ .RelPermalink }}">
-            <span class="legend-idx">{{ printf "%02d" (add $i 1) }}</span>
             <span class="legend-title">{{ .Title }}</span>
             <span class="chip chip-{{ .Params.severity }}">{{ .Params.severity }}</span>
           </a>

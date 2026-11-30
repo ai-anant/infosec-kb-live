@@ -7,29 +7,36 @@ scene: "scene-home.html"
 scene_caption: "A cutaway of an ordinary house. Numbered dots are the things worth knowing about."
 hotspots:
   - slug: "router-never-configured"
+    target: "router"
     x: 20.9
     y: 59.1
   - slug: "smart-tv-watching-back"
+    target: "tv"
     x: 16.3
     y: 52.6
   - slug: "camera-default-password"
+    target: "camera"
     x: 49.6
     y: 60.6
   - slug: "nas-exposed-to-internet"
+    target: "nas"
     x: 92.8
     y: 52.3
   - slug: "work-laptop-on-home-network"
+    target: "laptop"
     x: 86.6
     y: 65.6
   - slug: "voice-assistant-in-bedroom"
+    target: "speaker"
     x: 73.4
     y: 66.6
   - slug: "paper-trail-in-the-bin"
+    target: "bills"
     x: 41.7
     y: 83.9
 
 # Second tier: zoom a room and show the devices in it.
-# Generated alongside the drawing, so the dots always land on the object.
+# Generated alongside the drawing, so the labels land on the object.
 rooms:
   - name: "Living room"
     box: [60, 170, 236, 470]

@@ -7,21 +7,27 @@ scene: "scene-office.html"
 scene_caption: "A plan view of an ordinary office floor. Numbered dots are the things worth knowing about."
 hotspots:
   - slug: "vpn-without-mfa"
+    target: "vpn"
     x: 20.3
     y: 75.7
   - slug: "exposed-admin-panels"
+    target: "servers"
     x: 10.6
     y: 74.3
   - slug: "badge-cloning"
+    target: "badge"
     x: 62.5
     y: 69.3
   - slug: "mfp-default-admin"
+    target: "mfp"
     x: 69.7
     y: 51.7
   - slug: "guest-wifi-password"
+    target: "wifi"
     x: 90.3
     y: 69.1
   - slug: "unlocked-screens"
+    target: "laptops"
     x: 16.2
     y: 24.7
 
@@ -33,6 +39,8 @@ scene_more:
 # Generated alongside the drawing, so the dots always land on the object.
 # Second tier: zoom a room and show the devices in it.
 # Generated alongside the drawing, so the dots always land on the object.
+# Second tier: zoom a room and show the devices in it.
+# Generated alongside the drawing, so the labels land on the object.
 rooms:
   - name: "The desks"
     box: [90, 110, 590, 330]

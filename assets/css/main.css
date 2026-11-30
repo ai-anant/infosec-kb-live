@@ -408,6 +408,55 @@ img, svg { max-width: 100%; }
   .hotspot.detail::before { width: 15px; height: 15px; }
 }
 
+
+/* ---------- the object is the link ---------- */
+
+a.hot { cursor: pointer; }
+a.hot .halo {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 2;
+  transition: stroke .16s ease, fill .16s ease;
+}
+a.hot:hover .halo,
+a.hot:focus-visible .halo,
+a.hot.lit .halo {
+  stroke: var(--accent);
+  fill: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+a.hot:focus { outline: none; }
+
+/* device name that appears when a room is zoomed */
+.devlabel {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 3px 6px;
+  border-radius: 2px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 3;
+}
+.devlabel::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: -4px;
+  width: 1px; height: 4px;
+  background: var(--ink);
+}
+
+/* legend rows react to the drawing and vice versa */
+.legend li { transition: background .15s ease; }
+.legend li.lit { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.legend li.lit .legend-title { color: var(--accent); }
+.legend a { justify-content: space-between; }
+.legend .legend-title { flex: 1; }
+
 /* legend under the scene */
 .legend {
   list-style: none; padding: 0; margin: 1.4rem 0 0;

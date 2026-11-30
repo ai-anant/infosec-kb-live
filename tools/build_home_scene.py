@@ -302,6 +302,39 @@ add(f'<rect x="996" y="560" width="18" height="4" fill="{METAL}" stroke="none"/>
 obj("printer", 972, 540, 66, 60)
 add(plant(1124, 604, 0.7))
 
+# ---------------------------------------------------------------- click targets
+# object id -> (accessible label, issue url or None, device url or None)
+LINKS = {
+ "tv":       ("The television that watches back", "home/issues/smart-tv-watching-back/", "devices/smart-tv/"),
+ "router":   ("The router nobody has logged into", "home/issues/router-never-configured/", "devices/wifi-router/"),
+ "camera":   ("The camera by the door", "home/issues/camera-default-password/", "devices/cameras/"),
+ "doorbell": ("The doorbell", None, "devices/cameras/"),
+ "nas":      ("The network drive open to the internet", "home/issues/nas-exposed-to-internet/", "devices/network-drive/"),
+ "laptop":   ("The work laptop on the home network", "home/issues/work-laptop-on-home-network/", "devices/laptop/"),
+ "speaker":  ("The microphone in the bedroom", "home/issues/voice-assistant-in-bedroom/", "devices/voice-assistants/"),
+ "assistant":("The voice assistant", None, "devices/voice-assistants/"),
+ "bills":    ("Bank statements in the recycling", "home/issues/paper-trail-in-the-bin/", None),
+ "ac":       ("Air conditioning", None, "devices/air-conditioning/"),
+ "fridge":   ("The smart fridge", None, "devices/smart-appliances/"),
+ "lock":     ("The smart lock", None, "devices/smart-locks/"),
+ "hub":      ("The Zigbee hub", None, "devices/mesh-radios/"),
+ "console":  ("The games console", None, "devices/game-consoles/"),
+ "tablet":   ("The tablet", None, "devices/phones/"),
+ "sensor":   ("The temperature sensor", None, "devices/environment-sensors/"),
+ "printer":  ("The printer", None, "devices/printers/"),
+}
+
+add('<g class="hit-layer">')
+for name, (lab, issue, device) in LINKS.items():
+    x, y, w, h = OBJ[name]
+    pad = 5
+    href = issue or device
+    P = '{{ site.Home.RelPermalink }}'   # resolved by Hugo at build time
+    add(f'<a class="hot" href="{P}{href}" data-obj="{name}" data-issue="{P}{issue or ""}" data-device="{P}{device or ""}" '
+        f'aria-label="{lab}"><title>{lab}</title>'
+        f'<rect class="halo" x="{x-pad}" y="{y-pad}" width="{w+pad*2}" height="{h+pad*2}" rx="7"/></a>')
+add('</g>')
+
 add('</svg>')
 
 svg = "\n".join(out)
@@ -319,7 +352,7 @@ ISSUES = [("router-never-configured","router"), ("smart-tv-watching-back","tv"),
           ("paper-trail-in-the-bin","bills")]
 for slug, key in ISSUES:
     x, y, w, h = OBJ[key]
-    print(f'  - slug: "{slug}"\n    x: {pct(x + w/2, W)}\n    y: {pct(y + h/2, H)}')
+    print(f'  - slug: "{slug}"\n    target: "{key}"\n    x: {pct(x + w/2, W)}\n    y: {pct(y + h/2, H)}')
 
 print("\n# rooms")
 ROOMS = [("Living room", 60, 170, 236, 470, ["tv","assistant","router","ac"]),

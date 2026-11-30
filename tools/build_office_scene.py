@@ -213,6 +213,32 @@ add(f'<g transform="translate(1112,660)"><path d="M0 18 L-7 0 L0 5 L7 0 Z" fill=
     f'text-anchor="middle" letter-spacing="1.5">N</text></g>')
 add(label(70, 668, "NOT TO SCALE · ONE FLOOR · TWO ROOMS WITH A LOCK", size=8, spacing=1.4))
 
+# ---------------------------------------------------------------- click targets
+LINKS = {
+ "servers":    ("Management panels reachable from the internet", "office/issues/exposed-admin-panels/", "devices/servers/"),
+ "vpn":        ("VPN access without a second factor", "office/issues/vpn-without-mfa/", "devices/remote-access/"),
+ "fw":         ("The firewall", None, "devices/firewall/"),
+ "ips":        ("The intrusion prevention system", None, "devices/ids-ips/"),
+ "gw":         ("The web gateway", None, "devices/web-gateway/"),
+ "badge":      ("Badges that can be copied in seconds", "office/issues/badge-cloning/", "devices/smart-locks/"),
+ "mfp":        ("The printer that knows your domain password", "office/issues/mfp-default-admin/", "devices/printers/"),
+ "wifi":       ("The guest Wi-Fi password on the whiteboard", "office/issues/guest-wifi-password/", "devices/wifi-router/"),
+ "laptops":    ("Screens that stay unlocked", "office/issues/unlocked-screens/", "devices/laptop/"),
+ "roomsystem": ("The meeting room system", None, "devices/meeting-rooms/"),
+ "whiteboard": ("The whiteboard", "office/issues/unlocked-screens/", None),
+}
+
+add('<g class="hit-layer">')
+for name, (lab, issue, device) in LINKS.items():
+    x, y, w, h = OBJ[name]
+    pad = 5
+    href = issue or device
+    P = '{{ site.Home.RelPermalink }}'   # resolved by Hugo at build time
+    add(f'<a class="hot" href="{P}{href}" data-obj="{name}" data-issue="{P}{issue or ""}" data-device="{P}{device or ""}" '
+        f'aria-label="{lab}"><title>{lab}</title>'
+        f'<rect class="halo" x="{x-pad}" y="{y-pad}" width="{w+pad*2}" height="{h+pad*2}" rx="7"/></a>')
+add('</g>')
+
 add('</svg>')
 
 svg = "\n".join(out)
@@ -229,7 +255,7 @@ for slug, key in [("vpn-without-mfa","vpn"), ("exposed-admin-panels","servers"),
                   ("badge-cloning","badge"), ("mfp-default-admin","mfp"),
                   ("guest-wifi-password","wifi"), ("unlocked-screens","laptops")]:
     x, y = centre(key)
-    print(f'  - slug: "{slug}"\n    x: {x}\n    y: {y}')
+    print(f'  - slug: "{slug}"\n    target: "{key}"\n    x: {x}\n    y: {y}')
 
 print("\n# rooms")
 ROOMS = [("The desks", 90, 110, 590, 330, ["laptops"]),
